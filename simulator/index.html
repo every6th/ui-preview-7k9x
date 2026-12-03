@@ -2611,7 +2611,8 @@
       msgSpeaker.textContent = speaker;
       fullTargetText = text;
       nextHint.classList.toggle("hidden", !showNext);
-      if (_instantTyping > 0 || (typeof _simBooting !== "undefined" && _simBooting)) {
+      const msgHiddenOnClear = (screenMode === "clear" && typeof currentClearTab !== "undefined" && currentClearTab !== "scene");
+      if (_instantTyping > 0 || msgHiddenOnClear || (typeof _simBooting !== "undefined" && _simBooting)) {
         msgText.textContent = fullTargetText;
         return;
       }
