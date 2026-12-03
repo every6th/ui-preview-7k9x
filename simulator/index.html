@@ -2331,6 +2331,7 @@
        ========================================================================= */
     let currentStoreKey = "gotanda";
     let timeBand = "night";
+    let userPickedTimeBand = false;
     let screenMode = "title"; // "title" | "play" | "walking_in" | "clear"
     let stageIdx = 0;         // 0..5
     let waitingNext = false;
@@ -2350,8 +2351,61 @@
     let groomNailDone = false;
     let groomWashDone = false;
 
+    function getJstHourMinute() {
+      const params = new URLSearchParams(window.location.search);
+      const qHour = params.get("hour");
+      if (qHour !== null && qHour !== "" && !isNaN(Number(qHour))) {
+        const hh = Math.max(0, Math.min(23, Math.floor(Number(qHour))));
+        return { hour: hh, minute: 15, fromParam: true };
+      }
+      const now = new Date();
+      try {
+        const parts = new Intl.DateTimeFormat("en-US", {
+          timeZone: "Asia/Tokyo",
+          hour: "numeric",
+          minute: "numeric",
+          hour12: false
+        }).formatToParts(now);
+        const hPart = parts.find(p => p.type === "hour");
+        const mPart = parts.find(p => p.type === "minute");
+        if (hPart && mPart) {
+          const hh = Number(hPart.value) % 24;
+          const mm = Number(mPart.value) % 60;
+          if (!isNaN(hh) && !isNaN(mm)) return { hour: hh, minute: mm, fromParam: false };
+        }
+      } catch (_) {}
+      return { hour: now.getHours(), minute: now.getMinutes(), fromParam: false };
+    }
+
+    function getAutoTimeBand(storeKey) {
+      const { hour } = getJstHourMinute();
+      // 五反田: 朝 05:00〜14:59 / 夕 15:00〜17:59 / 夜 18:00〜翌04:59
+      if (storeKey === "gotanda") {
+        if (hour >= 5 && hour < 15) return "day";
+        if (hour >= 15 && hour < 18) return "eve";
+        return "night";
+      }
+      // 立川・八王子: 朝 05:00〜16:59 / 夕 17:00〜18:59 / 夜 19:00〜翌04:59
+      if (hour >= 5 && hour < 17) return "day";
+      if (hour >= 17 && hour < 19) return "eve";
+      return "night";
+    }
+
     function calcSlotInfo(waitMinutes) {
-      const baseClock = timeBand === "day" ? [11, 10] : (timeBand === "eve" ? [16, 30] : [20, 15]);
+      const hm = getJstHourMinute();
+      const autoBand = getAutoTimeBand(currentStoreKey);
+      const curTotal = hm.hour * 60 + hm.minute;
+      let baseClock;
+      if (timeBand === autoBand && curTotal >= 10 * 60 && curTotal <= 23 * 60 + 25) {
+        const rounded = Math.ceil(curTotal / 5) * 5;
+        baseClock = [Math.floor(rounded / 60) % 24, rounded % 60];
+      } else if (timeBand === "day") {
+        baseClock = [11, 10];
+      } else if (timeBand === "eve") {
+        baseClock = currentStoreKey === "gotanda" ? [16, 15] : [17, 30];
+      } else {
+        baseClock = [20, 15];
+      }
       const totalM = baseClock[0] * 60 + baseClock[1] + (waitMinutes || 0);
       const hh = Math.floor(totalM / 60) % 24;
       const mm = totalM % 60;
@@ -2405,13 +2459,36 @@
     let typingTimer = null;
     let fullTargetText = "";
 
-    (function detectStore() {
+    function setTimeBandState(band, snapPrice = false) {
+      if (!["day", "eve", "night"].includes(band)) return;
+      timeBand = band;
+      document.body.dataset.band = timeBand;
+      document.querySelectorAll(".time-pill").forEach(b => {
+        b.classList.toggle("active", b.dataset.band === timeBand);
+      });
+      if (snapPrice) {
+        const p = calcPriceBreakdown();
+        displayedPrice = p.total;
+        targetPrice = p.total;
+      }
+    }
+
+    (function detectStoreAndTimeBand() {
       const params = new URLSearchParams(window.location.search);
       const q = (params.get("store") || "").toLowerCase();
       const host = (window.location.hostname || "").toLowerCase();
       if (STORES[q]) currentStoreKey = q;
       else if (host.includes("tachikawa")) currentStoreKey = "tachikawa";
       else if (host.includes("hachioji") || host.includes("alice")) currentStoreKey = "hachioji";
+
+      const qBand = (params.get("band") || "").toLowerCase();
+      if (["day", "eve", "night"].includes(qBand)) {
+        userPickedTimeBand = true;
+        setTimeBandState(qBand, true);
+      } else {
+        userPickedTimeBand = false;
+        setTimeBandState(getAutoTimeBand(currentStoreKey), true);
+      }
     })();
 
     function calcPriceBreakdown() {
@@ -3463,10 +3540,14 @@
 
       const st = STORES[currentStoreKey];
       const p = calcPriceBreakdown();
+      const bandShort = timeBand === "day" ? "☀️朝" : (timeBand === "eve" ? "🌆夕" : "🌙夜");
+      const bandNote = userPickedTimeBand
+        ? `現在選択中【${bandShort}：${fmtYen(p.base)}】`
+        : `🕒 現在時刻で【${bandShort}：${fmtYen(p.base)}】を自動選択中！`;
       vpBadge.textContent = "不安ゼロへ！入店〜退店・HP活用シミュレーター";
       typeWrite(
         `🎮 社交クエスト｜${st.name}`,
-        `「店員が怖そう…」「待ち時間が長かったら選び直せる？」「後から高額請求されない？」という初来店の不安を、リアルな受付対話＆お財布ロックで100%解消！（現在選択中の基本料金：${fmtYen(p.base)}）`,
+        `「店員が怖そう…」「待ち時間が長かったら選び直せる？」「後から高額請求されない？」という初来店の不安を、リアルな受付対話＆お財布ロックで100%解消！（${bandNote}）`,
         false,
         null,
         "🏰<br>START"
@@ -4056,6 +4137,11 @@
         sfx.select();
         if (btn.dataset.store === currentStoreKey) return;
         currentStoreKey = btn.dataset.store;
+        const prevBand = timeBand;
+        if (!userPickedTimeBand) {
+          setTimeBandState(getAutoTimeBand(currentStoreKey), false);
+        }
+        const bandChanged = timeBand !== prevBand;
         if (screenMode === "walking_in") {
           clearPendingStageTimers();
           screenMode = "play";
@@ -4065,8 +4151,15 @@
           if (screenMode === "title") startTitle();
           else if (screenMode === "clear") showClearScreen(true);
           else if (stageIdx === 5) loadStage(5);
-          else if (stageIdx === 1 && stage2SubState === "panel") buildPanelCards();
-          else if (stageIdx !== 1 && stageIdx !== 3 && !waitingNext) loadStage(stageIdx);
+          else if (stageIdx === 1) {
+            if (stage2SubState === "panel") buildPanelCards();
+            else if (bandChanged && stage2SubState === "slot_cast" && selectedCast) showCastSlotStep(selectedCast, confirmedWaitMin);
+            else if (bandChanged && stage2SubState === "slot_free") chooseFreeFromPanel(isWaitingPattern, false);
+          } else if (bandChanged && stageIdx === 2 && !waitingNext && window._rebuildStage3Cmds) {
+            window._rebuildStage3Cmds();
+          } else if (stageIdx !== 1 && stageIdx !== 3 && !waitingNext) {
+            loadStage(stageIdx);
+          }
         });
         if (typeof replaceSimCurrentState === "function") replaceSimCurrentState();
       });
@@ -4074,14 +4167,14 @@
 
     document.querySelectorAll(".time-pill").forEach(btn => {
       btn.addEventListener("click", () => {
+        userPickedTimeBand = true;
         if (btn.dataset.band === timeBand) {
           sfx.select();
+          if (typeof replaceSimCurrentState === "function") replaceSimCurrentState();
           return;
         }
         sfx.coin();
-        timeBand = btn.dataset.band;
-        document.body.dataset.band = timeBand;
-        document.querySelectorAll(".time-pill").forEach(b => b.classList.toggle("active", b === btn));
+        setTimeBandState(btn.dataset.band, false);
         const flashCol = timeBand === "day" ? "#bae6fd" : (timeBand === "eve" ? "#fdba74" : "#c084fc");
         cam.flashColor = flashCol;
         cam.flashAlpha = 0.28;
@@ -4130,7 +4223,17 @@
     });
 
     document.addEventListener("visibilitychange", () => {
-      if (document.hidden) stopAllAudio();
+      if (document.hidden) {
+        stopAllAudio();
+      } else if (screenMode === "title" && !userPickedTimeBand) {
+        const latestBand = getAutoTimeBand(currentStoreKey);
+        if (latestBand !== timeBand) {
+          setTimeBandState(latestBand, true);
+          updateHUD();
+          withSilentRestore(() => startTitle());
+          if (typeof replaceSimCurrentState === "function") replaceSimCurrentState();
+        }
+      }
     });
 
     /* === STEP-BY-STEP BROWSER HISTORY & SESSION PERSISTENCE === */
@@ -4142,9 +4245,11 @@
     function makeSimSnap(depthOverride) {
       return {
         app: "sim_v2",
+        ts: Date.now(),
         depth: typeof depthOverride === "number" ? depthOverride : simNavDepth,
         store: currentStoreKey,
         band: timeBand,
+        manualBand: userPickedTimeBand,
         mode: screenMode,
         stageIdx,
         sub: stage2SubState,
@@ -4216,9 +4321,11 @@
           clearPendingStageTimers();
           simNavDepth = typeof s.depth === "number" ? s.depth : 0;
           currentStoreKey = (s.store && STORES[s.store]) ? s.store : "gotanda";
-          timeBand = ["day", "eve", "night"].includes(s.band) ? s.band : "night";
-          document.body.dataset.band = timeBand;
-          document.querySelectorAll(".time-pill").forEach(b => b.classList.toggle("active", b.dataset.band === timeBand));
+          userPickedTimeBand = !!s.manualBand;
+          const restoredBand = (s.mode === "title" && !userPickedTimeBand)
+            ? getAutoTimeBand(currentStoreKey)
+            : (["day", "eve", "night"].includes(s.band) ? s.band : getAutoTimeBand(currentStoreKey));
+          setTimeBandState(restoredBand, true);
           updateStoreTheme();
 
           isNomination = !!s.isNom;
@@ -4329,19 +4436,31 @@
     });
 
     (function initSimBoot() {
+      const SESSION_TTL_MS = 30 * 60 * 1000;
+      const params = new URLSearchParams(window.location.search);
+      const hasTimeOverride = params.has("band") || params.has("hour");
+      const hasStoreParam = params.has("store");
       updateStoreTheme();
-      if (history.state && history.state.app === "sim_v2") {
-        _simBooting = false;
-        applySimSnap(history.state);
-        return;
+      if (!hasTimeOverride && history.state && history.state.app === "sim_v2") {
+        const stAge = history.state.ts ? (Date.now() - history.state.ts) : 0;
+        const storeMatches = !hasStoreParam || history.state.store === currentStoreKey;
+        if (storeMatches && stAge < SESSION_TTL_MS && history.state.mode !== "title") {
+          _simBooting = false;
+          applySimSnap(history.state);
+          return;
+        }
       }
       let saved = null;
-      try {
-        const raw = sessionStorage.getItem(SIM_STORAGE_KEY);
-        if (raw) saved = JSON.parse(raw);
-      } catch (_) {}
+      if (!hasTimeOverride) {
+        try {
+          const raw = sessionStorage.getItem(SIM_STORAGE_KEY);
+          if (raw) saved = JSON.parse(raw);
+        } catch (_) {}
+      }
 
-      if (saved && saved.app === "sim_v2" && saved.mode && saved.mode !== "title") {
+      const savedStoreMatches = saved && (!hasStoreParam || saved.store === currentStoreKey);
+      const savedFresh = savedStoreMatches && saved.ts && (Date.now() - saved.ts < SESSION_TTL_MS);
+      if (savedFresh && saved.app === "sim_v2" && saved.mode && saved.mode !== "title") {
         const baseTitle = { ...saved, mode: "title", stageIdx: 0, sub: "panel", depth: 0 };
         try { history.replaceState(baseTitle, ""); } catch (_) {}
         let d = 0;
