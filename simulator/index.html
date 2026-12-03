@@ -2136,30 +2136,129 @@
 
     let soundEnabled = true;
     let audioCtx = null;
+    let masterGain = null;
+    let _sfxSuppressed = 0;
+    let _instantTyping = 0;
+    let _sfxMelodyUntil = 0;
+    let _lastSfxSig = "";
+    let _lastSfxAt = 0;
+    let _lastTickAt = 0;
+    const _activeSfxNodes = new Set();
+
+    function withSilentSfx(fn) {
+      _sfxSuppressed++;
+      try {
+        return fn();
+      } finally {
+        _sfxSuppressed = Math.max(0, _sfxSuppressed - 1);
+      }
+    }
+
+    function withSilentRestore(fn) {
+      _sfxSuppressed++;
+      _instantTyping++;
+      try {
+        return fn();
+      } finally {
+        _sfxSuppressed = Math.max(0, _sfxSuppressed - 1);
+        _instantTyping = Math.max(0, _instantTyping - 1);
+      }
+    }
+
     function ensureAudio() {
-      if (!soundEnabled) return null;
+      if (!soundEnabled || _sfxSuppressed > 0 || document.hidden) return null;
       if (!audioCtx) {
         const AC = window.AudioContext || window.webkitAudioContext;
-        if (AC) audioCtx = new AC();
+        if (AC) {
+          audioCtx = new AC();
+          masterGain = audioCtx.createGain();
+          masterGain.gain.setValueAtTime(1, audioCtx.currentTime);
+          masterGain.connect(audioCtx.destination);
+        }
       }
-      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+      if (masterGain && audioCtx) {
+        masterGain.gain.setValueAtTime(1, audioCtx.currentTime);
+      }
       return audioCtx;
     }
-    function playTone(freqs, dur = 0.06, type = "square", vol = 0.05) {
+
+    function stopActiveSfx() {
+      if (!audioCtx || _activeSfxNodes.size === 0) return;
+      const now = audioCtx.currentTime;
+      _activeSfxNodes.forEach(entry => {
+        try {
+          entry.gain.gain.cancelScheduledValues(now);
+          entry.gain.gain.setValueAtTime(Math.max(0.0001, entry.gain.gain.value || 0.0001), now);
+          entry.gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.008);
+          entry.osc.stop(now + 0.01);
+        } catch (_) {
+          try { entry.osc.disconnect(); entry.gain.disconnect(); } catch (__) {}
+        }
+      });
+      _activeSfxNodes.clear();
+    }
+
+    function stopAllAudio() {
+      stopActiveSfx();
+      _sfxMelodyUntil = 0;
+      if (masterGain && audioCtx) {
+        try {
+          const now = audioCtx.currentTime;
+          masterGain.gain.cancelScheduledValues(now);
+          masterGain.gain.setValueAtTime(0.0001, now);
+        } catch (_) {}
+      }
+    }
+
+    function playTone(freqs, dur = 0.06, type = "square", vol = 0.05, isTick = false) {
+      if (!soundEnabled || _sfxSuppressed > 0 || document.hidden) return;
+      if (typeof _simBooting !== "undefined" && _simBooting) return;
+      const nowPerf = performance.now();
+      if (isTick) {
+        if (nowPerf - _lastTickAt < 42) return;
+        const acCheck = audioCtx;
+        if (acCheck && acCheck.currentTime < _sfxMelodyUntil) return;
+        _lastTickAt = nowPerf;
+      } else {
+        const sig = `${type}:${dur}:${freqs.join(",")}`;
+        if (sig === _lastSfxSig && nowPerf - _lastSfxAt < 25) return;
+        _lastSfxSig = sig;
+        _lastSfxAt = nowPerf;
+      }
+
       const ac = ensureAudio();
-      if (!ac) return;
+      if (!ac || !masterGain) return;
+      if (!isTick) {
+        stopActiveSfx();
+      }
       const now = ac.currentTime;
+      if (!isTick) {
+        _sfxMelodyUntil = now + freqs.length * dur + 0.035;
+      }
       freqs.forEach((f, i) => {
+        const t0 = now + i * dur;
+        const t1 = now + (i + 1) * dur;
+        const attack = Math.min(0.003, dur * 0.2);
         const osc = ac.createOscillator();
         const gain = ac.createGain();
         osc.type = type;
-        osc.frequency.setValueAtTime(f, now + i * dur);
-        gain.gain.setValueAtTime(vol, now + i * dur);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + (i + 1) * dur);
+        osc.frequency.setValueAtTime(f, t0);
+        gain.gain.setValueAtTime(0.0001, t0);
+        gain.gain.linearRampToValueAtTime(vol, t0 + attack);
+        gain.gain.exponentialRampToValueAtTime(0.0001, Math.max(t0 + attack + 0.002, t1));
         osc.connect(gain);
-        gain.connect(ac.destination);
-        osc.start(now + i * dur);
-        osc.stop(now + (i + 1) * dur + 0.01);
+        gain.connect(masterGain);
+        const entry = !isTick ? { osc, gain } : null;
+        if (entry) _activeSfxNodes.add(entry);
+        osc.onended = () => {
+          if (entry) _activeSfxNodes.delete(entry);
+          try { osc.disconnect(); gain.disconnect(); } catch (_) {}
+        };
+        osc.start(t0);
+        osc.stop(t1 + 0.01);
       });
     }
     const sfx = {
@@ -2170,7 +2269,7 @@
       sparkle:() => playTone([784, 987, 1174, 1567], 0.05, "triangle", 0.065),
       relief: () => playTone([587, 784, 987], 0.07, "sine", 0.07),
       clear:  () => playTone([523, 523, 523, 659, 784, 1046], 0.08),
-      tick:   () => playTone([920], 0.014, "square", 0.012)
+      tick:   () => playTone([920], 0.014, "square", 0.012, true)
     };
 
     /* =========================================================================
@@ -2504,17 +2603,24 @@
     const nextHint = document.getElementById("nextHint");
 
     function typeWrite(speaker, text, showNext = false, faceKey = null, emblemHtml = "🏰<br>GUIDE") {
-      if (typingTimer) clearInterval(typingTimer);
+      if (typingTimer) {
+        clearInterval(typingTimer);
+        typingTimer = null;
+      }
       setSpeakerFace(faceKey, emblemHtml);
       msgSpeaker.textContent = speaker;
-      msgText.textContent = "";
       fullTargetText = text;
       nextHint.classList.toggle("hidden", !showNext);
+      if (_instantTyping > 0 || (typeof _simBooting !== "undefined" && _simBooting)) {
+        msgText.textContent = fullTargetText;
+        return;
+      }
+      msgText.textContent = "";
       let i = 0;
       typingTimer = setInterval(() => {
         i += 2;
         msgText.textContent = fullTargetText.slice(0, i);
-        if (i % 6 === 0) sfx.tick();
+        if (i % 6 === 0 && soundEnabled && !document.hidden) sfx.tick();
         if (i >= fullTargetText.length) {
           msgText.textContent = fullTargetText;
           clearInterval(typingTimer);
@@ -2804,7 +2910,16 @@
         ctx.globalAlpha = 1;
       }
 
-  
+      requestAnimationFrame(renderFrame);
+    }
+
+    let _rafStarted = false;
+    function startRenderLoop() {
+      if (_rafStarted) return;
+      _rafStarted = true;
+      requestAnimationFrame(renderFrame);
+    }
+
     /* === 100dvh ZERO-SCROLL VIEW CONTROLLER (TOP-LEVEL) === */
     let currentClearTab = "hp";
     function switchClearTab(tabName) {
@@ -2865,9 +2980,6 @@
       );
     });
     syncZeroScrollStageMode();
-
-    requestAnimationFrame(renderFrame);
-    }
 
     /* =========================================================================
        7. LUXURY PANEL CARDS (STAGE 2)
@@ -3127,7 +3239,6 @@
           span2: false,
           label: "💴 待ち時間なしの『フリー（指名料¥0）』に選び直す",
           run: () => {
-            sfx.select();
             clearedFears.add("reselect_tested");
             chooseFreeFromPanel(false, true);
           }
@@ -3298,8 +3409,23 @@
     const groomBar = document.getElementById("groomBar");
     const stageBizCardBox = document.getElementById("stageBizCardBox");
     const clearPanel = document.getElementById("clearPanel");
+    let _walkInTimer = null;
+    let _stageZoomTimer = null;
+    let _copyResetTimer = null;
+
+    function clearPendingStageTimers() {
+      if (_walkInTimer) {
+        clearTimeout(_walkInTimer);
+        _walkInTimer = null;
+      }
+      if (_stageZoomTimer) {
+        clearTimeout(_stageZoomTimer);
+        _stageZoomTimer = null;
+      }
+    }
 
     function hideStagePanels() {
+      clearPendingStageTimers();
       panelBoard.classList.add("hidden");
       receiptBox.classList.add("hidden");
       groomBar.classList.add("hidden");
@@ -3359,6 +3485,7 @@
 
     function triggerDoorWalkInTransition() {
       if (screenMode === "walking_in") return;
+      clearPendingStageTimers();
       screenMode = "walking_in";
       sfx.good();
       renderHotspots([]);
@@ -3371,7 +3498,9 @@
         null,
         "✨<br>ENTER"
       );
-      setTimeout(() => {
+      _walkInTimer = setTimeout(() => {
+        _walkInTimer = null;
+        if (screenMode !== "walking_in") return;
         screenMode = "play";
         focusCamera(1.0, 192, 108, "#ffffff");
         loadStage(1);
@@ -3573,7 +3702,10 @@
 
       } else if (idx === 4) {
         focusCamera(1.18, 198, 92);
-        setTimeout(() => { if (stageIdx === 4) focusCamera(1.02, 192, 106); }, 450);
+        _stageZoomTimer = setTimeout(() => {
+          _stageZoomTimer = null;
+          if (screenMode === "play" && stageIdx === 4) focusCamera(1.02, 192, 106);
+        }, 450);
 
         const c = selectedCast || CAST_LIST[0];
         const fKey = "face_" + c.id;
@@ -3812,15 +3944,17 @@
       );
     }
 
-    function showClearScreen() {
+    function showClearScreen(keepTab = false) {
       screenMode = "clear";
       stageIdx = 5;
       waitingNext = false;
       focusCamera(1.0, 192, 108, "#fde047");
-      spawnBurst(192, 80, "#fde047", 28);
+      if (_sfxSuppressed === 0) spawnBurst(192, 80, "#fde047", 28);
       hideStagePanels();
       clearPanel.classList.remove("hidden");
-      if (typeof switchClearTab === "function") switchClearTab("hp");
+      if (typeof switchClearTab === "function") {
+        switchClearTab(keepTab ? (currentClearTab || "hp") : "hp");
+      }
 
       const c = selectedCast || CAST_LIST[0];
       document.getElementById("clearBizCardMount").innerHTML = buildBizCardHtml(c);
@@ -3864,12 +3998,22 @@
       document.getElementById("xShareLink").href = shareUrl;
 
       const copyBtn = document.getElementById("copyShareBtn");
+      if (_copyResetTimer) {
+        clearTimeout(_copyResetTimer);
+        _copyResetTimer = null;
+      }
+      copyBtn.textContent = "📋 シェア文コピー";
       if (typeof onSimStepChanged === "function") onSimStepChanged();
       copyBtn.onclick = async () => {
+        sfx.select();
         try {
           await navigator.clipboard.writeText(`${shareText}\n${st.baseUrl}/top.php`);
           copyBtn.textContent = "✅ コピー完了！";
-          setTimeout(() => { copyBtn.textContent = "📋 シェア文をコピー"; }, 2000);
+          if (_copyResetTimer) clearTimeout(_copyResetTimer);
+          _copyResetTimer = setTimeout(() => {
+            _copyResetTimer = null;
+            copyBtn.textContent = "📋 シェア文コピー";
+          }, 2000);
         } catch (_) {
           copyBtn.textContent = "Xボタンからシェア可能！";
         }
@@ -3909,19 +4053,30 @@
     document.querySelectorAll(".store-tab").forEach(btn => {
       btn.addEventListener("click", () => {
         sfx.select();
+        if (btn.dataset.store === currentStoreKey) return;
         currentStoreKey = btn.dataset.store;
-
-    updateStoreTheme();
-        if (screenMode === "title") startTitle();
-        else if (screenMode === "clear") showClearScreen();
-        else if (stageIdx === 5) loadStage(5);
-        else if (stageIdx !== 1 && stageIdx !== 3 && !waitingNext) loadStage(stageIdx);
+        if (screenMode === "walking_in") {
+          clearPendingStageTimers();
+          screenMode = "play";
+        }
+        updateStoreTheme();
+        withSilentSfx(() => {
+          if (screenMode === "title") startTitle();
+          else if (screenMode === "clear") showClearScreen(true);
+          else if (stageIdx === 5) loadStage(5);
+          else if (stageIdx === 1 && stage2SubState === "panel") buildPanelCards();
+          else if (stageIdx !== 1 && stageIdx !== 3 && !waitingNext) loadStage(stageIdx);
+        });
         if (typeof replaceSimCurrentState === "function") replaceSimCurrentState();
       });
     });
 
     document.querySelectorAll(".time-pill").forEach(btn => {
       btn.addEventListener("click", () => {
+        if (btn.dataset.band === timeBand) {
+          sfx.select();
+          return;
+        }
         sfx.coin();
         timeBand = btn.dataset.band;
         document.body.dataset.band = timeBand;
@@ -3931,15 +4086,19 @@
         cam.flashAlpha = 0.28;
         spawnBurst(192, 42, flashCol, 12);
         updateHUD();
-        if (screenMode === "title") startTitle();
-        else if (screenMode === "clear") showClearScreen();
-        else if (stageIdx === 1) {
-          if (stage2SubState === "panel") buildPanelCards();
-          else if (stage2SubState === "slot_cast" && selectedCast) showCastSlotStep(selectedCast, confirmedWaitMin);
-          else if (stage2SubState === "slot_free") chooseFreeFromPanel(isWaitingPattern, false);
-        } else if (stageIdx === 2 && !waitingNext && window._rebuildStage3Cmds) {
-          window._rebuildStage3Cmds();
-        }
+        withSilentSfx(() => {
+          if (screenMode === "title") startTitle();
+          else if (screenMode === "clear") showClearScreen(true);
+          else if (stageIdx === 1) {
+            if (stage2SubState === "panel") buildPanelCards();
+            else if (stage2SubState === "slot_cast" && selectedCast) showCastSlotStep(selectedCast, confirmedWaitMin);
+            else if (stage2SubState === "slot_free") chooseFreeFromPanel(isWaitingPattern, false);
+          } else if (stageIdx === 2 && !waitingNext && window._rebuildStage3Cmds) {
+            window._rebuildStage3Cmds();
+          } else if (stageIdx === 5) {
+            loadStage(5);
+          }
+        });
         if (typeof replaceSimCurrentState === "function") replaceSimCurrentState();
       });
     });
@@ -3966,6 +4125,11 @@
       soundEnabled = !soundEnabled;
       e.currentTarget.textContent = soundEnabled ? "🔊" : "🔇";
       if (soundEnabled) sfx.select();
+      else stopAllAudio();
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) stopAllAudio();
     });
 
     /* === STEP-BY-STEP BROWSER HISTORY & SESSION PERSISTENCE === */
@@ -4046,76 +4210,94 @@
     function applySimSnap(s) {
       if (!s) return;
       _suppressSimHistory = true;
-      try {
-        simNavDepth = typeof s.depth === "number" ? s.depth : 0;
-        currentStoreKey = (s.store && STORES[s.store]) ? s.store : "gotanda";
-        timeBand = ["day", "eve", "night"].includes(s.band) ? s.band : "night";
-        document.body.dataset.band = timeBand;
-        document.querySelectorAll(".time-pill").forEach(b => b.classList.toggle("active", b.dataset.band === timeBand));
-        updateStoreTheme();
+      withSilentRestore(() => {
+        try {
+          clearPendingStageTimers();
+          simNavDepth = typeof s.depth === "number" ? s.depth : 0;
+          currentStoreKey = (s.store && STORES[s.store]) ? s.store : "gotanda";
+          timeBand = ["day", "eve", "night"].includes(s.band) ? s.band : "night";
+          document.body.dataset.band = timeBand;
+          document.querySelectorAll(".time-pill").forEach(b => b.classList.toggle("active", b.dataset.band === timeBand));
+          updateStoreTheme();
 
-        isNomination = !!s.isNom;
-        nominationType = s.nomType || "free";
-        selectedCast = (s.castId && CAST_LIST.find(c => c.id === s.castId)) || null;
-        selectedCriteria = s.crit || "";
-        confirmedSlotStr = s.slot || "";
-        confirmedWaitMin = typeof s.waitM === "number" ? s.waitM : 0;
-        isVipSeat = !!s.vip;
-        couponApplied = !!s.coup;
-        walletLocked = !!s.locked;
-        isWaitingPattern = !!s.waitPat;
-        groomNailDone = !!s.nail;
-        groomWashDone = !!s.wash;
-        clearedFears.clear(); (s.fears || []).forEach(x => clearedFears.add(x));
-        unlockedTags.clear(); (s.tags || []).forEach(x => unlockedTags.add(x));
+          isNomination = !!s.isNom;
+          nominationType = s.nomType || "free";
+          selectedCast = (s.castId && CAST_LIST.find(c => c.id === s.castId)) || null;
+          selectedCriteria = s.crit || "";
+          confirmedSlotStr = s.slot || "";
+          confirmedWaitMin = typeof s.waitM === "number" ? s.waitM : 0;
+          isVipSeat = !!s.vip;
+          couponApplied = !!s.coup;
+          walletLocked = !!s.locked;
+          isWaitingPattern = !!s.waitPat;
+          groomNailDone = !!s.nail;
+          groomWashDone = !!s.wash;
+          clearedFears.clear(); (s.fears || []).forEach(x => clearedFears.add(x));
+          unlockedTags.clear(); (s.tags || []).forEach(x => unlockedTags.add(x));
 
-        if (s.mode === "title") {
-          startTitle();
-        } else if (s.mode === "clear") {
-          showClearScreen();
-        } else {
-          screenMode = "play";
-          const stIdx = typeof s.stageIdx === "number" ? s.stageIdx : 0;
-          loadStage(stIdx);
-          if (stIdx === 1) {
-            if (s.sub === "ask_visit" && selectedCast) chooseCastFromPanel(selectedCast);
-            else if (s.sub === "slot_cast" && selectedCast) showCastSlotStep(selectedCast, confirmedWaitMin);
-            else if (s.sub === "slot_free") chooseFreeFromPanel(isWaitingPattern, false);
-            else if (s.sub === "walkout") showStage2WalkoutDemo();
+          if (s.mode === "title") {
+            startTitle();
+          } else if (s.mode === "clear") {
+            showClearScreen();
+          } else {
+            screenMode = "play";
+            const stIdx = typeof s.stageIdx === "number" ? s.stageIdx : 0;
+            loadStage(stIdx);
+            if (stIdx === 1) {
+              if (s.sub === "ask_visit" && selectedCast) chooseCastFromPanel(selectedCast);
+              else if (s.sub === "slot_cast" && selectedCast) showCastSlotStep(selectedCast, confirmedWaitMin);
+              else if (s.sub === "slot_free") chooseFreeFromPanel(isWaitingPattern, false);
+              else if (s.sub === "walkout") showStage2WalkoutDemo();
+            }
           }
+          syncSimBackBtn();
+          saveSimSession(makeSimSnap(simNavDepth));
+        } finally {
+          _suppressSimHistory = false;
         }
-        syncSimBackBtn();
-        saveSimSession(makeSimSnap(simNavDepth));
-      } finally {
-        _suppressSimHistory = false;
-      }
+      });
     }
 
     function simStepBackOne() {
       sfx.select();
+      if (screenMode === "walking_in") {
+        clearPendingStageTimers();
+        _suppressSimHistory = true;
+        try {
+          screenMode = "play";
+          withSilentRestore(() => loadStage(0));
+        } finally {
+          _suppressSimHistory = false;
+        }
+        syncSimBackBtn();
+        replaceSimCurrentState();
+        return;
+      }
       if (simNavDepth > 0) {
         history.back();
         return;
       }
       _suppressSimHistory = true;
-      try {
-        if (screenMode === "clear") {
-          screenMode = "play";
-          loadStage(5);
-        } else if (screenMode === "play") {
-          if (stageIdx === 1 && stage2SubState !== "panel") {
-            if (stage2SubState === "slot_cast" && selectedCast) chooseCastFromPanel(selectedCast);
-            else loadStage(1);
-          } else if (stageIdx > 0) {
-            if (stageIdx <= 3) walletLocked = false;
-            loadStage(stageIdx - 1);
-          } else {
-            startTitle();
+      withSilentRestore(() => {
+        try {
+          if (screenMode === "clear") {
+            screenMode = "play";
+            loadStage(5);
+          } else if (screenMode === "play") {
+            if (stageIdx === 1 && stage2SubState !== "panel") {
+              if (stage2SubState === "slot_cast" && selectedCast) chooseCastFromPanel(selectedCast);
+              else loadStage(1);
+            } else if (stageIdx > 0) {
+              if (stageIdx <= 3) walletLocked = false;
+              loadStage(stageIdx - 1);
+            } else {
+              startTitle();
+            }
           }
+        } finally {
+          _suppressSimHistory = false;
         }
-      } finally {
-        _suppressSimHistory = false;
-      }
+      });
       syncSimBackBtn();
       replaceSimCurrentState();
     }
@@ -4125,12 +4307,14 @@
         applySimSnap(e.state);
       } else {
         _suppressSimHistory = true;
-        try {
-          simNavDepth = 0;
-          startTitle();
-        } finally {
-          _suppressSimHistory = false;
-        }
+        withSilentRestore(() => {
+          try {
+            simNavDepth = 0;
+            startTitle();
+          } finally {
+            _suppressSimHistory = false;
+          }
+        });
         syncSimBackBtn();
         saveSimSession(makeSimSnap(0));
       }
@@ -4182,7 +4366,7 @@
       saveSimSession(initSnap);
       syncSimBackBtn();
     })();
-    requestAnimationFrame(renderFrame);
+    startRenderLoop();
   </script>
 </body>
 </html>
