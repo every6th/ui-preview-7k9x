@@ -43,6 +43,17 @@
     .btn.dark {
       background: linear-gradient(135deg, #334155 0%, #1e293b 100%);
     }
+    .btn.gold {
+      background: linear-gradient(135deg, #c7a86b 0%, #9c7834 100%);
+    }
+    .store-links {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px;
+    }
+    .store-pill {
+      display: block; text-align: center; text-decoration: none;
+      font-size: 11px; font-weight: 600; padding: 7px 4px; border-radius: 6px;
+      background: #faf7fd; border: 1px solid #e5daf0; color: #5b4675;
+    }
   </style>
 </head>
 <body>
@@ -50,7 +61,7 @@
     <div class="hdr">
       <div class="badge">検索避け（noindex）設定済・実機確認用</div>
       <h1>スマートフォン実機プレビュー</h1>
-      <p>確認したいコンテンツを選択してください（1画面完結仕様）</p>
+      <p>確認したいコンテンツを選択してください（全3コンテンツ）</p>
     </div>
 
     <a href="./matcher/" class="card">
@@ -66,6 +77,20 @@
       <div class="card-desc">入店から受付パネル指名・前払い会計・退店までを1画面のドット絵RPG形式で疑似体験できる初来店ガイドです。</div>
       <div class="btn dark">来店シミュレーターを開く ›</div>
     </a>
+
+    <div class="card">
+      <a href="./calculator/" style="text-decoration:none; color:inherit; display:block;">
+        <div class="card-tag">OFFICIAL SYSTEM PRICE SIMULATOR</div>
+        <div class="card-title">料金シミュレーター（3店舗対応）</div>
+        <div class="card-desc">五反田シンデレラ・立川ビッグラブ・八王子アリスの公式ロゴと実サイト装飾に合わせ、時間帯・コース・ご指名・オプションから総額を即座に算出します。</div>
+        <div class="btn gold">料金シミュレーターを開く ›</div>
+      </a>
+      <div class="store-links">
+        <a href="./calculator/?store=gotanda" class="store-pill">五反田</a>
+        <a href="./calculator/?store=tachikawa" class="store-pill">立川</a>
+        <a href="./calculator/?store=hachioji" class="store-pill">八王子</a>
+      </div>
+    </div>
   </div>
 </body>
 </html>
