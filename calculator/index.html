@@ -1,0 +1,1898 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>3秒で総額が出る 明朗料金カリキュレーター｜五反田シンデレラ・立川ビッグラブ・八王子アリス</title>
+  <style>
+    :root {
+      --gold-ink: #967232;
+      --gold-mid: #cbb07a;
+      --gold-bright: #e3c98f;
+      --gold-soft: #faf5ea;
+      --gold-line: rgba(203, 176, 122, 0.52);
+      --ok-ink: #196c4c;
+      --ok-bg: #ecf8f2;
+      --ok-border: #b7e2ce;
+      --warn-ink: #8a5311;
+      --warn-bg: #fef7ea;
+      --warn-border: #f2d59b;
+
+      /* Gotanda Cinderella Default: Royal Lavender & Champagne Gold */
+      --bg-top: #fcfbfd;
+      --bg-btm: #f2ecf9;
+      --surface: #ffffff;
+      --surface-tint: #faf8fc;
+      --hero-bg: linear-gradient(135deg, #2d1d42 0%, #462d68 58%, #5b3c84 100%);
+      --ink: #2f2140;
+      --ink-sub: #675878;
+      --ink-muted: #8b7d9b;
+      --border: #e6ddf0;
+      --border-strong: #d2c1e6;
+      --accent: #7b56b5;
+      --accent-dark: #5e3d94;
+      --accent-soft: #f4effb;
+      --btn-grad: linear-gradient(135deg, #8a64c4 0%, #65449c 100%);
+      --btn-shadow: rgba(101, 68, 156, 0.24);
+    }
+
+    body[data-store="tachikawa"] {
+      --bg-top: #fdfbfc;
+      --bg-btm: #f9eef0;
+      --surface-tint: #fcf8f9;
+      --hero-bg: linear-gradient(135deg, #431820 0%, #6d222e 58%, #8c2c3a 100%);
+      --ink: #3a2024;
+      --ink-sub: #715257;
+      --ink-muted: #93757a;
+      --border: #edd9dc;
+      --border-strong: #e0bcc2;
+      --accent: #c9353f;
+      --accent-dark: #a6222b;
+      --accent-soft: #fcf0f1;
+      --btn-grad: linear-gradient(135deg, #de4750 0%, #b82630 100%);
+      --btn-shadow: rgba(184, 38, 48, 0.22);
+    }
+
+    body[data-store="hachioji"] {
+      --bg-top: #fefbfd;
+      --bg-btm: #faedf5;
+      --surface-tint: #fdf8fb;
+      --hero-bg: linear-gradient(135deg, #421931 0%, #6e264f 58%, #8e3266 100%);
+      --ink: #39202e;
+      --ink-sub: #715263;
+      --ink-muted: #947486;
+      --border: #efdbe7;
+      --border-strong: #e2bdd2;
+      --accent: #d64580;
+      --accent-dark: #b32c63;
+      --accent-soft: #fdf0f6;
+      --btn-grad: linear-gradient(135deg, #ea5591 0%, #c6346f 100%);
+      --btn-shadow: rgba(198, 52, 111, 0.22);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-btm) 100%);
+      color: var(--ink);
+      font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -webkit-text-size-adjust: 100%;
+      line-break: strict;
+    }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .en-serif {
+      font-family: Georgia, "Times New Roman", "Hiragino Mincho ProN", "Yu Mincho", serif;
+      letter-spacing: 0.1em;
+    }
+
+    .ja-mincho {
+      font-family: "Hiragino Mincho ProN", "BIZ UDPMincho", "Yu Mincho", "YuMincho", serif;
+    }
+
+    .num-tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .app-wrap {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 10px 11px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    /* Top Store Navigation */
+    .salon-header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 2.5px solid var(--gold-mid);
+      border-radius: 12px;
+      padding: 8px 9px;
+      box-shadow: 0 4px 16px rgba(47, 33, 64, 0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .store-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 4px;
+      background: var(--surface-tint);
+      padding: 3px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .store-tab {
+      padding: 7px 4px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--ink-sub);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-align: center;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+
+    .store-tab.is-active {
+      background: var(--btn-grad);
+      color: #ffffff;
+      box-shadow: 0 2px 8px var(--btn-shadow);
+    }
+
+    .header-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 2px 3px 0;
+      font-size: 11px;
+    }
+
+    .brand-title-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .brand-crest {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--gold-ink);
+      white-space: nowrap;
+    }
+
+    .brand-name-ja {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .live-clock-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--ok-ink);
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+      padding: 2.5px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #1ca36e;
+      box-shadow: 0 0 0 2px rgba(28, 163, 110, 0.22);
+    }
+
+    /* Sticky Total Estimate Hero Card */
+    .sticky-hero-wrap {
+      position: sticky;
+      top: 6px;
+      z-index: 30;
+    }
+
+    .receipt-hero {
+      background: var(--hero-bg);
+      color: #ffffff;
+      border-radius: 13px;
+      border: 1px solid rgba(227, 201, 143, 0.45);
+      padding: 11px 13px 10px;
+      box-shadow: 0 10px 26px rgba(32, 18, 48, 0.22);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .receipt-hero::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold-bright), transparent);
+    }
+
+    .hero-top-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .hero-label-col {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .hero-eyebrow {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--gold-bright);
+      letter-spacing: 0.08em;
+    }
+
+    .hero-selection-summary {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.94);
+      line-height: 1.3;
+    }
+
+    .hero-price-col {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .hero-strike-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 5px;
+      min-height: 17px;
+    }
+
+    .strike-price {
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.62);
+      text-decoration: line-through;
+    }
+
+    .save-pill {
+      font-size: 10px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #f6dfb0 0%, #d8b56c 100%);
+      color: #352005;
+      padding: 1.5px 6.5px;
+      border-radius: 99px;
+      letter-spacing: 0.02em;
+    }
+
+    .hero-total-num {
+      font-size: 30px;
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      color: #ffffff;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
+    }
+
+    .hero-total-yen {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--gold-bright);
+      margin-right: 1px;
+    }
+
+    .hero-tax-tag {
+      font-size: 10px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.78);
+      margin-left: 3px;
+    }
+
+    .hero-breakdown-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 7px;
+      padding: 5px 8px;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .bd-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      white-space: nowrap;
+    }
+
+    .bd-item.is-discount {
+      color: #fde68a;
+      font-weight: 700;
+    }
+
+    .hero-guarantees {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 4px;
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.84);
+    }
+
+    .g-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      white-space: nowrap;
+    }
+
+    .g-check {
+      color: var(--gold-bright);
+      font-weight: 800;
+    }
+
+    /* Notice Banner inside Calculator */
+    .calc-notice {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-ink);
+      border-radius: 9px;
+      padding: 7px 10px;
+      font-size: 11.5px;
+      line-height: 1.45;
+      font-weight: 600;
+      display: none;
+    }
+
+    .calc-notice.is-visible {
+      display: block;
+    }
+
+    .calc-bonus-banner {
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+      color: var(--ok-ink);
+      border-radius: 9px;
+      padding: 7px 10px;
+      font-size: 11.5px;
+      line-height: 1.4;
+      font-weight: 700;
+      display: none;
+    }
+
+    .calc-bonus-banner.is-visible {
+      display: block;
+    }
+
+    /* Step Section Card */
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      box-shadow: 0 4px 16px rgba(47, 33, 64, 0.035);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .step-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .step-title-group {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .step-num {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--gold-ink);
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-line);
+      padding: 1.5px 6.5px;
+      border-radius: 5px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .step-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .step-sub-hint {
+      font-size: 10.5px;
+      color: var(--ink-muted);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .reset-auto-btn {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--border-strong);
+      border-radius: 99px;
+      padding: 2px 8px;
+    }
+
+    /* Selection Grids */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .cat-strip {
+      display: flex;
+      gap: 5px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .cat-strip::-webkit-scrollbar { display: none; }
+
+    .cat-pill {
+      flex: 1 0 auto;
+      padding: 6.5px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-tint);
+      color: var(--ink-sub);
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+
+    .cat-pill.is-active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-dark);
+      box-shadow: inset 0 0 0 1px var(--accent);
+    }
+
+    .choice-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 8.5px 6px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      text-align: center;
+      transition: all 0.15s ease;
+      position: relative;
+      min-width: 0;
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      border-color: var(--border-strong);
+      background: var(--surface-tint);
+    }
+
+    .choice-btn.is-active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent), 0 3px 10px rgba(47, 33, 64, 0.06);
+    }
+
+    .choice-btn:disabled {
+      opacity: 0.46;
+      cursor: not-allowed;
+      background: #f6f5f8;
+    }
+
+    .c-badge-now {
+      position: absolute;
+      top: -7px;
+      right: 6px;
+      font-size: 9.5px;
+      font-weight: 800;
+      background: #1ca36e;
+      color: #ffffff;
+      padding: 1px 5.5px;
+      border-radius: 99px;
+      letter-spacing: 0.02em;
+    }
+
+    .c-main {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .choice-btn.is-active .c-main {
+      color: var(--accent-dark);
+    }
+
+    .c-sub {
+      font-size: 10.5px;
+      color: var(--ink-sub);
+      line-height: 1.2;
+    }
+
+    .c-price {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--gold-ink);
+      margin-top: 1px;
+    }
+
+    /* Sub-option bar (Special nomination / multi-nomination count) */
+    .sub-config-box {
+      background: var(--surface-tint);
+      border: 1px dashed var(--border-strong);
+      border-radius: 8px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sub-config-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .sub-config-note {
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .toggle-pill {
+      padding: 5.5px 11px;
+      border-radius: 99px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-sub);
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .toggle-pill.is-active {
+      background: var(--btn-grad);
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 2px 8px var(--btn-shadow);
+    }
+
+    /* Option Row Cards */
+    .opt-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .opt-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+
+    .opt-row.is-active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .opt-row.is-disabled {
+      opacity: 0.5;
+      background: #f6f5f8;
+      cursor: not-allowed;
+    }
+
+    .opt-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .opt-check {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 1.5px solid var(--border-strong);
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: transparent;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .opt-row.is-active .opt-check {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .opt-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .opt-desc {
+      font-size: 10.5px;
+      color: var(--ink-sub);
+      margin-top: 1.5px;
+      line-height: 1.35;
+    }
+
+    .opt-price-tag {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--gold-ink);
+      white-space: nowrap;
+      flex-shrink: 0;
+      text-align: right;
+    }
+
+    .vip-diagram-btn {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--gold-ink);
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-line);
+      padding: 1.5px 6px;
+      border-radius: 4px;
+    }
+
+    .vip-diagram-panel {
+      display: none;
+      background: linear-gradient(180deg, #fcfaf5 0%, #f7f1e3 100%);
+      border: 1px solid var(--gold-line);
+      border-radius: 9px;
+      padding: 10px;
+    }
+
+    .vip-diagram-panel.is-open {
+      display: block;
+    }
+
+    /* Discount Chips */
+    .discount-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    @media (max-width: 400px) {
+      .discount-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .disc-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 8.5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+
+    .disc-btn.is-active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .disc-name {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .disc-cond {
+      font-size: 10px;
+      color: var(--ink-muted);
+      margin-top: 1px;
+      line-height: 1.25;
+    }
+
+    .disc-amt {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* CTA Footer Actions */
+    .cta-box {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 2px;
+    }
+
+    .btn-primary-pass {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: var(--btn-grad);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      box-shadow: 0 5px 16px var(--btn-shadow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .sub-cta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .btn-sub-link {
+      padding: 9.5px 6px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+      white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(47, 33, 64, 0.04);
+    }
+
+    .btn-sub-link.is-line {
+      border-color: #9adbb9;
+      background: #f2fbf6;
+      color: #166c45;
+    }
+
+    /* Reception Order Pass Modal */
+    .pass-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(24, 15, 34, 0.66);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .pass-backdrop.is-open {
+      display: flex;
+    }
+
+    .pass-modal {
+      width: 100%;
+      max-width: 420px;
+      background: #ffffff;
+      border: 2px solid var(--gold-mid);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.35);
+      animation: popIn 0.18s ease-out;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .pass-hdr {
+      background: var(--hero-bg);
+      color: #ffffff;
+      padding: 12px 14px;
+      text-align: center;
+      border-bottom: 1.5px solid var(--gold-mid);
+    }
+
+    .pass-body {
+      padding: 14px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .pass-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 12.5px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .pass-row-k {
+      color: var(--ink-sub);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .pass-row-v {
+      color: var(--ink);
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .pass-total-box {
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-line);
+      border-radius: 9px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+
+    .pass-guide-note {
+      font-size: 11px;
+      color: var(--ink-sub);
+      background: var(--surface-tint);
+      border-radius: 7px;
+      padding: 8px 10px;
+      line-height: 1.45;
+    }
+  </style>
+</head>
+<body data-store="gotanda">
+  <div class="app-wrap">
+
+    <!-- HEADER: 3-Store Switcher + Live JST Clock -->
+    <header class="salon-header">
+      <div class="store-tabs" id="storeTabs">
+        <button type="button" class="store-tab is-active" data-store="gotanda">五反田シンデレラ</button>
+        <button type="button" class="store-tab" data-store="tachikawa">立川ビッグラブ</button>
+        <button type="button" class="store-tab" data-store="hachioji">八王子アリス</button>
+      </div>
+      <div class="header-meta-row">
+        <div class="brand-title-wrap">
+          <span class="brand-crest en-serif" id="hdrCrest">CINDERELLA</span>
+          <span class="brand-name-ja" id="hdrArea">五反田駅東口 徒歩3分｜10:00〜24:00</span>
+        </div>
+        <span class="live-clock-pill num-tabular" id="liveClockPill">
+          <i class="live-dot"></i><span id="liveClockText">--:-- 自動判定</span>
+        </span>
+      </div>
+    </header>
+
+    <!-- STICKY TOTAL HERO RECEIPT -->
+    <div class="sticky-hero-wrap">
+      <section class="receipt-hero" aria-live="polite">
+        <div class="hero-top-row">
+          <div class="hero-label-col">
+            <span class="hero-eyebrow en-serif">TOTAL ESTIMATE ｜ お支払い総額</span>
+            <div class="hero-selection-summary" id="heroSummaryText">マンツーマン 30分 ／ フリー</div>
+          </div>
+          <div class="hero-price-col">
+            <div class="hero-strike-row" id="heroStrikeRow"></div>
+            <div class="hero-total-num num-tabular">
+              <span class="hero-total-yen">¥</span><span id="heroTotalNum">7,000</span><span class="hero-tax-tag">税込</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-breakdown-bar num-tabular" id="heroBreakdownBar"></div>
+
+        <div class="hero-guarantees">
+          <span class="g-chip"><b class="g-check">✓</b>入会金・年会費 ¥0</span>
+          <span class="g-chip"><b class="g-check">✓</b>サービス料・深夜割増 ¥0</span>
+          <span class="g-chip"><b class="g-check">✓</b>カード決済手数料 ¥0</span>
+        </div>
+      </section>
+    </div>
+
+    <!-- DYNAMIC BANNERS (Auto Set-Discount / Eligibility Alerts) -->
+    <div class="calc-bonus-banner" id="bonusBanner"></div>
+    <div class="calc-notice" id="noticeBanner"></div>
+
+    <!-- STEP 1: TIME BAND -->
+    <section class="step-card">
+      <div class="step-hdr">
+        <div class="step-title-group">
+          <span class="step-num en-serif">STEP 1</span>
+          <h2 class="step-title">ご来店時間帯</h2>
+        </div>
+        <button type="button" class="reset-auto-btn" id="syncNowBtn" style="display:none;">現在時刻に戻す</button>
+        <span class="step-sub-hint" id="timeBandHint">現在時刻で自動選択中</span>
+      </div>
+      <div class="grid-3" id="timeBandGrid"></div>
+    </section>
+
+    <!-- STEP 2: COURSE & DURATION -->
+    <section class="step-card">
+      <div class="step-hdr">
+        <div class="step-title-group">
+          <span class="step-num en-serif">STEP 2</span>
+          <h2 class="step-title">コース種類・分数</h2>
+        </div>
+        <span class="step-sub-hint" id="courseStoreHint">全コース前払い明朗会計</span>
+      </div>
+      <div class="cat-strip" id="courseCatStrip"></div>
+      <div id="courseItemsGrid" class="grid-3"></div>
+    </section>
+
+    <!-- STEP 3: NOMINATION -->
+    <section class="step-card">
+      <div class="step-hdr">
+        <div class="step-title-group">
+          <span class="step-num en-serif">STEP 3</span>
+          <h2 class="step-title">ご指名スタイル</h2>
+        </div>
+        <span class="step-sub-hint" id="nomHintText">受付パネルを見てからでも選択可</span>
+      </div>
+      <div id="nomMainGrid" class="grid-3"></div>
+      <div id="nomSubBox" style="display:none;"></div>
+    </section>
+
+    <!-- STEP 4: OPTIONS & ARCHITECTURAL SEAT COMPARISON -->
+    <section class="step-card">
+      <div class="step-hdr">
+        <div class="step-title-group">
+          <span class="step-num en-serif">STEP 4</span>
+          <h2 class="step-title">オプション追加（任意）</h2>
+        </div>
+        <button type="button" class="vip-diagram-btn" id="toggleVipDiagramBtn">✨ VIP広さ図解を見る</button>
+      </div>
+
+      <!-- Cast-Exposure-Zero Architectural SVG Comparison -->
+      <div class="vip-diagram-panel" id="vipDiagramPanel">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <span style="font-size:11.5px;font-weight:700;color:#5a4118;">通常シートと V.I.P SEAT の空間比較（イラスト図解）</span>
+          <span style="font-size:10px;color:#8a6b32;font-weight:700;">横幅 約1.5倍ワイド</span>
+        </div>
+        <svg viewBox="0 0 460 128" width="100%" style="display:block;border-radius:7px;background:#ffffff;border:1px solid rgba(203,176,122,0.45);" aria-label="通常シートとVIPシートの広さ比較図">
+          <!-- Left: Standard Booth (1.0x) -->
+          <g transform="translate(14, 12)">
+            <rect x="0" y="0" width="172" height="104" rx="7" fill="#faf8fc" stroke="#d5c8e5" stroke-width="1.5"/>
+            <text x="86" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="#5b4c6e">通常シート（標準幅 1.0x）</text>
+            <!-- Compact 2-person sofa top-down -->
+            <rect x="30" y="30" width="112" height="44" rx="6" fill="#ece6f5" stroke="#b9a6d4" stroke-width="1.4"/>
+            <rect x="30" y="30" width="112" height="12" rx="4" fill="#d8cbeB"/>
+            <line x1="86" y1="42" x2="86" y2="74" stroke="#c3b2dc" stroke-dasharray="3,2"/>
+            <text x="86" y="92" text-anchor="middle" font-size="12" fill="#77688a">密着感のある標準2名掛け</text>
+          </g>
+          <!-- Right: VIP Wide Seat (1.5x) -->
+          <g transform="translate(200, 12)">
+            <rect x="0" y="0" width="246" height="104" rx="7" fill="#fdfaf2" stroke="#cbb07a" stroke-width="2"/>
+            <text x="123" y="18" text-anchor="middle" font-size="12" font-weight="800" fill="#8b6520">👑 V.I.P SEAT（1.5倍ワイド特別空間）</text>
+            <!-- Wide lounge sofa + side table -->
+            <rect x="20" y="28" width="174" height="48" rx="8" fill="#f6ebd2" stroke="#bfa065" stroke-width="1.6"/>
+            <rect x="20" y="28" width="174" height="13" rx="4" fill="#e6d2a6"/>
+            <rect x="30" y="45" width="44" height="24" rx="5" fill="#fffdf8" stroke="#d4b982"/>
+            <rect x="202" y="34" width="26" height="38" rx="4" fill="#efe1c0" stroke="#bfa065"/>
+            <text x="123" y="92" text-anchor="middle" font-size="12" font-weight="700" fill="#7a581b">足を伸ばして寝そべれる楽な姿勢◎</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="opt-list" id="optionsList"></div>
+    </section>
+
+    <!-- STEP 5: PAYMENT METHOD & DISCOUNTS -->
+    <section class="step-card">
+      <div class="step-hdr">
+        <div class="step-title-group">
+          <span class="step-num en-serif">STEP 5</span>
+          <h2 class="step-title">お支払い方法・各種割引</h2>
+        </div>
+        <span class="step-sub-hint">※割引の併用不可</span>
+      </div>
+
+      <div class="grid-2" id="payMethodGrid"></div>
+      <div id="cardBrandsNote" style="font-size:11px;color:var(--ok-ink);background:var(--ok-bg);border:1px solid var(--ok-border);border-radius:7px;padding:5.5px 9px;font-weight:600;display:none;"></div>
+
+      <div style="font-size:11.5px;font-weight:700;color:var(--ink-sub);margin-top:2px;">ご利用予定の割引・イベント特典（1つ選択）</div>
+      <div class="discount-grid" id="discountGrid"></div>
+    </section>
+
+    <!-- FOOTER CONCIERGE ACTIONS -->
+    <div class="cta-box">
+      <button type="button" class="btn-primary-pass" id="openOrderPassBtn">
+        <span>📋 受付提示用オーダー画面を表示（会話不要・見せるだけ）</span>
+      </button>
+      <div class="sub-cta-grid">
+        <a id="ctaScheduleLink" href="https://gotanda-cinderella.com/schedule.php" target="_blank" rel="noopener noreferrer" class="btn-sub-link">📅 本日の出勤表</a>
+        <a id="ctaLineLink" href="https://backend.listy2026.com/a/fHlW_TTf" target="_blank" rel="noopener noreferrer" class="btn-sub-link is-line">💬 公式LINE割</a>
+        <a id="ctaTelLink" href="tel:03-5791-5400" class="btn-sub-link">📞 お電話確認</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- RECEPTION ORDER PASS MODAL -->
+  <div class="pass-backdrop" id="orderPassModal" role="dialog" aria-modal="true">
+    <div class="pass-modal">
+      <div class="pass-hdr">
+        <div class="en-serif" style="font-size:10px;color:var(--gold-bright);font-weight:700;">RECEPTION ORDER PASS</div>
+        <div class="ja-mincho" style="font-size:16px;font-weight:700;margin-top:2px;" id="passStoreTitle">五反田シンデレラ 受付ご提示画面</div>
+      </div>
+      <div class="pass-body">
+        <div id="passRowsContainer"></div>
+        <div class="pass-total-box num-tabular">
+          <span style="font-size:12.5px;font-weight:700;color:#5a4118;">お支払い総額（前払い・税込）</span>
+          <span style="font-size:24px;font-weight:800;color:#2f2140;" id="passTotalText">¥7,000</span>
+        </div>
+        <div class="pass-guide-note" id="passGuideNote"></div>
+        <button type="button" class="btn-primary-pass" id="closeOrderPassBtn" style="padding:10.5px;">閉じる</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       OFFICIAL 3-STORE PRICING & EVENT SPECIFICATION (VERIFIED FROM LIVE HPs)
+       ========================================================================= */
+    const STORE_DATA = {
+      gotanda: {
+        key: "gotanda",
+        name: "五反田シンデレラ",
+        crest: "CINDERELLA",
+        areaInfo: "五反田駅東口 徒歩3分｜10:00〜24:00",
+        tel: "03-5791-5400",
+        baseUrl: "https://gotanda-cinderella.com",
+        lineUrl: "https://backend.listy2026.com/a/fHlW_TTf",
+        cardBrands: "VISA / MASTER / JCB / AMEX / Diners Club（決済手数料 0円）",
+        timeBands: [
+          { id: "day",   icon: "☀️", label: "朝・昼", range: "OPEN〜14:59", startH: 5,  endH: 14 },
+          { id: "eve",   icon: "🌆", label: "夕方",   range: "15:00〜17:59", startH: 15, endH: 17 },
+          { id: "night", icon: "🌙", label: "夜",     range: "18:00〜LAST",  startH: 18, endH: 4  }
+        ],
+        categories: [
+          { id: "m2m",    label: "マンツーマン" },
+          { id: "rotate", label: "回転コース" },
+          { id: "wrot",   label: "W回転(30分×2)" },
+          { id: "harem",  label: "3Pハーレム" }
+        ],
+        courses: [
+          { id: "m2m_30", cat: "m2m",    title: "30分", sub: "1対1の基本コース",     mins: 30, casts: 1, prices: { day: 7000,  eve: 8000,  night: 9000  }, nomFee: 2000 },
+          { id: "m2m_45", cat: "m2m",    title: "45分", sub: "一番人気の余裕枠",     mins: 45, casts: 1, prices: { day: 10500, eve: 12000, night: 13500 }, nomFee: 3000 },
+          { id: "m2m_60", cat: "m2m",    title: "60分", sub: "ゆったりロング堪能",   mins: 60, casts: 1, prices: { day: 14000, eve: 16000, night: 18000 }, nomFee: 4000 },
+          { id: "rot_30", cat: "rotate", title: "30分 2回転", sub: "15分×2名をご案内", mins: 30, casts: 2, prices: { day: 8000,  eve: 9000,  night: 10000 }, nomFee: 2000 },
+          { id: "rot_45", cat: "rotate", title: "45分 3回転", sub: "15分×3名をご案内", mins: 45, casts: 3, prices: { day: 12000, eve: 13500, night: 15000 }, nomFee: 2000 },
+          { id: "rot_60", cat: "rotate", title: "60分 4回転", sub: "15分×4名をご案内", mins: 60, casts: 4, prices: { day: 16000, eve: 18000, night: 20000 }, nomFee: 2000 },
+          { id: "wrot_60",cat: "wrot",   title: "60分 W回転", sub: "30分×2名をじっくり",mins: 60, casts: 2, prices: { day: 14000, eve: 16000, night: 18000 }, nomFee: 2000 },
+          { id: "har_30", cat: "harem",  title: "30分 3Pハーレム", sub: "2名同時のおもてなし", mins: 30, casts: 2, prices: { day: 16000, eve: 18000, night: 20000 }, nomFee: 2000 }
+        ],
+        ext5Fee: 500,
+        ext5Note: "マンツーマン限定・特別価格 ¥500（通常 ¥1,500）",
+        ext5M2mOnly: true,
+        hasSetDiscount: false,
+        discounts: [
+          { id: "none",       name: "割引なし（通常料金）", cond: "そのままの明朗基本料金", amount: 0, cashOnly: false, allowHon: true },
+          { id: "line_new",   name: "公式LINE 新規登録割", cond: "友だち追加クーポン提示", amount: 2000, cashOnly: true, allowHon: true, presentNote: "受付にて公式LINEのクーポン画面をご提示ください。" },
+          { id: "daily_1000", name: "毎日開催！月間イベント割", cond: "全コース対象・本指名もOK（現金）", amount: 1000, cashOnly: true, allowHon: true, presentNote: "受付にて「HPの毎日1,000円割引イベント」とお伝えください。" },
+          { id: "early_4000", name: "早割 4,000円ポッキリ", cond: "OPEN〜12時案内・マンツー30分FREE", amount: 3000, cashOnly: true, allowHon: false, onlyCourse: "m2m_30", onlyBand: "day", freeOnly: true, presentNote: "OPEN〜12:00までに案内可能なマンツーマン30分フリー限定の特別価格です。" },
+          { id: "tue_thu",    name: "火曜・木曜イベント割", cond: "火:全コース / 木:マンツー（本指名除く）", amount: 2000, cashOnly: true, allowHon: false, presentNote: "火曜は画面提示、木曜は写メ日記イイネ＆当日合言葉のご提示で適用されます（本指名除く）。" },
+          { id: "fri_game",   name: "金曜限定！勝負イベント", cond: "スタッフと勝負勝利時（本指名除く）", amount: 2500, cashOnly: true, allowHon: false, presentNote: "金曜日限定・受付での1発勝負に勝つと全コース2,500円OFF（現金のみ・本指名除く）。" },
+          { id: "sat_1500",   name: "土曜14〜19時 マンツー割", cond: "土曜14〜19時・本指名も利用OK", amount: 1500, cashOnly: true, allowHon: true, onlyCat: "m2m", presentNote: "土曜日14:00〜19:00のマンツーマンコースでご利用いただけます（本指名様もOK）。" },
+          { id: "mon_wrot",   name: "月曜限定！夢のW回転割", cond: "昼夕¥13,000/夜¥16,000＋1名指名無料", amount: 2000, dynamic: "mon_wrot", cashOnly: true, allowHon: false, onlyCourse: "wrot_60", presentNote: "月曜日限定・W回転コース特別価格＋1名様分のご指名料無料（現金のみ・本指名除く・画面提示）。" },
+          { id: "sun_45",     name: "日曜18時〜 45分¥12,000", cond: "日曜夜マンツー45分特別価格（本指名除く）", amount: 1500, cashOnly: true, allowHon: false, onlyCourse: "m2m_45", onlyBand: "night", presentNote: "毎週日曜18:00〜マンツーマン45分コース ¥12,000（現金のみ・本指名除く）。" },
+          { id: "member",     name: "メンバーズ割（名刺持参）", cond: "当店の名刺ご持参の方", amount: 1000, cashOnly: true, allowHon: true, presentNote: "受付にて当店の名刺をご提示ください。" },
+          { id: "stu_grp",    name: "学割 ／ 団体割（3名〜）", cond: "学生証提示 または 3名様以上", amount: 2000, cashOnly: true, allowHon: true, presentNote: "受付にて学生証のご提示、または3名様以上でのご来店で適用されます。" }
+        ]
+      },
+
+      tachikawa: {
+        key: "tachikawa",
+        name: "立川ビッグラブ",
+        crest: "BIG LOVE",
+        areaInfo: "立川駅南口 徒歩2分｜10:00〜24:00",
+        tel: "042-521-6226",
+        baseUrl: "https://tachikawa-biglove.com",
+        lineUrl: "https://backend.listy2026.com/a/i3Ci7R82",
+        cardBrands: "VISA / MASTER（決済手数料 0円）",
+        timeBands: [
+          { id: "day",   icon: "☀️", label: "朝・昼", range: "OPEN〜16:59", startH: 5,  endH: 16 },
+          { id: "eve",   icon: "🌆", label: "夕方",   range: "17:00〜18:59", startH: 17, endH: 18 },
+          { id: "night", icon: "🌙", label: "夜",     range: "19:00〜LAST",  startH: 19, endH: 4  }
+        ],
+        categories: [
+          { id: "m2m",    label: "マンツーマン" },
+          { id: "rotate", label: "回転コース" },
+          { id: "wrot",   label: "W回転(30分×2)" }
+        ],
+        courses: [
+          { id: "m2m_30", cat: "m2m",    title: "30分", sub: "1対1の基本コース",     mins: 30, casts: 1, prices: { day: 7000,  eve: 8000,  night: 9000  }, nomFee: 2000 },
+          { id: "m2m_45", cat: "m2m",    title: "45分", sub: "一番人気の余裕枠",     mins: 45, casts: 1, prices: { day: 10500, eve: 12000, night: 13500 }, nomFee: 3000 },
+          { id: "m2m_60", cat: "m2m",    title: "60分", sub: "ゆったりロング堪能",   mins: 60, casts: 1, prices: { day: 14000, eve: 16000, night: 18000 }, nomFee: 4000 },
+          { id: "rot_30", cat: "rotate", title: "30分 2回転", sub: "15分×2名をご案内", mins: 30, casts: 2, prices: { day: 8000,  eve: 9000,  night: 10000 }, nomFee: 2000 },
+          { id: "rot_45", cat: "rotate", title: "45分 3回転", sub: "15分×3名をご案内", mins: 45, casts: 3, prices: { day: 12000, eve: 13500, night: 15000 }, nomFee: 2000 },
+          { id: "rot_60", cat: "rotate", title: "60分 4回転", sub: "15分×4名をご案内", mins: 60, casts: 4, prices: { day: 16000, eve: 18000, night: 20000 }, nomFee: 2000 },
+          { id: "wrot_60",cat: "wrot",   title: "60分 W回転", sub: "30分×2名をじっくり",mins: 60, casts: 2, prices: { day: 14000, eve: 16000, night: 18000 }, nomFee: 2000 }
+        ],
+        ext5Fee: 1000,
+        ext5Note: "VIPシートと同時選択で『セット割（-¥500）』が自動適用！",
+        ext5M2mOnly: false,
+        hasSetDiscount: true,
+        discounts: [
+          { id: "none",     name: "割引なし（通常料金）", cond: "そのままの明朗基本料金", amount: 0, cashOnly: false, allowHon: true, allowWithSet: true },
+          { id: "hp_any",   name: "HP限定！いつでも割", cond: "画面提示・現金限定・セット割と併用OK", amount: 1000, cashOnly: true, allowHon: true, allowWithSet: true, presentNote: "受付にて公式HPの『いつでも割』画面をご提示ください（現金のみ・事前予約時は利用不可・セット割と併用可）。" },
+          { id: "member",   name: "メンバーズ割（名刺持参）", cond: "当店の名刺ご持参の方", amount: 1000, cashOnly: true, allowHon: true, allowWithSet: false, presentNote: "受付にて当店の名刺をご提示ください（※セット割はHP割のみ併用可）。" },
+          { id: "stu_grp",  name: "学割 ／ 団体割（3名〜）", cond: "学生証提示 または 3名様以上", amount: 2000, cashOnly: true, allowHon: true, allowWithSet: false, presentNote: "受付にて学生証のご提示、または3名様以上でのご来店で適用されます（※セット割はHP割のみ併用可）。" }
+        ]
+      },
+
+      hachioji: {
+        key: "hachioji",
+        name: "八王子アリス",
+        crest: "ALICE",
+        areaInfo: "八王子駅北口 徒歩1分｜10:00〜24:00",
+        tel: "042-628-7015",
+        baseUrl: "https://alice-hachiouji.com",
+        lineUrl: "https://backend.listy2026.com/a/Szvw9uVH",
+        cardBrands: "VISA / MASTER / JCB / AMEX / Diners Club（決済手数料 0円）",
+        timeBands: [
+          { id: "day",   icon: "☀️", label: "朝・昼", range: "OPEN〜16:59", startH: 5,  endH: 16 },
+          { id: "eve",   icon: "🌆", label: "夕方",   range: "17:00〜18:59", startH: 17, endH: 18 },
+          { id: "night", icon: "🌙", label: "夜",     range: "19:00〜LAST",  startH: 19, endH: 4  }
+        ],
+        categories: [
+          { id: "m2m",    label: "マンツーマン" },
+          { id: "rotate", label: "回転コース" },
+          { id: "wrot",   label: "W回転(30分×2)" },
+          { id: "harem",  label: "3Pハーレム" }
+        ],
+        courses: [
+          { id: "m2m_30", cat: "m2m",    title: "30分", sub: "1対1の基本コース",     mins: 30, casts: 1, prices: { day: 7000,  eve: 8000,  night: 9000  }, nomFee: 2000 },
+          { id: "m2m_45", cat: "m2m",    title: "45分", sub: "一番人気の余裕枠",     mins: 45, casts: 1, prices: { day: 10500, eve: 12000, night: 13500 }, nomFee: 3000 },
+          { id: "m2m_60", cat: "m2m",    title: "60分", sub: "ゆったりロング堪能",   mins: 60, casts: 1, prices: { day: 14000, eve: 16000, night: 18000 }, nomFee: 4000 },
+          { id: "rot_30", cat: "rotate", title: "30分 2回転", sub: "15分×2名をご案内", mins: 30, casts: 2, prices: { day: 8000,  eve: 9000,  night: 10000 }, nomFee: 2000 },
+          { id: "rot_45", cat: "rotate", title: "45分 3回転", sub: "15分×3名をご案内", mins: 45, casts: 3, prices: { day: 12000, eve: 13500, night: 15000 }, nomFee: 2000 },
+          { id: "rot_60", cat: "rotate", title: "60分 4回転", sub: "15分×4名をご案内", mins: 60, casts: 4, prices: { day: 16000, eve: 18000, night: 20000 }, nomFee: 2000 },
+          { id: "wrot_60",cat: "wrot",   title: "60分 W回転", sub: "30分×2名をじっくり",mins: 60, casts: 2, prices: { day: 14000, eve: 16000, night: 18000 }, nomFee: 2000 },
+          { id: "har_30", cat: "harem",  title: "30分 3Pハーレム", sub: "2名同時のおもてなし", mins: 30, casts: 2, prices: { day: 16000, eve: 18000, night: 20000 }, nomFee: 2000 }
+        ],
+        ext5Fee: 500,
+        ext5Note: "マンツーマン限定・特別価格 ¥500（通常 ¥1,500）",
+        ext5M2mOnly: true,
+        hasSetDiscount: false,
+        discounts: [
+          { id: "none",      name: "割引なし（通常料金）", cond: "そのままの明朗基本料金", amount: 0, cashOnly: false, allowHon: true },
+          { id: "line_new",  name: "公式LINE 新規登録割", cond: "友だち追加クーポン提示", amount: 2000, cashOnly: true, allowHon: true, presentNote: "受付にて公式LINEの友だち追加クーポン画面をご提示ください。" },
+          { id: "hp_fair",   name: "HPイベント割（フェア等）", cond: "新入発掘フェア等の開催イベント", amount: 2000, cashOnly: true, allowHon: false, presentNote: "受付にて公式HPのイベント画面をご提示ください（※イベント条件に準じます）。" },
+          { id: "member",    name: "メンバーズ割（名刺持参）", cond: "当店の名刺ご持参の方", amount: 1000, cashOnly: true, allowHon: true, presentNote: "受付にて当店の名刺をご提示ください。" },
+          { id: "stu_grp",   name: "学割 ／ 団体割（3名〜）", cond: "学生証提示 または 3名様以上", amount: 2000, cashOnly: true, allowHon: true, presentNote: "受付にて学生証のご提示、または3名様以上でのご来店で適用されます。" }
+        ]
+      }
+    };
+
+    const DOW_JA = ["日", "月", "火", "水", "木", "金", "土"];
+
+    const state = {
+      storeKey: "gotanda",
+      autoTime: true,
+      timeBand: "day",
+      catId: "m2m",
+      courseId: "m2m_30",
+      nomType: "free",      // "free" | "panel" | "hon"
+      multiNomCount: 0,     // for multi-cast courses: 0..casts
+      multiHasHon: false,
+      specialNomCount: 0,   // +1,000 yen per special-nomination cast on honshimei
+      optVip: false,
+      optExt5: false,
+      optRedBlock: false,
+      payMethod: "cash",    // "cash" | "card"
+      discountId: "none"
+    };
+
+    function getJstNow() {
+      const now = new Date();
+      const jstStr = now.toLocaleString("en-US", { timeZone: "Asia/Tokyo" });
+      return new Date(jstStr);
+    }
+
+    function detectStoreBand(storeKey) {
+      const d = getJstNow();
+      const h = d.getHours();
+      if (storeKey === "gotanda") {
+        if (h >= 5 && h <= 14) return "day";
+        if (h >= 15 && h <= 17) return "eve";
+        return "night";
+      } else {
+        if (h >= 5 && h <= 16) return "day";
+        if (h >= 17 && h <= 18) return "eve";
+        return "night";
+      }
+    }
+
+    function getVipPrice(mins) {
+      if (mins === 45) return 1500;
+      if (mins >= 60) return 2000;
+      return 1000;
+    }
+
+    function getActiveStore() {
+      return STORE_DATA[state.storeKey];
+    }
+
+    function getActiveCourse() {
+      const st = getActiveStore();
+      return st.courses.find(c => c.id === state.courseId) || st.courses[0];
+    }
+
+    function sanitizeStateForStore() {
+      const st = getActiveStore();
+      if (state.autoTime) {
+        state.timeBand = detectStoreBand(state.storeKey);
+      }
+      if (!st.categories.some(c => c.id === state.catId)) {
+        state.catId = "m2m";
+      }
+      const catCourses = st.courses.filter(c => c.cat === state.catId);
+      if (!catCourses.some(c => c.id === state.courseId)) {
+        state.courseId = catCourses[0].id;
+      }
+      const crs = getActiveCourse();
+      if (crs.casts === 1) {
+        state.multiNomCount = state.nomType === "free" ? 0 : 1;
+        if (state.nomType !== "hon") state.specialNomCount = 0;
+        else state.specialNomCount = Math.min(1, state.specialNomCount);
+      } else {
+        if (state.multiNomCount > crs.casts) state.multiNomCount = crs.casts;
+        if (state.multiNomCount === 0) {
+          state.multiHasHon = false;
+          state.specialNomCount = 0;
+        } else if (!state.multiHasHon) {
+          state.specialNomCount = 0;
+        } else {
+          state.specialNomCount = Math.min(state.multiNomCount, state.specialNomCount);
+        }
+      }
+      const isFree = crs.casts === 1 ? state.nomType === "free" : state.multiNomCount === 0;
+      if (!isFree) state.optRedBlock = false;
+      if (st.ext5M2mOnly && crs.cat !== "m2m") state.optExt5 = false;
+
+      if (!st.discounts.some(d => d.id === state.discountId)) {
+        state.discountId = "none";
+      }
+    }
+
+    function calculatePricing() {
+      const st = getActiveStore();
+      const crs = getActiveCourse();
+      const basePrice = crs.prices[state.timeBand];
+
+      // Nomination fee
+      let nomFee = 0;
+      let isFree = true;
+      let hasHon = false;
+      if (crs.casts === 1) {
+        isFree = (state.nomType === "free");
+        hasHon = (state.nomType === "hon");
+        nomFee = isFree ? 0 : crs.nomFee;
+      } else {
+        isFree = (state.multiNomCount === 0);
+        hasHon = (!isFree && state.multiHasHon);
+        nomFee = state.multiNomCount * crs.nomFee;
+      }
+      const specialFee = hasHon ? (state.specialNomCount * 1000) : 0;
+
+      // Options
+      const vipFee = state.optVip ? getVipPrice(crs.mins) : 0;
+      const extFee = state.optExt5 ? st.ext5Fee : 0;
+      const redFee = (isFree && state.optRedBlock) ? 1000 : 0;
+
+      // Tachikawa Set Discount check (+5m + VIP => -500, combinable only with none or hp_any)
+      const discObj = st.discounts.find(d => d.id === state.discountId) || st.discounts[0];
+      let setDiscAmt = 0;
+      let notices = [];
+      let bonuses = [];
+
+      if (st.hasSetDiscount && state.optVip && state.optExt5) {
+        if (discObj.allowWithSet !== false) {
+          setDiscAmt = 500;
+          const setTotal = vipFee + extFee - 500;
+          bonuses.push(`🎉 立川限定『セット割（VIP＋5分延長）』が自動適用されました！（オプション計 ¥${setTotal.toLocaleString()} ／ ¥500お得）`);
+        } else {
+          notices.push(`※立川の『セット割（-¥500）』はHPいつでも割のみ併用可能なため、現在は「${discObj.name}」を優先適用しています。`);
+        }
+      }
+
+      // Validate selected discount eligibility
+      let appliedDiscAmt = 0;
+      let discInvalidReason = "";
+
+      if (discObj.id !== "none") {
+        let dynAmt = discObj.amount;
+        if (discObj.dynamic === "mon_wrot" && crs.id === "wrot_60") {
+          const targetBase = state.timeBand === "night" ? 16000 : 13000;
+          const nomFree = state.multiNomCount >= 1 ? 2000 : 0;
+          dynAmt = (basePrice - targetBase) + nomFree;
+        }
+        if (discObj.onlyCourse && crs.id !== discObj.onlyCourse) {
+          discInvalidReason = `「${discObj.name}」は対象コース限定のため、現在のコースでは通常計算となっています。`;
+        } else if (discObj.onlyCat && crs.cat !== discObj.onlyCat) {
+          discInvalidReason = `「${discObj.name}」はマンツーマンコース限定のため、現在のコースでは通常計算となっています。`;
+        } else if (discObj.onlyBand && state.timeBand !== discObj.onlyBand) {
+          discInvalidReason = `「${discObj.name}」は対象時間帯限定のため、選択中の時間帯では通常計算となっています。`;
+        } else if (discObj.freeOnly && !isFree) {
+          discInvalidReason = `「${discObj.name}」はフリー限定のため、ご指名ありの場合は対象外となります。`;
+        } else if (!discObj.allowHon && hasHon) {
+          discInvalidReason = `「${discObj.name}」は本指名様対象外のため適用外となっています（本指名でも使える割引をご選択いただけます）。`;
+        } else if (discObj.cashOnly && state.payMethod === "card") {
+          const cashHypo = Math.max(0, basePrice + nomFee + specialFee + vipFee + extFee + redFee - setDiscAmt - dynAmt);
+          discInvalidReason = `「${discObj.name}」は現金払い限定のため、カード決済（手数料0円）では通常料金となります。現金払いなら ¥${cashHypo.toLocaleString()}（-¥${dynAmt.toLocaleString()}お得）でご利用いただけます。`;
+        } else {
+          appliedDiscAmt = dynAmt;
+        }
+      }
+
+      if (discInvalidReason) notices.push(discInvalidReason);
+
+      const rawSubtotal = basePrice + nomFee + specialFee + vipFee + extFee + redFee;
+      const totalDiscount = setDiscAmt + appliedDiscAmt;
+      const finalTotal = Math.max(0, rawSubtotal - totalDiscount);
+
+      return {
+        st,
+        crs,
+        basePrice,
+        nomFee,
+        specialFee,
+        vipFee,
+        extFee,
+        redFee,
+        setDiscAmt,
+        appliedDiscAmt,
+        totalDiscount,
+        rawSubtotal,
+        finalTotal,
+        isFree,
+        hasHon,
+        discObj,
+        discApplied: appliedDiscAmt > 0,
+        notices,
+        bonuses
+      };
+    }
+
+    function renderAll() {
+      sanitizeStateForStore();
+      const res = calculatePricing();
+      const { st, crs } = res;
+
+      document.body.setAttribute("data-store", st.key);
+
+      // Update Store Tabs & Header
+      document.querySelectorAll("#storeTabs .store-tab").forEach(btn => {
+        btn.classList.toggle("is-active", btn.dataset.store === st.key);
+      });
+      document.getElementById("hdrCrest").textContent = st.crest;
+      document.getElementById("hdrArea").textContent = st.areaInfo;
+
+      // Clock badge
+      const jst = getJstNow();
+      const hh = String(jst.getHours()).padStart(2, "0");
+      const mm = String(jst.getMinutes()).padStart(2, "0");
+      const dow = DOW_JA[jst.getDay()];
+      document.getElementById("liveClockText").textContent = `${hh}:${mm}(${dow}) リアルタイム連動`;
+
+      // STEP 1: Time Bands
+      const liveBandId = detectStoreBand(st.key);
+      document.getElementById("syncNowBtn").style.display = state.autoTime ? "none" : "inline-block";
+      document.getElementById("timeBandHint").style.display = state.autoTime ? "inline" : "none";
+
+      const tbGrid = document.getElementById("timeBandGrid");
+      tbGrid.innerHTML = st.timeBands.map(tb => {
+        const isNow = (tb.id === liveBandId);
+        const active = (tb.id === state.timeBand);
+        return `
+          <button type="button" class="choice-btn num-tabular ${active ? "is-active" : ""}" data-tb="${tb.id}">
+            ${isNow ? `<span class="c-badge-now">現在</span>` : ""}
+            <span class="c-main">${tb.icon} ${tb.label}</span>
+            <span class="c-sub">${tb.range}</span>
+          </button>
+        `;
+      }).join("");
+      tbGrid.querySelectorAll("button[data-tb]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.timeBand = btn.dataset.tb;
+          state.autoTime = (state.timeBand === liveBandId);
+          renderAll();
+        });
+      });
+
+      // STEP 2: Categories & Courses
+      const catStrip = document.getElementById("courseCatStrip");
+      catStrip.innerHTML = st.categories.map(cat => `
+        <button type="button" class="cat-pill ${cat.id === state.catId ? "is-active" : ""}" data-cat="${cat.id}">
+          ${cat.label}
+        </button>
+      `).join("");
+      catStrip.querySelectorAll("button[data-cat]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.catId = btn.dataset.cat;
+          const first = st.courses.find(c => c.cat === state.catId);
+          if (first) state.courseId = first.id;
+          renderAll();
+        });
+      });
+
+      const catCourses = st.courses.filter(c => c.cat === state.catId);
+      const cGrid = document.getElementById("courseItemsGrid");
+      cGrid.className = catCourses.length === 1 ? "grid-2" : "grid-3";
+      cGrid.innerHTML = catCourses.map(c => {
+        const p = c.prices[state.timeBand];
+        return `
+          <button type="button" class="choice-btn num-tabular ${c.id === state.courseId ? "is-active" : ""}" data-cid="${c.id}" style="${catCourses.length === 1 ? "grid-column: 1 / -1; padding: 10px;" : ""}">
+            <span class="c-main">${c.title}</span>
+            <span class="c-sub">${c.sub}</span>
+            <span class="c-price">¥${p.toLocaleString()}</span>
+          </button>
+        `;
+      }).join("");
+      cGrid.querySelectorAll("button[data-cid]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.courseId = btn.dataset.cid;
+          renderAll();
+        });
+      });
+
+      // STEP 3: Nomination
+      const nomGrid = document.getElementById("nomMainGrid");
+      const nomSub = document.getElementById("nomSubBox");
+
+      if (crs.casts === 1) {
+        nomGrid.className = "grid-3";
+        const nf = crs.nomFee;
+        const nomOpts = [
+          { id: "free",  title: "フリー", sub: "指名なし・おまかせ", price: "¥0" },
+          { id: "panel", title: "場内・写真指名", sub: "当日パネルから選択", price: `+¥${nf.toLocaleString()}` },
+          { id: "hon",   title: "本指名", sub: "お気に入りの子を指名", price: `+¥${nf.toLocaleString()}` }
+        ];
+        nomGrid.innerHTML = nomOpts.map(o => `
+          <button type="button" class="choice-btn num-tabular ${state.nomType === o.id ? "is-active" : ""}" data-nom="${o.id}">
+            <span class="c-main">${o.title}</span>
+            <span class="c-sub">${o.sub}</span>
+            <span class="c-price">${o.price}</span>
+          </button>
+        `).join("");
+        nomGrid.querySelectorAll("button[data-nom]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.nomType = btn.dataset.nom;
+            if (state.nomType !== "hon") state.specialNomCount = 0;
+            renderAll();
+          });
+        });
+
+        if (state.nomType === "hon") {
+          nomSub.style.display = "block";
+          const isSp = state.specialNomCount === 1;
+          nomSub.innerHTML = `
+            <div class="sub-config-box">
+              <div class="sub-config-label">
+                <span>👑『特別指名』マークのキャストですか？</span>
+                <span class="sub-config-note">HPプロフィールに「特別指名」表記がある看板キャストのみ +¥1,000</span>
+              </div>
+              <button type="button" class="toggle-pill num-tabular ${isSp ? "is-active" : ""}" id="spNomToggleBtn">
+                ${isSp ? "✓ 特別指名あり (+¥1,000)" : "対象外 (¥0)"}
+              </button>
+            </div>
+          `;
+          document.getElementById("spNomToggleBtn").addEventListener("click", () => {
+            state.specialNomCount = isSp ? 0 : 1;
+            renderAll();
+          });
+        } else {
+          nomSub.style.display = "none";
+          nomSub.innerHTML = "";
+        }
+      } else {
+        // Multi-cast nomination selector (0 .. crs.casts)
+        const cols = crs.casts + 1 <= 3 ? "grid-3" : "grid-2";
+        nomGrid.className = cols;
+        let html = "";
+        for (let cnt = 0; cnt <= crs.casts; cnt++) {
+          const fee = cnt * crs.nomFee;
+          const lbl = cnt === 0 ? "全員フリー" : `${cnt}名 ご指名`;
+          const sub = cnt === 0 ? `${crs.casts}名ともおまかせ` : `1名 ¥2,000 × ${cnt}名`;
+          html += `
+            <button type="button" class="choice-btn num-tabular ${state.multiNomCount === cnt ? "is-active" : ""}" data-mcnt="${cnt}">
+              <span class="c-main">${lbl}</span>
+              <span class="c-sub">${sub}</span>
+              <span class="c-price">${fee === 0 ? "¥0" : `+¥${fee.toLocaleString()}`}</span>
+            </button>
+          `;
+        }
+        nomGrid.innerHTML = html;
+        nomGrid.querySelectorAll("button[data-mcnt]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.multiNomCount = parseInt(btn.dataset.mcnt, 10);
+            renderAll();
+          });
+        });
+
+        if (state.multiNomCount > 0) {
+          nomSub.style.display = "block";
+          nomSub.innerHTML = `
+            <div class="sub-config-box">
+              <div class="sub-config-label">
+                <span>本指名・特別指名の有無</span>
+                <span class="sub-config-note">本指名が含まれる場合のイベント判定・特別指名料(+¥1,000)を反映</span>
+              </div>
+              <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                <button type="button" class="toggle-pill ${state.multiHasHon ? "is-active" : ""}" id="mHonBtn">
+                  ${state.multiHasHon ? "✓ 本指名を含む" : "場内指名のみ"}
+                </button>
+                ${state.multiHasHon ? `
+                  <button type="button" class="toggle-pill num-tabular ${state.specialNomCount > 0 ? "is-active" : ""}" id="mSpBtn">
+                    ${state.specialNomCount > 0 ? `✓ 特別指名 +¥${(state.specialNomCount * 1000).toLocaleString()}` : "特別指名なし"}
+                  </button>
+                ` : ""}
+              </div>
+            </div>
+          `;
+          document.getElementById("mHonBtn").addEventListener("click", () => {
+            state.multiHasHon = !state.multiHasHon;
+            if (!state.multiHasHon) state.specialNomCount = 0;
+            renderAll();
+          });
+          const mSp = document.getElementById("mSpBtn");
+          if (mSp) {
+            mSp.addEventListener("click", () => {
+              state.specialNomCount = (state.specialNomCount + 1) % (state.multiNomCount + 1);
+              renderAll();
+            });
+          }
+        } else {
+          nomSub.style.display = "none";
+          nomSub.innerHTML = "";
+        }
+      }
+
+      // STEP 4: Options
+      const vipCost = getVipPrice(crs.mins);
+      const extDisabled = st.ext5M2mOnly && crs.cat !== "m2m";
+      const redDisabled = !res.isFree;
+
+      const optList = document.getElementById("optionsList");
+      optList.innerHTML = `
+        <button type="button" class="opt-row num-tabular ${state.optVip ? "is-active" : ""}" id="optVipBtn">
+          <div class="opt-left">
+            <span class="opt-check">✓</span>
+            <div>
+              <div class="opt-title">👑 V.I.P SEAT（1.5倍ワイド特別シート）</div>
+              <div class="opt-desc">寝そべれる広々空間でリラックス（30分¥1,000／45分¥1,500／60分¥2,000）</div>
+            </div>
+          </div>
+          <span class="opt-price-tag">+¥${vipCost.toLocaleString()}</span>
+        </button>
+
+        <button type="button" class="opt-row num-tabular ${state.optExt5 ? "is-active" : ""} ${extDisabled ? "is-disabled" : ""}" id="optExtBtn" ${extDisabled ? "disabled" : ""}>
+          <div class="opt-left">
+            <span class="opt-check">✓</span>
+            <div>
+              <div class="opt-title">⏱️ ＋5分延長オプション</div>
+              <div class="opt-desc">${extDisabled ? "※マンツーマンコース専用オプションです" : st.ext5Note}</div>
+            </div>
+          </div>
+          <span class="opt-price-tag">+¥${st.ext5Fee.toLocaleString()}</span>
+        </button>
+
+        <button type="button" class="opt-row num-tabular ${state.optRedBlock ? "is-active" : ""} ${redDisabled ? "is-disabled" : ""}" id="optRedBtn" ${redDisabled ? "disabled" : ""}>
+          <div class="opt-left">
+            <span class="opt-check">✓</span>
+            <div>
+              <div class="opt-title">🛡️ Red Block（生理回避オプション）</div>
+              <div class="opt-desc">${redDisabled ? "※フリー（指名なし）ご利用時のみ選択可能です" : "フリーご利用時の安心オプション"}</div>
+            </div>
+          </div>
+          <span class="opt-price-tag">+¥1,000</span>
+        </button>
+      `;
+
+      document.getElementById("optVipBtn").addEventListener("click", () => {
+        state.optVip = !state.optVip;
+        renderAll();
+      });
+      if (!extDisabled) {
+        document.getElementById("optExtBtn").addEventListener("click", () => {
+          state.optExt5 = !state.optExt5;
+          renderAll();
+        });
+      }
+      if (!redDisabled) {
+        document.getElementById("optRedBtn").addEventListener("click", () => {
+          state.optRedBlock = !state.optRedBlock;
+          renderAll();
+        });
+      }
+
+      // STEP 5: Payment & Discounts
+      const payGrid = document.getElementById("payMethodGrid");
+      payGrid.innerHTML = `
+        <button type="button" class="choice-btn ${state.payMethod === "cash" ? "is-active" : ""}" data-pay="cash">
+          <span class="c-main">💴 現金払い</span>
+          <span class="c-sub">全イベント・割引対象</span>
+        </button>
+        <button type="button" class="choice-btn ${state.payMethod === "card" ? "is-active" : ""}" data-pay="card">
+          <span class="c-main">💳 クレジットカード</span>
+          <span class="c-sub">決済手数料 0円（無料）</span>
+        </button>
+      `;
+      payGrid.querySelectorAll("button[data-pay]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.payMethod = btn.dataset.pay;
+          renderAll();
+        });
+      });
+
+      const cbNote = document.getElementById("cardBrandsNote");
+      if (state.payMethod === "card") {
+        cbNote.style.display = "block";
+        cbNote.textContent = `✓ 対応ブランド：${st.cardBrands}`;
+      } else {
+        cbNote.style.display = "none";
+      }
+
+      const dGrid = document.getElementById("discountGrid");
+      dGrid.innerHTML = st.discounts.map(d => {
+        let dispAmt = d.amount === 0 ? "¥0" : `-¥${d.amount.toLocaleString()}`;
+        if (d.dynamic === "mon_wrot") {
+          if (crs.id === "wrot_60") {
+            const tb = state.timeBand === "night" ? 16000 : 13000;
+            const dm = (res.basePrice - tb) + (state.multiNomCount >= 1 ? 2000 : 0);
+            dispAmt = `-¥${dm.toLocaleString()}`;
+          } else {
+            dispAmt = "最大-¥5,000";
+          }
+        }
+        return `
+        <button type="button" class="disc-btn num-tabular ${state.discountId === d.id ? "is-active" : ""}" data-did="${d.id}">
+          <div style="min-width:0;">
+            <div class="disc-name">${d.name}</div>
+            <div class="disc-cond">${d.cond}</div>
+          </div>
+          <span class="disc-amt">${dispAmt}</span>
+        </button>
+      `;
+      }).join("");
+      dGrid.querySelectorAll("button[data-did]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.discountId = btn.dataset.did;
+          renderAll();
+        });
+      });
+
+      // Update Sticky Hero Summary & Breakdown
+      const tbObj = st.timeBands.find(t => t.id === state.timeBand);
+      const nomLabel = crs.casts === 1
+        ? (state.nomType === "free" ? "フリー" : (state.nomType === "panel" ? "場内・写真指名" : (state.specialNomCount ? "本指名(特別指名)" : "本指名")))
+        : (state.multiNomCount === 0 ? "全員フリー" : `${state.multiNomCount}名指名`);
+
+      const catObj = st.categories.find(c => c.id === crs.cat);
+      document.getElementById("heroSummaryText").textContent =
+        `${tbObj.label}(${tbObj.range}) ｜ ${catObj.label} ${crs.title} ／ ${nomLabel}`;
+
+      const strikeRow = document.getElementById("heroStrikeRow");
+      if (res.totalDiscount > 0) {
+        strikeRow.innerHTML = `
+          <span class="strike-price num-tabular">通常 ¥${res.rawSubtotal.toLocaleString()}</span>
+          <span class="save-pill num-tabular">-¥${res.totalDiscount.toLocaleString()} お得</span>
+        `;
+      } else {
+        strikeRow.innerHTML = "";
+      }
+
+      document.getElementById("heroTotalNum").textContent = res.finalTotal.toLocaleString();
+
+      const bdParts = [`<span class="bd-item">基本 ¥${res.basePrice.toLocaleString()}</span>`];
+      if (res.nomFee + res.specialFee > 0) {
+        bdParts.push(`<span class="bd-item">＋ 指名 ¥${(res.nomFee + res.specialFee).toLocaleString()}</span>`);
+      }
+      const opSum = res.vipFee + res.extFee + res.redFee;
+      if (opSum > 0) {
+        bdParts.push(`<span class="bd-item">＋ OP ¥${opSum.toLocaleString()}</span>`);
+      }
+      if (res.totalDiscount > 0) {
+        bdParts.push(`<span class="bd-item is-discount">− 割引 ¥${res.totalDiscount.toLocaleString()}</span>`);
+      }
+      bdParts.push(`<span class="bd-item" style="margin-left:auto;opacity:0.85;">${state.payMethod === "card" ? "💳カード(手数料¥0)" : "💴現金"}</span>`);
+      document.getElementById("heroBreakdownBar").innerHTML = bdParts.join("");
+
+      // Bonus & Notice Banners
+      const bonusEl = document.getElementById("bonusBanner");
+      bonusEl.textContent = res.bonuses.join(" ");
+      bonusEl.classList.toggle("is-visible", res.bonuses.length > 0);
+
+      const noticeEl = document.getElementById("noticeBanner");
+      noticeEl.textContent = res.notices.join(" ");
+      noticeEl.classList.toggle("is-visible", res.notices.length > 0);
+
+      // Footer Links
+      document.getElementById("ctaScheduleLink").href = `${st.baseUrl}/schedule.php`;
+      document.getElementById("ctaLineLink").href = st.lineUrl;
+      document.getElementById("ctaTelLink").href = `tel:${st.tel}`;
+    }
+
+    function openReceptionPass() {
+      const res = calculatePricing();
+      const { st, crs } = res;
+      const tbObj = st.timeBands.find(t => t.id === state.timeBand);
+      const catObj = st.categories.find(c => c.id === crs.cat);
+      const nomLabel = crs.casts === 1
+        ? (state.nomType === "free" ? "フリー（指名なし）" : (state.nomType === "panel" ? "場内・写真指名" : (state.specialNomCount ? "本指名（特別指名対象）" : "本指名")))
+        : (state.multiNomCount === 0 ? "全員フリー" : `${state.multiNomCount}名指名${state.multiHasHon ? "（本指名含む）" : ""}`);
+
+      const opts = [];
+      if (res.vipFee > 0) opts.push(`V.I.P SEAT (+¥${res.vipFee.toLocaleString()})`);
+      if (res.extFee > 0) opts.push(`+5分延長 (+¥${res.extFee.toLocaleString()})`);
+      if (res.redFee > 0) opts.push(`Red Block (+¥1,000)`);
+      if (res.setDiscAmt > 0) opts.push(`セット割 (-¥500)`);
+
+      const rows = [
+        ["ご利用店舗", st.name],
+        ["時間帯枠", `${tbObj.label}（${tbObj.range}）`],
+        ["ご希望コース", `${catObj.label} ${crs.title}（¥${res.basePrice.toLocaleString()}）`],
+        ["ご指名", `${nomLabel}${res.nomFee + res.specialFee > 0 ? `（+¥${(res.nomFee + res.specialFee).toLocaleString()}）` : "（¥0）"}`],
+        ["オプション", opts.length ? opts.join(" ／ ") : "なし（¥0）"],
+        ["適用割引", res.discApplied ? `${res.discObj.name}（-¥${res.appliedDiscAmt.toLocaleString()}）` : "なし"],
+        ["お支払い方法", state.payMethod === "card" ? `クレジットカード（手数料¥0）` : "現金払い"]
+      ];
+
+      document.getElementById("passStoreTitle").textContent = `${st.name}｜受付ご提示オーダー表`;
+      document.getElementById("passRowsContainer").innerHTML = rows.map(([k, v]) => `
+        <div class="pass-row">
+          <span class="pass-row-k">${k}</span>
+          <span class="pass-row-v num-tabular">${v}</span>
+        </div>
+      `).join("");
+      document.getElementById("passTotalText").textContent = `¥${res.finalTotal.toLocaleString()}`;
+
+      let guide = "受付スタッフへこのままスマホ画面をお見せいただくだけでスムーズにご案内いたします（入会金・追加料金は一切かかりません）。";
+      if (res.discApplied && res.discObj.presentNote) {
+        guide = `💡 割引確認：${res.discObj.presentNote}`;
+      }
+      document.getElementById("passGuideNote").textContent = guide;
+      document.getElementById("orderPassModal").classList.add("is-open");
+    }
+
+    // Bind global events
+    document.querySelectorAll("#storeTabs .store-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.storeKey = btn.dataset.store;
+        renderAll();
+      });
+    });
+
+    document.getElementById("syncNowBtn").addEventListener("click", () => {
+      state.autoTime = true;
+      state.timeBand = detectStoreBand(state.storeKey);
+      renderAll();
+    });
+
+    document.getElementById("toggleVipDiagramBtn").addEventListener("click", () => {
+      const p = document.getElementById("vipDiagramPanel");
+      const open = p.classList.toggle("is-open");
+      document.getElementById("toggleVipDiagramBtn").textContent = open ? "✕ 図解を閉じる" : "✨ VIP広さ図解を見る";
+    });
+
+    document.getElementById("openOrderPassBtn").addEventListener("click", openReceptionPass);
+    document.getElementById("closeOrderPassBtn").addEventListener("click", () => {
+      document.getElementById("orderPassModal").classList.remove("is-open");
+    });
+    document.getElementById("orderPassModal").addEventListener("click", (e) => {
+      if (e.target.id === "orderPassModal") {
+        document.getElementById("orderPassModal").classList.remove("is-open");
+      }
+    });
+
+    // Boot with live JST auto-detection
+    state.timeBand = detectStoreBand(state.storeKey);
+    renderAll();
+    setInterval(() => {
+      if (state.autoTime) {
+        const nextBand = detectStoreBand(state.storeKey);
+        if (nextBand !== state.timeBand) {
+          state.timeBand = nextBand;
+          renderAll();
+          return;
+        }
+      }
+      const jst = getJstNow();
+      const hh = String(jst.getHours()).padStart(2, "0");
+      const mm = String(jst.getMinutes()).padStart(2, "0");
+      const dow = DOW_JA[jst.getDay()];
+      const el = document.getElementById("liveClockText");
+      if (el) el.textContent = `${hh}:${mm}(${dow}) リアルタイム連動`;
+    }, 30000);
+  </script>
+</body>
+</html>

@@ -1388,7 +1388,7 @@
       const mPrefix = cast.mbti_source === "explicit" ? `プロフィール記載：${cast.mbti}` : `性格傾向：${cast.mbti}`;
       reasons.push(`${mPrefix}（${typeLbl}）`);
       const cleanAns = s => String(s || "").replace(/[^\u0020-\u007E\u3000-\u30FF\u4E00-\u9FFF\uFF01-\uFF60♡♪❤]/g, "").replace(/[\(>ᴗ<,\-\s\)]+$/g, "").trim();
-      const niceQa = (cast.qa || []).find(([q, a]) => a && cleanAns(a).length >= 2 && cleanAns(a).length <= 22 && /(性格|タイプ|フェチ|一言|デート|チャーム|趣味)/.test(q));
+      const niceQa = (cast.qa || []).find(([q, a]) => a && cleanAns(a).length >= 2 && cleanAns(a).length <= 26 && /(過ごし方|距離感|性格|チャーム|パーツ|肌|癒|一言|フェチ|仕草|リード|タイプ|デート|趣味)/.test(q));
       if (niceQa) reasons.push(`本人Q&A「${niceQa[0]}：${cleanAns(niceQa[1])}」`);
       else if (cast.tagline) reasons.push(`お店紹介「${cast.tagline}」`);
       return { cast, matchPct, reasons };
