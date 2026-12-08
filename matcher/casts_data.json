@@ -1,5 +1,5 @@
 {
-  "synced_at": "2026-11-27 14:56",
+  "synced_at": "2026-12-08 12:05",
   "stores": {
     "gotanda": {
       "meta": {
@@ -7,6 +7,7 @@
         "store_ja": "五反田",
         "brand": "五反田シンデレラ",
         "en_brand": "CINDERELLA GOTANDA",
+        "emoji": "🍇",
         "base_url": "https://gotanda-cinderella.com",
         "tel": "03-5791-5400",
         "access": "JR五反田駅東口 徒歩3分（1階路面）",
@@ -26,7 +27,7 @@
           "waist": 59,
           "hip": 80,
           "tagline": "会えば会うほど彼女にしたい♡",
-          "today_shift": "12:00～19:00",
+          "today_shift": "",
           "tomorrow_shift": "",
           "rank": null,
           "badges": [
@@ -37,7 +38,7 @@
           "detail_url": "https://ranking-deli.jp/tokyo/area26/style4/45947/4730770/",
           "qa": [],
           "mbti": "ESFP",
-          "mbti_label": "明るく親しみやすい愛嬌タイプ",
+          "mbti_label": "笑顔はじける太陽系アイドル",
           "mbti_source": "inferred",
           "axes": {
             "e": 88,
@@ -65,8 +66,8 @@
           "waist": 56,
           "hip": 89,
           "tagline": "圧倒的！五反田の看板エース！",
-          "today_shift": "",
-          "tomorrow_shift": "10:00-18:00",
+          "today_shift": "10:00～14:00",
+          "tomorrow_shift": "10:00-21:00",
           "rank": null,
           "badges": [
             "おすすめ",
@@ -102,7 +103,7 @@
             ]
           ],
           "mbti": "ISFJ",
-          "mbti_label": "礼儀正しく丁寧な清楚系タイプ",
+          "mbti_label": "一途に尽くす献身清楚マドンナ",
           "mbti_source": "inferred",
           "axes": {
             "e": 45,
@@ -130,8 +131,8 @@
           "waist": 56,
           "hip": 83,
           "tagline": "宝石のように美しく輝く",
-          "today_shift": "",
-          "tomorrow_shift": "",
+          "today_shift": "12:00～16:00",
+          "tomorrow_shift": "12:00-17:00",
           "rank": null,
           "badges": [
             "おすすめ"
@@ -170,7 +171,7 @@
             ]
           ],
           "mbti": "INFJ",
-          "mbti_label": "透明感と落ち着きのある上品系",
+          "mbti_label": "神秘的な透明感の深愛ミューズ",
           "mbti_source": "inferred",
           "axes": {
             "e": 20,
@@ -200,11 +201,11 @@
           "tagline": "やはり、頂点は彼女のもの。",
           "today_shift": "",
           "tomorrow_shift": "",
-          "rank": null,
+          "rank": 1,
           "badges": [
             "NEW"
           ],
-          "photo_url": "https://gotanda-cinderella.com/img/c/76_1.jpg?v=1793773827",
+          "photo_url": "https://gotanda-cinderella.com/img/c/76_2.jpg?v=1796284058",
           "profile_url": "https://gotanda-cinderella.com/profile.php?cno=76",
           "detail_url": "https://ranking-deli.jp/tokyo/area26/style4/45947/5918686/",
           "qa": [
@@ -222,7 +223,7 @@
             ]
           ],
           "mbti": "INFJ",
-          "mbti_label": "透明感と落ち着きのある上品系",
+          "mbti_label": "神秘的な透明感の深愛ミューズ",
           "mbti_source": "inferred",
           "axes": {
             "e": 18,
@@ -250,8 +251,8 @@
           "hip": 80,
           "tagline": "完全未経験のシンデレラ",
           "today_shift": "",
-          "tomorrow_shift": "",
-          "rank": 1,
+          "tomorrow_shift": "19:00-24:00",
+          "rank": 2,
           "badges": [
             "おすすめ",
             "特別指名"
@@ -270,7 +271,7 @@
             ]
           ],
           "mbti": "ISTP",
-          "mbti_label": "自然体な色気のナチュラル美女",
+          "mbti_label": "マイペースで色気漂うナチュラル美女",
           "mbti_source": "inferred",
           "axes": {
             "e": 37,
@@ -298,16 +299,16 @@
           "waist": 54,
           "hip": 80,
           "tagline": "ブレイク確実艶やかの到達点",
-          "today_shift": "",
+          "today_shift": "11:00～20:00",
           "tomorrow_shift": "",
-          "rank": null,
+          "rank": 2,
           "badges": [],
           "photo_url": "https://gotanda-cinderella.com/img/c/80_1.jpg?v=1795673923",
           "profile_url": "https://gotanda-cinderella.com/profile.php?cno=80",
           "detail_url": "https://ranking-deli.jp/tokyo/area26/style4/45947/5968609/",
           "qa": [],
           "mbti": "ISTJ",
-          "mbti_label": "凛とした清楚な大和撫子タイプ",
+          "mbti_label": "礼儀正しく清楚な大和撫子タイプ",
           "mbti_source": "inferred",
           "axes": {
             "e": 18,
@@ -325,72 +326,6 @@
         },
         {
           "store_key": "gotanda",
-          "cno": "13",
-          "disp_no": "No.8",
-          "name": "暁美",
-          "size_text": "T155 B85(E) W56 H83",
-          "height": 155,
-          "bust": 85,
-          "cup": "E",
-          "waist": 56,
-          "hip": 83,
-          "tagline": "ゆるふわ系かわいさ爆発",
-          "today_shift": "",
-          "tomorrow_shift": "",
-          "rank": null,
-          "badges": [],
-          "photo_url": "https://gotanda-cinderella.com/img/c/13_2.jpg?v=1789469444",
-          "profile_url": "https://gotanda-cinderella.com/profile.php?cno=13",
-          "detail_url": "https://ranking-deli.jp/tokyo/area26/style4/45947/5233179/",
-          "qa": [
-            [
-              "チャームポイントは？",
-              "白い肌"
-            ],
-            [
-              "何フェチ？",
-              "香水フェチ"
-            ],
-            [
-              "趣味は？",
-              "スロット"
-            ],
-            [
-              "好きな男性のタイプは？",
-              "会話が上手な人"
-            ],
-            [
-              "S度M度比率",
-              "5:5"
-            ],
-            [
-              "何をプレゼントされたら嬉しい？",
-              "香水"
-            ],
-            [
-              "お兄さんたちに一言！",
-              "一緒に素敵な時間を過ごしましょうね"
-            ]
-          ],
-          "mbti": "ESTJ",
-          "mbti_label": "スマートに導く綺麗系タイプ",
-          "mbti_source": "inferred",
-          "axes": {
-            "e": 85,
-            "n": 20,
-            "f": 36,
-            "j": 88
-          },
-          "feature_tags": [
-            "美巨乳Eカップ",
-            "愛嬌・笑顔◎",
-            "清楚・透明感",
-            "会話盛り上げ上手"
-          ],
-          "highlight": "明るく元気で愛嬌抜群の暁美ちゃん。"
-        },
-        {
-          "store_key": "gotanda",
           "cno": "64",
           "disp_no": "No.12",
           "name": "草間",
@@ -401,7 +336,7 @@
           "waist": 57,
           "hip": 67,
           "tagline": "一度では足りない癒しを貴方に",
-          "today_shift": "13:00～18:00",
+          "today_shift": "",
           "tomorrow_shift": "",
           "rank": null,
           "badges": [
@@ -430,7 +365,7 @@
             ]
           ],
           "mbti": "ESFP",
-          "mbti_label": "明るく親しみやすい愛嬌タイプ",
+          "mbti_label": "笑顔はじける太陽系アイドル",
           "mbti_source": "inferred",
           "axes": {
             "e": 73,
@@ -469,7 +404,7 @@
           "detail_url": "https://ranking-deli.jp/tokyo/area26/style4/45947/5930726/",
           "qa": [],
           "mbti": "ESFP",
-          "mbti_label": "明るく親しみやすい愛嬌タイプ",
+          "mbti_label": "笑顔はじける太陽系アイドル",
           "mbti_source": "inferred",
           "axes": {
             "e": 88,
@@ -497,8 +432,8 @@
           "waist": 56,
           "hip": 86,
           "tagline": "理性吹き飛ぶプロポーション♪",
-          "today_shift": "15:30～18:30",
-          "tomorrow_shift": "",
+          "today_shift": "20:30～24:00",
+          "tomorrow_shift": "20:30-24:00",
           "rank": 3,
           "badges": [
             "NEW"
@@ -508,7 +443,7 @@
           "detail_url": "https://ranking-deli.jp/tokyo/area26/style4/45947/5871168/",
           "qa": [],
           "mbti": "INFJ",
-          "mbti_label": "透明感と落ち着きのある上品系",
+          "mbti_label": "神秘的な透明感の深愛ミューズ",
           "mbti_source": "inferred",
           "axes": {
             "e": 18,
@@ -538,7 +473,7 @@
           "tagline": "未経験なのでお兄さんたちをいっぱい癒せるよう頑張ります♪",
           "today_shift": "18:00～24:00",
           "tomorrow_shift": "18:00-24:00",
-          "rank": 1,
+          "rank": null,
           "badges": [
             "NEW"
           ],
@@ -547,7 +482,7 @@
           "detail_url": "https://ranking-deli.jp/tokyo/area26/style4/45947/5849783/",
           "qa": [],
           "mbti": "ENFP",
-          "mbti_label": "笑顔で和ませるムードメーカー",
+          "mbti_label": "天真爛漫な愛嬌ムードメーカー",
           "mbti_source": "inferred",
           "axes": {
             "e": 50,
@@ -575,8 +510,8 @@
           "waist": 58,
           "hip": 83,
           "tagline": "ピュアな王道妹系美少女",
-          "today_shift": "18:00～23:00",
-          "tomorrow_shift": "",
+          "today_shift": "18:00～24:00",
+          "tomorrow_shift": "18:00-24:00",
           "rank": 3,
           "badges": [
             "おすすめ"
@@ -586,7 +521,7 @@
           "detail_url": "https://ranking-deli.jp/tokyo/area26/style4/45947/5686744/",
           "qa": [],
           "mbti": "ESFP",
-          "mbti_label": "明るく親しみやすい愛嬌タイプ",
+          "mbti_label": "笑顔はじける太陽系アイドル",
           "mbti_source": "inferred",
           "axes": {
             "e": 88,
@@ -654,7 +589,7 @@
             ]
           ],
           "mbti": "ISFP",
-          "mbti_label": "自然体で寄り添う癒やし系",
+          "mbti_label": "自然体で寄り添う癒やし系小動物",
           "mbti_source": "inferred",
           "axes": {
             "e": 18,
@@ -706,7 +641,7 @@
             ]
           ],
           "mbti": "ENFP",
-          "mbti_label": "笑顔で和ませるムードメーカー",
+          "mbti_label": "天真爛漫な愛嬌ムードメーカー",
           "mbti_source": "inferred",
           "axes": {
             "e": 62,
@@ -734,8 +669,8 @@
           "hip": 80,
           "tagline": "芸能人レベルの圧倒的美しさ",
           "today_shift": "",
-          "tomorrow_shift": "",
-          "rank": 2,
+          "tomorrow_shift": "12:00-21:00",
+          "rank": 1,
           "badges": [
             "おすすめ",
             "特別指名"
@@ -770,7 +705,7 @@
             ]
           ],
           "mbti": "INFJ",
-          "mbti_label": "透明感と落ち着きのある上品系",
+          "mbti_label": "神秘的な透明感の深愛ミューズ",
           "mbti_source": "inferred",
           "axes": {
             "e": 45,
@@ -797,9 +732,9 @@
           "waist": 54,
           "hip": 87,
           "tagline": "大和撫子清楚美女！",
-          "today_shift": "10:00～18:00",
-          "tomorrow_shift": "12:00-20:00",
-          "rank": 2,
+          "today_shift": "12:00～18:00",
+          "tomorrow_shift": "",
+          "rank": null,
           "badges": [
             "NEW"
           ],
@@ -808,7 +743,7 @@
           "detail_url": "https://ranking-deli.jp/tokyo/area26/style4/45947/5867024/",
           "qa": [],
           "mbti": "ISFJ",
-          "mbti_label": "礼儀正しく丁寧な清楚系タイプ",
+          "mbti_label": "一途に尽くす献身清楚マドンナ",
           "mbti_source": "inferred",
           "axes": {
             "e": 18,
@@ -837,7 +772,7 @@
           "hip": 83,
           "tagline": "お目目パチッとギャル系美女",
           "today_shift": "",
-          "tomorrow_shift": "",
+          "tomorrow_shift": "15:00-24:00",
           "rank": null,
           "badges": [],
           "photo_url": "https://gotanda-cinderella.com/img/c/66_2.jpg?v=1789469818",
@@ -874,7 +809,7 @@
             ]
           ],
           "mbti": "ISTJ",
-          "mbti_label": "凛とした清楚な大和撫子タイプ",
+          "mbti_label": "礼儀正しく清楚な大和撫子タイプ",
           "mbti_source": "inferred",
           "axes": {
             "e": 45,
@@ -902,8 +837,8 @@
           "waist": 59,
           "hip": 83,
           "tagline": "純粋無垢美少女",
-          "today_shift": "17:00～24:00",
-          "tomorrow_shift": "10:00-24:00",
+          "today_shift": "",
+          "tomorrow_shift": "14:00-24:00",
           "rank": null,
           "badges": [],
           "photo_url": "https://gotanda-cinderella.com/img/c/37_2.jpg?v=1789469972",
@@ -940,7 +875,7 @@
             ]
           ],
           "mbti": "ISFP",
-          "mbti_label": "自然体で寄り添う癒やし系",
+          "mbti_label": "自然体で寄り添う癒やし系小動物",
           "mbti_source": "inferred",
           "axes": {
             "e": 18,
@@ -969,7 +904,7 @@
           "hip": 86,
           "tagline": "会って分かるいい女！",
           "today_shift": "",
-          "tomorrow_shift": "10:00-15:00",
+          "tomorrow_shift": "",
           "rank": null,
           "badges": [
             "NEW"
@@ -979,7 +914,7 @@
           "detail_url": "https://ranking-deli.jp/tokyo/area26/style4/45947/5795845/",
           "qa": [],
           "mbti": "ISTP",
-          "mbti_label": "自然体な色気のナチュラル美女",
+          "mbti_label": "マイペースで色気漂うナチュラル美女",
           "mbti_source": "inferred",
           "axes": {
             "e": 45,
@@ -1042,7 +977,7 @@
             ]
           ],
           "mbti": "ESFJ",
-          "mbti_label": "気配り上手な王道彼女タイプ",
+          "mbti_label": "気遣い満点の王道彼女タイプ",
           "mbti_source": "inferred",
           "axes": {
             "e": 88,
@@ -1060,6 +995,63 @@
         },
         {
           "store_key": "gotanda",
+          "cno": "79",
+          "disp_no": "No.29",
+          "name": "和泉",
+          "size_text": "T160 B88(D) W59 H89",
+          "height": 160,
+          "bust": 88,
+          "cup": "D",
+          "waist": 59,
+          "hip": 89,
+          "tagline": "ふわっとカワイイ今時ガール♡",
+          "today_shift": "",
+          "tomorrow_shift": "14:00-19:00",
+          "rank": null,
+          "badges": [],
+          "photo_url": "https://gotanda-cinderella.com/img/c/79_1.jpg?v=1794534132",
+          "profile_url": "https://gotanda-cinderella.com/profile.php?cno=79",
+          "detail_url": "https://ranking-deli.jp/tokyo/area26/style4/45947/5942523/",
+          "qa": [
+            [
+              "チャームポイントは？",
+              "目"
+            ],
+            [
+              "何フェチ？",
+              "手"
+            ],
+            [
+              "趣味は？",
+              "ゲーム、音楽鑑賞"
+            ],
+            [
+              "好きな男性のタイプは？",
+              "高杉真宙"
+            ],
+            [
+              "お兄さんたちに一言！",
+              "楽しいと思える時間にします♪"
+            ]
+          ],
+          "mbti": "ISFP",
+          "mbti_label": "自然体で寄り添う癒やし系小動物",
+          "mbti_source": "inferred",
+          "axes": {
+            "e": 20,
+            "n": 18,
+            "f": 88,
+            "j": 18
+          },
+          "feature_tags": [
+            "美乳Dカップ",
+            "癒やし包み込み",
+            "会話盛り上げ上手"
+          ],
+          "highlight": "ふんわりとした雰囲気が魅力の可愛い系女子です。"
+        },
+        {
+          "store_key": "gotanda",
           "cno": "15",
           "disp_no": "No.31",
           "name": "桃井",
@@ -1070,8 +1062,8 @@
           "waist": 56,
           "hip": 83,
           "tagline": "スレンダー清楚系少女",
-          "today_shift": "10:00～24:00",
-          "tomorrow_shift": "10:00-24:00",
+          "today_shift": "",
+          "tomorrow_shift": "10:00-21:00",
           "rank": null,
           "badges": [],
           "photo_url": "https://gotanda-cinderella.com/img/c/15_2.jpg?v=1794058061",
@@ -1079,7 +1071,7 @@
           "detail_url": "https://ranking-deli.jp/tokyo/area26/style4/45947/4897328/",
           "qa": [],
           "mbti": "ISFP",
-          "mbti_label": "自然体で寄り添う癒やし系",
+          "mbti_label": "自然体で寄り添う癒やし系小動物",
           "mbti_source": "inferred",
           "axes": {
             "e": 34,
@@ -1107,8 +1099,8 @@
           "waist": 56,
           "hip": 86,
           "tagline": "沼レベルのドハマりにご注意",
-          "today_shift": "",
-          "tomorrow_shift": "",
+          "today_shift": "14:00～18:00",
+          "tomorrow_shift": "14:00-18:00",
           "rank": null,
           "badges": [
             "おすすめ"
@@ -1118,7 +1110,7 @@
           "detail_url": "https://ranking-deli.jp/tokyo/area26/style4/45947/4635621/",
           "qa": [],
           "mbti": "ESFJ",
-          "mbti_label": "気配り上手な王道彼女タイプ",
+          "mbti_label": "気遣い満点の王道彼女タイプ",
           "mbti_source": "inferred",
           "axes": {
             "e": 88,
@@ -1147,7 +1139,7 @@
           "hip": 89,
           "tagline": "癒し系エッチなお姉さん",
           "today_shift": "",
-          "tomorrow_shift": "",
+          "tomorrow_shift": "10:00-16:00",
           "rank": null,
           "badges": [
             "おすすめ"
@@ -1186,7 +1178,7 @@
             ]
           ],
           "mbti": "INFJ",
-          "mbti_label": "透明感と落ち着きのある上品系",
+          "mbti_label": "神秘的な透明感の深愛ミューズ",
           "mbti_source": "inferred",
           "axes": {
             "e": 18,
@@ -1214,8 +1206,8 @@
           "waist": 56,
           "hip": 89,
           "tagline": "癒しの極み気品漂う美少女",
-          "today_shift": "20:00～24:00",
-          "tomorrow_shift": "20:00-24:00",
+          "today_shift": "17:00～24:00",
+          "tomorrow_shift": "",
           "rank": null,
           "badges": [
             "おすすめ"
@@ -1250,7 +1242,7 @@
             ]
           ],
           "mbti": "ESFJ",
-          "mbti_label": "気配り上手な王道彼女タイプ",
+          "mbti_label": "気遣い満点の王道彼女タイプ",
           "mbti_source": "inferred",
           "axes": {
             "e": 55,
@@ -1287,7 +1279,7 @@
           "detail_url": "https://ranking-deli.jp/tokyo/area26/style4/45947/5560573/",
           "qa": [],
           "mbti": "ISFP",
-          "mbti_label": "自然体で寄り添う癒やし系",
+          "mbti_label": "自然体で寄り添う癒やし系小動物",
           "mbti_source": "inferred",
           "axes": {
             "e": 49,
@@ -1315,7 +1307,7 @@
           "waist": 59,
           "hip": 81,
           "tagline": "スラっとした清楚系美少女",
-          "today_shift": "12:00～20:00",
+          "today_shift": "12:00～18:00",
           "tomorrow_shift": "",
           "rank": null,
           "badges": [],
@@ -1324,7 +1316,7 @@
           "detail_url": "https://ranking-deli.jp/tokyo/area26/style4/45947/5149043/",
           "qa": [],
           "mbti": "ISFP",
-          "mbti_label": "自然体で寄り添う癒やし系",
+          "mbti_label": "自然体で寄り添う癒やし系小動物",
           "mbti_source": "inferred",
           "axes": {
             "e": 35,
@@ -1352,8 +1344,8 @@
           "waist": 59,
           "hip": 86,
           "tagline": "抱き心地抜群ご奉仕系巨乳美少女",
-          "today_shift": "",
-          "tomorrow_shift": "",
+          "today_shift": "14:00～24:00",
+          "tomorrow_shift": "12:00-24:00",
           "rank": null,
           "badges": [],
           "photo_url": "https://gotanda-cinderella.com/img/c/17_2.jpg?v=1789470663",
@@ -1361,7 +1353,7 @@
           "detail_url": "https://ranking-deli.jp/tokyo/area26/style4/45947/4953256/",
           "qa": [],
           "mbti": "ISFJ",
-          "mbti_label": "礼儀正しく丁寧な清楚系タイプ",
+          "mbti_label": "一途に尽くす献身清楚マドンナ",
           "mbti_source": "inferred",
           "axes": {
             "e": 18,
@@ -1390,7 +1382,7 @@
           "hip": 83,
           "tagline": "愛嬌抜群清楚系少女",
           "today_shift": "10:00～18:00",
-          "tomorrow_shift": "10:00-18:00",
+          "tomorrow_shift": "",
           "rank": null,
           "badges": [],
           "photo_url": "https://gotanda-cinderella.com/img/c/35_2.jpg?v=1789470802",
@@ -1398,7 +1390,7 @@
           "detail_url": "https://ranking-deli.jp/tokyo/area26/style4/45947/5177174/",
           "qa": [],
           "mbti": "INFP",
-          "mbti_label": "おっとり素直なピュア系タイプ",
+          "mbti_label": "守ってあげたい純粋ピュア天使",
           "mbti_source": "inferred",
           "axes": {
             "e": 38,
@@ -1426,7 +1418,7 @@
           "waist": 59,
           "hip": 86,
           "tagline": "クール系巨乳ロリッ娘ちゃん",
-          "today_shift": "",
+          "today_shift": "10:00～24:00",
           "tomorrow_shift": "",
           "rank": null,
           "badges": [],
@@ -1464,7 +1456,7 @@
             ]
           ],
           "mbti": "ESFP",
-          "mbti_label": "明るく親しみやすい愛嬌タイプ",
+          "mbti_label": "笑顔はじける太陽系アイドル",
           "mbti_source": "inferred",
           "axes": {
             "e": 88,
@@ -1479,6 +1471,43 @@
             "癒やし包み込み"
           ],
           "highlight": "ぱちっと目が合った瞬間にノックアウト"
+        },
+        {
+          "store_key": "gotanda",
+          "cno": "82",
+          "disp_no": "No.66",
+          "name": "宮",
+          "size_text": "T152 B-(-) W- H-",
+          "height": 152,
+          "bust": null,
+          "cup": "",
+          "waist": null,
+          "hip": null,
+          "tagline": "愛嬌抜群！笑顔が可愛いパワフルガール",
+          "today_shift": "",
+          "tomorrow_shift": "",
+          "rank": null,
+          "badges": [
+            "NEW"
+          ],
+          "photo_url": "https://gotanda-cinderella.com/img/c/82_1.jpg?v=1796438422",
+          "profile_url": "https://gotanda-cinderella.com/profile.php?cno=82",
+          "detail_url": "https://ranking-deli.jp/tokyo/area26/style4/45947/5986798/",
+          "qa": [],
+          "mbti": "ENFJ",
+          "mbti_label": "包み込む愛情深きヒロイン",
+          "mbti_source": "inferred",
+          "axes": {
+            "e": 88,
+            "n": 55,
+            "f": 88,
+            "j": 50
+          },
+          "feature_tags": [
+            "小柄152cm",
+            "愛嬌・笑顔◎"
+          ],
+          "highlight": ""
         }
       ]
     },
@@ -1488,6 +1517,7 @@
         "store_ja": "立川",
         "brand": "立川ビッグラブ",
         "en_brand": "BIG LOVE TACHIKAWA",
+        "emoji": "🌊",
         "base_url": "https://tachikawa-biglove.com",
         "tel": "042-521-6226",
         "access": "JR立川駅南口 徒歩2分",
@@ -1507,7 +1537,7 @@
           "waist": 55,
           "hip": 85,
           "tagline": "最高な時間にします♡",
-          "today_shift": "",
+          "today_shift": "10:00～14:00",
           "tomorrow_shift": "",
           "rank": null,
           "badges": [
@@ -1548,7 +1578,7 @@
             ]
           ],
           "mbti": "INFP",
-          "mbti_label": "おっとり素直なピュア系タイプ",
+          "mbti_label": "守ってあげたい純粋ピュア天使",
           "mbti_source": "inferred",
           "axes": {
             "e": 18,
@@ -1616,7 +1646,7 @@
             ]
           ],
           "mbti": "INFP",
-          "mbti_label": "おっとり素直なピュア系タイプ",
+          "mbti_label": "守ってあげたい純粋ピュア天使",
           "mbti_source": "inferred",
           "axes": {
             "e": 41,
@@ -1683,7 +1713,7 @@
             ]
           ],
           "mbti": "ENFJ",
-          "mbti_label": "包容力のある優しいお姉さん系",
+          "mbti_label": "包み込む愛情深きヒロイン",
           "mbti_source": "inferred",
           "axes": {
             "e": 88,
@@ -1748,7 +1778,7 @@
             ]
           ],
           "mbti": "ENTJ",
-          "mbti_label": "洗練された大人の美女タイプ",
+          "mbti_label": "凛として導くカリスマお姉さん",
           "mbti_source": "inferred",
           "axes": {
             "e": 72,
@@ -1776,8 +1806,8 @@
           "waist": 52,
           "hip": 80,
           "tagline": "頑張ります！ よろしくお願いします！",
-          "today_shift": "16:00～24:00",
-          "tomorrow_shift": "17:00-24:00",
+          "today_shift": "20:00～24:00",
+          "tomorrow_shift": "",
           "rank": null,
           "badges": [
             "おすすめ"
@@ -1816,7 +1846,7 @@
             ]
           ],
           "mbti": "ENFJ",
-          "mbti_label": "包容力のある優しいお姉さん系",
+          "mbti_label": "包み込む愛情深きヒロイン",
           "mbti_source": "inferred",
           "axes": {
             "e": 79,
@@ -1844,8 +1874,8 @@
           "waist": 56,
           "hip": 85,
           "tagline": "初心者だけど頑張るよ！あんまり経験ないけど",
-          "today_shift": "",
-          "tomorrow_shift": "15:00-19:30",
+          "today_shift": "19:00～24:00",
+          "tomorrow_shift": "17:00-24:00",
           "rank": null,
           "badges": [
             "おすすめ"
@@ -1884,7 +1914,7 @@
             ]
           ],
           "mbti": "ESFP",
-          "mbti_label": "明るく親しみやすい愛嬌タイプ",
+          "mbti_label": "笑顔はじける太陽系アイドル",
           "mbti_source": "inferred",
           "axes": {
             "e": 74,
@@ -1952,7 +1982,7 @@
             ]
           ],
           "mbti": "ISFP",
-          "mbti_label": "自然体で寄り添う癒やし系",
+          "mbti_label": "自然体で寄り添う癒やし系小動物",
           "mbti_source": "inferred",
           "axes": {
             "e": 20,
@@ -1978,7 +2008,7 @@
           "hip": 82,
           "tagline": "甘やかすの得意だよ♡ でも翻弄するのはもっと得意！",
           "today_shift": "",
-          "tomorrow_shift": "10:00-19:00",
+          "tomorrow_shift": "",
           "rank": 3,
           "badges": [
             "おすすめ",
@@ -2018,7 +2048,7 @@
             ]
           ],
           "mbti": "ESFJ",
-          "mbti_label": "気配り上手な王道彼女タイプ",
+          "mbti_label": "気遣い満点の王道彼女タイプ",
           "mbti_source": "inferred",
           "axes": {
             "e": 88,
@@ -2046,8 +2076,8 @@
           "waist": 58,
           "hip": 89,
           "tagline": "東日本No.1！私か、私以外か。",
-          "today_shift": "13:00～24:00",
-          "tomorrow_shift": "10:00-19:00",
+          "today_shift": "",
+          "tomorrow_shift": "12:00-20:30",
           "rank": 1,
           "badges": [
             "おすすめ",
@@ -2086,20 +2116,22 @@
               "オーロラ見に行きたい♡"
             ]
           ],
-          "mbti": "ESFP",
-          "mbti_label": "明るく親しみやすい愛嬌タイプ",
+          "mbti": "ISFJ",
+          "mbti_label": "一途に尽くす献身清楚マドンナ",
           "mbti_source": "inferred",
           "axes": {
-            "e": 57,
+            "e": 24,
             "n": 18,
-            "f": 88,
-            "j": 18
+            "f": 76,
+            "j": 88
           },
           "feature_tags": [
             "美巨乳Eカップ",
-            "愛嬌・笑顔◎"
+            "愛嬌・笑顔◎",
+            "清楚・透明感",
+            "恋人イチャ感"
           ],
-          "highlight": "写真や文章だけじゃ伝わりきりません。"
+          "highlight": "濃厚な超密着で、完全に落ちること必至。"
         },
         {
           "store_key": "tachikawa",
@@ -2113,8 +2145,8 @@
           "waist": 59,
           "hip": 87,
           "tagline": "頑張って癒します♡",
-          "today_shift": "18:00～24:00",
-          "tomorrow_shift": "18:00-24:00",
+          "today_shift": "10:00～20:00",
+          "tomorrow_shift": "10:00-20:00",
           "rank": null,
           "badges": [
             "NEW"
@@ -2153,7 +2185,7 @@
             ]
           ],
           "mbti": "ISFJ",
-          "mbti_label": "礼儀正しく丁寧な清楚系タイプ",
+          "mbti_label": "一途に尽くす献身清楚マドンナ",
           "mbti_source": "inferred",
           "axes": {
             "e": 32,
@@ -2182,7 +2214,7 @@
           "hip": 84,
           "tagline": "初めてですが一生懸命頑張ります♡",
           "today_shift": "12:00～21:00",
-          "tomorrow_shift": "",
+          "tomorrow_shift": "12:00-21:00",
           "rank": null,
           "badges": [],
           "photo_url": "https://tachikawa-biglove.com/img/c/6_2.jpg?v=1786088157",
@@ -2219,7 +2251,7 @@
             ]
           ],
           "mbti": "ISFJ",
-          "mbti_label": "礼儀正しく丁寧な清楚系タイプ",
+          "mbti_label": "一途に尽くす献身清楚マドンナ",
           "mbti_source": "inferred",
           "axes": {
             "e": 24,
@@ -2245,7 +2277,7 @@
           "waist": 58,
           "hip": 91,
           "tagline": "えっちなこと大好きでドMでドSで… いろんな私を引き出してね",
-          "today_shift": "11:00～18:00",
+          "today_shift": "10:00～19:00",
           "tomorrow_shift": "",
           "rank": null,
           "badges": [],
@@ -2283,7 +2315,7 @@
             ]
           ],
           "mbti": "ESFP",
-          "mbti_label": "明るく親しみやすい愛嬌タイプ",
+          "mbti_label": "笑顔はじける太陽系アイドル",
           "mbti_source": "inferred",
           "axes": {
             "e": 88,
@@ -2312,7 +2344,7 @@
           "hip": 75,
           "tagline": "頑張っていやします！是非来てください！",
           "today_shift": "",
-          "tomorrow_shift": "19:00-24:00",
+          "tomorrow_shift": "",
           "rank": null,
           "badges": [
             "NEW"
@@ -2351,7 +2383,7 @@
             ]
           ],
           "mbti": "ISFP",
-          "mbti_label": "自然体で寄り添う癒やし系",
+          "mbti_label": "自然体で寄り添う癒やし系小動物",
           "mbti_source": "inferred",
           "axes": {
             "e": 18,
@@ -2419,7 +2451,7 @@
             ]
           ],
           "mbti": "ISFJ",
-          "mbti_label": "礼儀正しく丁寧な清楚系タイプ",
+          "mbti_label": "一途に尽くす献身清楚マドンナ",
           "mbti_source": "inferred",
           "axes": {
             "e": 41,
@@ -2446,8 +2478,8 @@
           "waist": 53,
           "hip": 82,
           "tagline": "楽しい１日にしよ❤",
-          "today_shift": "10:00～20:00",
-          "tomorrow_shift": "",
+          "today_shift": "10:00～17:00",
+          "tomorrow_shift": "10:00-19:00",
           "rank": null,
           "badges": [],
           "photo_url": "https://tachikawa-biglove.com/img/c/22_2.jpg?v=1791166393",
@@ -2484,7 +2516,7 @@
             ]
           ],
           "mbti": "INFJ",
-          "mbti_label": "透明感と落ち着きのある上品系",
+          "mbti_label": "神秘的な透明感の深愛ミューズ",
           "mbti_source": "inferred",
           "axes": {
             "e": 37,
@@ -2499,6 +2531,45 @@
             "守りたいピュア感"
           ],
           "highlight": "華奢なスレンダーボディに、思わず目を奪われる圧倒的な幼さ感。"
+        },
+        {
+          "store_key": "tachikawa",
+          "cno": "45",
+          "disp_no": "No.40",
+          "name": "月島",
+          "size_text": "T156 B83(D) W60 H89",
+          "height": 156,
+          "bust": 83,
+          "cup": "D",
+          "waist": 60,
+          "hip": 89,
+          "tagline": "初めてのお仕事だけど一生懸命頑張ります！",
+          "today_shift": "",
+          "tomorrow_shift": "",
+          "rank": null,
+          "badges": [
+            "NEW"
+          ],
+          "photo_url": "https://tachikawa-biglove.com/img/c/45_1.jpg?v=1796379040",
+          "profile_url": "https://tachikawa-biglove.com/profile.php?cno=45",
+          "detail_url": "https://ranking-deli.jp/tokyo/area39/style4/47020/5985755/",
+          "qa": [],
+          "mbti": "ESFP",
+          "mbti_label": "笑顔はじける太陽系アイドル",
+          "mbti_source": "inferred",
+          "axes": {
+            "e": 87,
+            "n": 18,
+            "f": 88,
+            "j": 36
+          },
+          "feature_tags": [
+            "美乳Dカップ",
+            "愛嬌・笑顔◎",
+            "恋人イチャ感",
+            "守りたいピュア感"
+          ],
+          "highlight": "業界完全未経験で入店してくれた期待の新人さん!!"
         },
         {
           "store_key": "tachikawa",
@@ -2552,7 +2623,7 @@
             ]
           ],
           "mbti": "ESFJ",
-          "mbti_label": "気配り上手な王道彼女タイプ",
+          "mbti_label": "気遣い満点の王道彼女タイプ",
           "mbti_source": "inferred",
           "axes": {
             "e": 88,
@@ -2580,8 +2651,8 @@
           "waist": 54,
           "hip": 82,
           "tagline": "たくさんイチャイチャしたいです！",
-          "today_shift": "20:00～23:00",
-          "tomorrow_shift": "",
+          "today_shift": "",
+          "tomorrow_shift": "10:00-17:00",
           "rank": null,
           "badges": [],
           "photo_url": "https://tachikawa-biglove.com/img/c/8_2.jpg?v=1795074778",
@@ -2618,7 +2689,7 @@
             ]
           ],
           "mbti": "ESFP",
-          "mbti_label": "明るく親しみやすい愛嬌タイプ",
+          "mbti_label": "笑顔はじける太陽系アイドル",
           "mbti_source": "inferred",
           "axes": {
             "e": 86,
@@ -2684,7 +2755,7 @@
             ]
           ],
           "mbti": "INFP",
-          "mbti_label": "おっとり素直なピュア系タイプ",
+          "mbti_label": "守ってあげたい純粋ピュア天使",
           "mbti_source": "inferred",
           "axes": {
             "e": 35,
@@ -2711,8 +2782,8 @@
           "waist": 55,
           "hip": 85,
           "tagline": "分からないことたくさんあるけど頑張ります！",
-          "today_shift": "19:00～24:00",
-          "tomorrow_shift": "20:00-24:00",
+          "today_shift": "",
+          "tomorrow_shift": "19:00-24:00",
           "rank": null,
           "badges": [
             "NEW"
@@ -2751,7 +2822,7 @@
             ]
           ],
           "mbti": "ESFP",
-          "mbti_label": "明るく親しみやすい愛嬌タイプ",
+          "mbti_label": "笑顔はじける太陽系アイドル",
           "mbti_source": "inferred",
           "axes": {
             "e": 88,
@@ -2787,7 +2858,7 @@
           "detail_url": "https://ranking-deli.jp/tokyo/area39/style4/47020/4877750/",
           "qa": [],
           "mbti": "ESFP",
-          "mbti_label": "明るく親しみやすい愛嬌タイプ",
+          "mbti_label": "笑顔はじける太陽系アイドル",
           "mbti_source": "inferred",
           "axes": {
             "e": 88,
@@ -2816,7 +2887,7 @@
           "hip": 88,
           "tagline": "たくさん会いに来て♡",
           "today_shift": "",
-          "tomorrow_shift": "10:00-17:00",
+          "tomorrow_shift": "",
           "rank": null,
           "badges": [],
           "photo_url": "https://tachikawa-biglove.com/img/c/33_2.jpg?v=1788842912",
@@ -2853,7 +2924,7 @@
             ]
           ],
           "mbti": "ISFP",
-          "mbti_label": "自然体で寄り添う癒やし系",
+          "mbti_label": "自然体で寄り添う癒やし系小動物",
           "mbti_source": "inferred",
           "axes": {
             "e": 49,
@@ -2881,7 +2952,7 @@
           "waist": 59,
           "hip": 88,
           "tagline": "にこにこがんばります！",
-          "today_shift": "13:00～24:00",
+          "today_shift": "16:00～21:00",
           "tomorrow_shift": "",
           "rank": null,
           "badges": [],
@@ -2919,7 +2990,7 @@
             ]
           ],
           "mbti": "ISFJ",
-          "mbti_label": "礼儀正しく丁寧な清楚系タイプ",
+          "mbti_label": "一途に尽くす献身清楚マドンナ",
           "mbti_source": "inferred",
           "axes": {
             "e": 45,
@@ -2985,7 +3056,7 @@
             ]
           ],
           "mbti": "ISFP",
-          "mbti_label": "自然体で寄り添う癒やし系",
+          "mbti_label": "自然体で寄り添う癒やし系小動物",
           "mbti_source": "inferred",
           "axes": {
             "e": 44,
@@ -3013,8 +3084,8 @@
           "waist": 63,
           "hip": 82,
           "tagline": "楽しい時間になるように頑張ります♪",
-          "today_shift": "10:00～18:00",
-          "tomorrow_shift": "",
+          "today_shift": "",
+          "tomorrow_shift": "14:00-18:00",
           "rank": null,
           "badges": [],
           "photo_url": "https://tachikawa-biglove.com/img/c/27_2.jpg?v=1790923967",
@@ -3051,7 +3122,7 @@
             ]
           ],
           "mbti": "ISFJ",
-          "mbti_label": "礼儀正しく丁寧な清楚系タイプ",
+          "mbti_label": "一途に尽くす献身清楚マドンナ",
           "mbti_source": "inferred",
           "axes": {
             "e": 44,
@@ -3079,8 +3150,8 @@
           "waist": 64,
           "hip": 94,
           "tagline": "たくさん気持ちよくなろうね♡",
-          "today_shift": "12:00～20:00",
-          "tomorrow_shift": "",
+          "today_shift": "",
+          "tomorrow_shift": "20:00-24:00",
           "rank": 2,
           "badges": [
             "おすすめ",
@@ -3120,7 +3191,7 @@
             ]
           ],
           "mbti": "ESFJ",
-          "mbti_label": "気配り上手な王道彼女タイプ",
+          "mbti_label": "気遣い満点の王道彼女タイプ",
           "mbti_source": "inferred",
           "axes": {
             "e": 53,
@@ -3137,74 +3208,6 @@
         },
         {
           "store_key": "tachikawa",
-          "cno": "42",
-          "disp_no": "No.61",
-          "name": "服部",
-          "size_text": "T159 B81(D) W63 H86",
-          "height": 159,
-          "bust": 81,
-          "cup": "D",
-          "waist": 63,
-          "hip": 86,
-          "tagline": "業界完全未経験、純粋無垢",
-          "today_shift": "",
-          "tomorrow_shift": "",
-          "rank": null,
-          "badges": [
-            "NEW"
-          ],
-          "photo_url": "https://tachikawa-biglove.com/img/c/42_1.jpg?v=1794402421",
-          "profile_url": "https://tachikawa-biglove.com/profile.php?cno=42",
-          "detail_url": "https://ranking-deli.jp/tokyo/area39/style4/47020/5939936/",
-          "qa": [
-            [
-              "趣味は？",
-              "ゲーム"
-            ],
-            [
-              "好きな食べ物は？",
-              "雪見だいふく"
-            ],
-            [
-              "チャームポイントは？",
-              "元気"
-            ],
-            [
-              "男性のここがフェチ！",
-              "頭皮"
-            ],
-            [
-              "デートしたい場所は？",
-              "ディズニー"
-            ],
-            [
-              "休日はなにしてる？",
-              "寝てるか食べてる"
-            ],
-            [
-              "旅行に行ってみたい場所は？",
-              "ディズニー"
-            ]
-          ],
-          "mbti": "ENFP",
-          "mbti_label": "笑顔で和ませるムードメーカー",
-          "mbti_source": "inferred",
-          "axes": {
-            "e": 60,
-            "n": 77,
-            "f": 76,
-            "j": 18
-          },
-          "feature_tags": [
-            "美乳Dカップ",
-            "愛嬌・笑顔◎",
-            "恋人イチャ感",
-            "守りたいピュア感"
-          ],
-          "highlight": "この度...完全未経験の女の子が新しく入店しました♡"
-        },
-        {
-          "store_key": "tachikawa",
           "cno": "29",
           "disp_no": "No.73",
           "name": "瀬戸内",
@@ -3215,7 +3218,7 @@
           "waist": 51,
           "hip": 79,
           "tagline": "いっぱい遊ぼ",
-          "today_shift": "",
+          "today_shift": "20:00～24:00",
           "tomorrow_shift": "",
           "rank": null,
           "badges": [
@@ -3256,7 +3259,7 @@
             ]
           ],
           "mbti": "INFJ",
-          "mbti_label": "透明感と落ち着きのある上品系",
+          "mbti_label": "神秘的な透明感の深愛ミューズ",
           "mbti_source": "inferred",
           "axes": {
             "e": 44,
@@ -3322,7 +3325,7 @@
             ]
           ],
           "mbti": "ISFP",
-          "mbti_label": "自然体で寄り添う癒やし系",
+          "mbti_label": "自然体で寄り添う癒やし系小動物",
           "mbti_source": "inferred",
           "axes": {
             "e": 49,
@@ -3351,7 +3354,7 @@
           "hip": 88,
           "tagline": "いっぱい気持ちよくさせます！",
           "today_shift": "",
-          "tomorrow_shift": "10:00-20:00",
+          "tomorrow_shift": "",
           "rank": null,
           "badges": [
             "おすすめ"
@@ -3386,7 +3389,7 @@
             ]
           ],
           "mbti": "ISFJ",
-          "mbti_label": "礼儀正しく丁寧な清楚系タイプ",
+          "mbti_label": "一途に尽くす献身清楚マドンナ",
           "mbti_source": "inferred",
           "axes": {
             "e": 18,
@@ -3415,7 +3418,7 @@
           "hip": 79,
           "tagline": "一緒に楽しい時間を過ごしましょう！",
           "today_shift": "",
-          "tomorrow_shift": "12:00-24:00",
+          "tomorrow_shift": "10:00-22:00",
           "rank": null,
           "badges": [],
           "photo_url": "https://tachikawa-biglove.com/img/c/12_2.jpg?v=1792599191",
@@ -3452,7 +3455,7 @@
             ]
           ],
           "mbti": "ESFJ",
-          "mbti_label": "気配り上手な王道彼女タイプ",
+          "mbti_label": "気遣い満点の王道彼女タイプ",
           "mbti_source": "inferred",
           "axes": {
             "e": 75,
@@ -3470,6 +3473,74 @@
         },
         {
           "store_key": "tachikawa",
+          "cno": "46",
+          "disp_no": "No.92",
+          "name": "早坂",
+          "size_text": "T152 B83(C) W52 H81",
+          "height": 152,
+          "bust": 83,
+          "cup": "C",
+          "waist": 52,
+          "hip": 81,
+          "tagline": "指名待ってます！",
+          "today_shift": "",
+          "tomorrow_shift": "",
+          "rank": null,
+          "badges": [
+            "NEW"
+          ],
+          "photo_url": "https://tachikawa-biglove.com/img/c/46_1.jpg?v=1796553180",
+          "profile_url": "https://tachikawa-biglove.com/profile.php?cno=46",
+          "detail_url": "https://tachikawa-biglove.com/profile.php?cno=46",
+          "qa": [
+            [
+              "趣味は？",
+              "ゲーム、ドライブ"
+            ],
+            [
+              "好きな食べ物は？",
+              "チョコパイ"
+            ],
+            [
+              "チャームポイントは？",
+              "天然、二重"
+            ],
+            [
+              "男性のここがフェチ！",
+              "声につられやすい・・・"
+            ],
+            [
+              "デートしたい場所は？",
+              "ゲームセンター"
+            ],
+            [
+              "休日はなにしてる？",
+              "買い物"
+            ],
+            [
+              "旅行に行ってみたい場所は？",
+              "オランダ"
+            ]
+          ],
+          "mbti": "ESFP",
+          "mbti_label": "笑顔はじける太陽系アイドル",
+          "mbti_source": "inferred",
+          "axes": {
+            "e": 88,
+            "n": 18,
+            "f": 88,
+            "j": 37
+          },
+          "feature_tags": [
+            "小柄152cm",
+            "美乳Cカップ",
+            "愛嬌・笑顔◎",
+            "恋人イチャ感"
+          ],
+          "highlight": "小柄で愛嬌たっぷりな女の子のご紹介です♪"
+        },
+        {
+          "store_key": "tachikawa",
           "cno": "30",
           "disp_no": "No.98",
           "name": "南",
@@ -3480,8 +3551,8 @@
           "waist": 53,
           "hip": 82,
           "tagline": "たくさん甘やかしてほしい",
-          "today_shift": "10:00～19:00",
-          "tomorrow_shift": "10:00-19:00",
+          "today_shift": "",
+          "tomorrow_shift": "",
           "rank": null,
           "badges": [],
           "photo_url": "https://tachikawa-biglove.com/img/c/30_2.jpg?v=1786093375",
@@ -3518,7 +3589,7 @@
             ]
           ],
           "mbti": "ESFJ",
-          "mbti_label": "気配り上手な王道彼女タイプ",
+          "mbti_label": "気遣い満点の王道彼女タイプ",
           "mbti_source": "inferred",
           "axes": {
             "e": 88,
@@ -3542,6 +3613,7 @@
         "store_ja": "八王子",
         "brand": "八王子アリス",
         "en_brand": "ALICE HACHIOJI",
+        "emoji": "🌸",
         "base_url": "https://alice-hachiouji.com",
         "tel": "042-628-7015",
         "access": "JR八王子駅北口 徒歩1分",
@@ -3554,9 +3626,9 @@
           "cno": "8",
           "disp_no": "No.4",
           "name": "南条",
-          "size_text": "T152 B79(B) W55 H65",
+          "size_text": "T152 B80(B) W55 H65",
           "height": 152,
-          "bust": 79,
+          "bust": 80,
           "cup": "B",
           "waist": 55,
           "hip": 65,
@@ -3610,36 +3682,36 @@
               "14歳か15歳のとき"
             ]
           ],
-          "mbti": "ENFP",
-          "mbti_label": "笑顔で和ませるムードメーカー",
+          "mbti": "ENFJ",
+          "mbti_label": "包み込む愛情深きヒロイン",
           "mbti_source": "inferred",
           "axes": {
-            "e": 83,
-            "n": 67,
-            "f": 57,
-            "j": 18
+            "e": 88,
+            "n": 55,
+            "f": 61,
+            "j": 67
           },
           "feature_tags": [
             "小柄152cm",
             "華奢スレンダー",
             "愛嬌・笑顔◎",
-            "清楚・透明感"
+            "癒やし包み込み"
           ],
-          "highlight": "出逢った瞬間に誰もが「自分だけのものにしたい」"
+          "highlight": "圧倒的な美少女ロリ！！思わず目を奪われるほどの可愛らしさを持った女の子が登場！！"
         },
         {
           "store_key": "hachioji",
           "cno": "10",
           "disp_no": "No.10",
           "name": "白石",
-          "size_text": "T161 B85(D) W58 H83",
+          "size_text": "T161 B86(D) W58 H83",
           "height": 161,
-          "bust": 85,
+          "bust": 86,
           "cup": "D",
           "waist": 58,
           "hip": 83,
           "tagline": "誰も目を奪われる究極アイドル",
-          "today_shift": "11:00～15:00",
+          "today_shift": "",
           "tomorrow_shift": "",
           "rank": null,
           "badges": [
@@ -3691,13 +3763,13 @@
               "恥ずかしいから会った時聞いてね♡"
             ]
           ],
-          "mbti": "ISFP",
-          "mbti_label": "自然体で寄り添う癒やし系",
+          "mbti": "INFP",
+          "mbti_label": "守ってあげたい純粋ピュア天使",
           "mbti_source": "inferred",
           "axes": {
-            "e": 24,
-            "n": 37,
-            "f": 80,
+            "e": 18,
+            "n": 60,
+            "f": 88,
             "j": 18
           },
           "feature_tags": [
@@ -3706,7 +3778,7 @@
             "清楚・透明感",
             "癒やし包み込み"
           ],
-          "highlight": "誰もが目を奪われてく完璧で究極のアイドル入店！"
+          "highlight": "上品で可憐、そして誰もが思わず振り返ってしまうような美しさ。まさに・綺麗・という言葉が"
         },
         {
           "store_key": "hachioji",
@@ -3720,9 +3792,9 @@
           "waist": 53,
           "hip": 65,
           "tagline": "楽しい時間を過ごしてもらえるように頑張るので会いに来てくださ",
-          "today_shift": "",
+          "today_shift": "19:00～23:00",
           "tomorrow_shift": "",
-          "rank": null,
+          "rank": 1,
           "badges": [
             "おすすめ",
             "NEW"
@@ -3772,13 +3844,13 @@
               "18才"
             ]
           ],
-          "mbti": "INFJ",
-          "mbti_label": "透明感と落ち着きのある上品系",
+          "mbti": "ISFJ",
+          "mbti_label": "一途に尽くす献身清楚マドンナ",
           "mbti_source": "inferred",
           "axes": {
             "e": 43,
-            "n": 79,
-            "f": 88,
+            "n": 47,
+            "f": 78,
             "j": 88
           },
           "feature_tags": [
@@ -3787,23 +3859,23 @@
             "清楚・透明感",
             "癒やし包み込み"
           ],
-          "highlight": "♡可愛さＭＡＸ!!磨かれ始めたダイヤの原石♡"
+          "highlight": "今回ご紹介するのは、思わず二度見してしまうほどの可愛さを持った、"
         },
         {
           "store_key": "hachioji",
           "cno": "31",
           "disp_no": "No.12",
           "name": "百合",
-          "size_text": "T151 B96(F) W60 H85",
+          "size_text": "T151 B96(F) W69 H93",
           "height": 151,
           "bust": 96,
           "cup": "F",
-          "waist": 60,
-          "hip": 85,
+          "waist": 69,
+          "hip": 93,
           "tagline": "えがおでたのしくさせます！たくさん会いに来てください♡",
           "today_shift": "",
-          "tomorrow_shift": "10:00-20:00",
-          "rank": null,
+          "tomorrow_shift": "",
+          "rank": 2,
           "badges": [
             "おすすめ",
             "NEW"
@@ -3854,7 +3926,7 @@
             ]
           ],
           "mbti": "ESFP",
-          "mbti_label": "明るく親しみやすい愛嬌タイプ",
+          "mbti_label": "笑顔はじける太陽系アイドル",
           "mbti_source": "inferred",
           "axes": {
             "e": 88,
@@ -3875,16 +3947,16 @@
           "cno": "4",
           "disp_no": "No.15",
           "name": "鏡",
-          "size_text": "T160 B84(C) W54 H80",
+          "size_text": "T160 B84(C) W54 H82",
           "height": 160,
           "bust": 84,
           "cup": "C",
           "waist": 54,
-          "hip": 80,
+          "hip": 82,
           "tagline": "マジで恋する5秒前!!",
-          "today_shift": "12:00～19:00",
+          "today_shift": "",
           "tomorrow_shift": "",
-          "rank": 1,
+          "rank": null,
           "badges": [
             "おすすめ"
           ],
@@ -3892,36 +3964,36 @@
           "profile_url": "https://alice-hachiouji.com/profile.php?cno=4",
           "detail_url": "https://ranking-deli.jp/tokyo/area220/style4/41760/5300464/",
           "qa": [],
-          "mbti": "INTP",
-          "mbti_label": "控えめな透明感と素顔の魅力系",
+          "mbti": "INFP",
+          "mbti_label": "守ってあげたい純粋ピュア天使",
           "mbti_source": "inferred",
           "axes": {
-            "e": 34,
-            "n": 51,
-            "f": 39,
+            "e": 18,
+            "n": 53,
+            "f": 88,
             "j": 49
           },
           "feature_tags": [
             "美乳Cカップ",
             "愛嬌・笑顔◎",
             "清楚・透明感",
-            "癒やし包み込み"
+            "恋人イチャ感"
           ],
-          "highlight": "街ですれ違った瞬間、無意識で振り返ってしまうような"
+          "highlight": "綺麗な黒髪が印象的な、まさに清楚系の代名詞ともいえる女の子が登場！！"
         },
         {
           "store_key": "hachioji",
           "cno": "13",
           "disp_no": "No.16",
           "name": "如月",
-          "size_text": "T150 B95(I) W53 H65",
+          "size_text": "T150 B98(I) W53 H67",
           "height": 150,
-          "bust": 95,
+          "bust": 98,
           "cup": "I",
           "waist": 53,
-          "hip": 65,
+          "hip": 67,
           "tagline": "ロリかわホスピタリティ",
-          "today_shift": "18:00～24:00",
+          "today_shift": "",
           "tomorrow_shift": "18:00-24:00",
           "rank": null,
           "badges": [],
@@ -3970,22 +4042,22 @@
               "16歳です"
             ]
           ],
-          "mbti": "ISFP",
-          "mbti_label": "自然体で寄り添う癒やし系",
+          "mbti": "ISFJ",
+          "mbti_label": "一途に尽くす献身清楚マドンナ",
           "mbti_source": "inferred",
           "axes": {
-            "e": 42,
+            "e": 48,
             "n": 18,
-            "f": 58,
-            "j": 18
+            "f": 88,
+            "j": 88
           },
           "feature_tags": [
             "小柄150cm",
             "迫力Iカップ",
-            "愛嬌・笑顔◎",
-            "癒やし包み込み"
+            "癒やし包み込み",
+            "恋人イチャ感"
           ],
-          "highlight": "モデル並みのスタイルに巨乳をみたら惚れること間違いなし"
+          "highlight": "思わず二度見してしまうほどの抜群のスタイルと、"
         },
         {
           "store_key": "hachioji",
@@ -4000,7 +4072,7 @@
           "hip": 65,
           "tagline": "正統派癒し系お姉さん",
           "today_shift": "",
-          "tomorrow_shift": "18:00-24:00",
+          "tomorrow_shift": "",
           "rank": null,
           "badges": [
             "おすすめ"
@@ -4051,7 +4123,7 @@
             ]
           ],
           "mbti": "ISFJ",
-          "mbti_label": "礼儀正しく丁寧な清楚系タイプ",
+          "mbti_label": "一途に尽くす献身清楚マドンナ",
           "mbti_source": "inferred",
           "axes": {
             "e": 34,
@@ -4065,23 +4137,23 @@
             "清楚・透明感",
             "癒やし包み込み"
           ],
-          "highlight": "透明感あふれる笑顔がまぶしい、まさに癒し系美人。"
+          "highlight": "今回ご紹介するのは、清楚で上品な雰囲気の中に、思わずドキッとしてしまうような女性らしい"
         },
         {
           "store_key": "hachioji",
           "cno": "16",
           "disp_no": "No.29",
           "name": "秋山",
-          "size_text": "T158 B85(C) W53 H68",
+          "size_text": "T158 B85(C) W64 H86",
           "height": 158,
           "bust": 85,
           "cup": "C",
-          "waist": 53,
-          "hip": 68,
+          "waist": 64,
+          "hip": 86,
           "tagline": "天使のような唯一無二の可愛さ",
-          "today_shift": "16:00～24:00",
-          "tomorrow_shift": "",
-          "rank": 2,
+          "today_shift": "21:00～24:00",
+          "tomorrow_shift": "19:00-24:00",
+          "rank": null,
           "badges": [],
           "photo_url": "https://alice-hachiouji.com/img/c/16_2.jpg?v=1786083038",
           "profile_url": "https://alice-hachiouji.com/profile.php?cno=16",
@@ -4129,13 +4201,13 @@
             ]
           ],
           "mbti": "ENFJ",
-          "mbti_label": "包容力のある優しいお姉さん系",
+          "mbti_label": "包み込む愛情深きヒロイン",
           "mbti_source": "inferred",
           "axes": {
-            "e": 84,
+            "e": 86,
             "n": 61,
             "f": 88,
-            "j": 50
+            "j": 88
           },
           "feature_tags": [
             "美乳Cカップ",
@@ -4143,7 +4215,7 @@
             "癒やし包み込み",
             "恋人イチャ感"
           ],
-          "highlight": "☀️笑顔で元気をくれる癒しガール☀️"
+          "highlight": "明るく親しみやすい雰囲気が魅力の女の子が登場♪"
         },
         {
           "store_key": "hachioji",
@@ -4157,8 +4229,8 @@
           "waist": 58,
           "hip": 87,
           "tagline": "可愛いの到達地点愛嬌マシマシ",
-          "today_shift": "15:00～19:00",
-          "tomorrow_shift": "12:00-17:00",
+          "today_shift": "13:00～19:00",
+          "tomorrow_shift": "",
           "rank": 3,
           "badges": [
             "おすすめ"
@@ -4209,7 +4281,7 @@
             ]
           ],
           "mbti": "ESFJ",
-          "mbti_label": "気配り上手な王道彼女タイプ",
+          "mbti_label": "気遣い満点の王道彼女タイプ",
           "mbti_source": "inferred",
           "axes": {
             "e": 86,
@@ -4230,14 +4302,14 @@
           "cno": "30",
           "disp_no": "No.32",
           "name": "朝比奈",
-          "size_text": "T167 B92(E) W62 H85",
+          "size_text": "T167 B95(E) W70 H86",
           "height": 167,
-          "bust": 92,
+          "bust": 95,
           "cup": "E",
-          "waist": 62,
-          "hip": 85,
+          "waist": 70,
+          "hip": 86,
           "tagline": "見た目はクール中身はふんわり",
-          "today_shift": "10:00～24:00",
+          "today_shift": "10:00～17:00",
           "tomorrow_shift": "10:00-17:00",
           "rank": null,
           "badges": [
@@ -4288,37 +4360,37 @@
               "中学生の時です♡(*/∇＼*)ｷｬｰ"
             ]
           ],
-          "mbti": "INFP",
-          "mbti_label": "おっとり素直なピュア系タイプ",
+          "mbti": "ESFP",
+          "mbti_label": "笑顔はじける太陽系アイドル",
           "mbti_source": "inferred",
           "axes": {
-            "e": 18,
-            "n": 60,
-            "f": 55,
+            "e": 67,
+            "n": 46,
+            "f": 54,
             "j": 18
           },
           "feature_tags": [
             "高身長167cm",
             "美巨乳Eカップ",
-            "恋人イチャ感",
-            "会話盛り上げ上手"
+            "愛嬌・笑顔◎",
+            "恋人イチャ感"
           ],
-          "highlight": "167cmのスラッとした高身長に、女性らしいスタイルも目を引くポイント♪"
+          "highlight": "今回ご紹介するのは、スラッとした高身長と女性らしい魅力的なスタイルが目を惹く、"
         },
         {
           "store_key": "hachioji",
           "cno": "7",
           "disp_no": "No.38",
           "name": "五木",
-          "size_text": "T151 B83(D) W56 H79",
+          "size_text": "T151 B83(D) W56 H80",
           "height": 151,
           "bust": 83,
           "cup": "D",
           "waist": 56,
-          "hip": 79,
+          "hip": 80,
           "tagline": "ふわっと癒して、気づけば夢中",
-          "today_shift": "10:00～16:00",
-          "tomorrow_shift": "14:00-24:00",
+          "today_shift": "12:00～19:00",
+          "tomorrow_shift": "12:00-19:00",
           "rank": 1,
           "badges": [
             "おすすめ"
@@ -4349,33 +4421,33 @@
             ],
             [
               "好きな男性(理想のタイプ⁉)",
-              "眼鏡フェチ！！です！！あと白いスラッとした手が好き"
+              "寝ること！カフェ巡り！最近はちいかわにハマってますっ"
             ],
             [
               "何フェチですか？",
-              "ぎゅーっ！あと頭なでなで"
+              "眼鏡フェチ！！です！！あと白いスラッとした手が好き"
             ],
             [
               "貴方はどんな時にエッチになりますか？",
-              "M！でも意地悪する楽しさも覚えました♡"
+              "ぎゅーっ！あと頭なでなで"
             ],
             [
               "SかMどちらですか？",
-              "秘密♡"
+              "M！でも意地悪する楽しさも覚えました♡"
             ],
             [
               "初体験の年齢は？",
-              "寝ること！カフェ巡り！最近はちいかわにハマってますっ"
+              "秘密♡"
             ]
           ],
           "mbti": "ESFP",
-          "mbti_label": "明るく親しみやすい愛嬌タイプ",
+          "mbti_label": "笑顔はじける太陽系アイドル",
           "mbti_source": "inferred",
           "axes": {
-            "e": 73,
-            "n": 18,
-            "f": 75,
-            "j": 18
+            "e": 58,
+            "n": 48,
+            "f": 88,
+            "j": 25
           },
           "feature_tags": [
             "小柄151cm",
@@ -4383,7 +4455,7 @@
             "愛嬌・笑顔◎",
             "癒やし包み込み"
           ],
-          "highlight": "未経験とは思えない愛嬌の良さで 初日から自然と場を和ませてくれる新星が登場☆"
+          "highlight": "今回ご紹介するのは、思わず守ってあげたくなるような"
         },
         {
           "store_key": "hachioji",
@@ -4397,7 +4469,7 @@
           "waist": 59,
           "hip": 80,
           "tagline": "クールな外見とは",
-          "today_shift": "",
+          "today_shift": "12:00～17:00",
           "tomorrow_shift": "",
           "rank": null,
           "badges": [],
@@ -4405,37 +4477,36 @@
           "profile_url": "https://alice-hachiouji.com/profile.php?cno=1",
           "detail_url": "https://ranking-deli.jp/tokyo/area220/style4/41760/5811768/",
           "qa": [],
-          "mbti": "ISTP",
-          "mbti_label": "自然体な色気のナチュラル美女",
+          "mbti": "ESTJ",
+          "mbti_label": "頼れるスマート綺麗系リード",
           "mbti_source": "inferred",
           "axes": {
-            "e": 19,
-            "n": 18,
+            "e": 52,
+            "n": 35,
             "f": 18,
-            "j": 46
+            "j": 88
           },
           "feature_tags": [
             "高身長165cm",
             "美乳Cカップ",
-            "愛嬌・笑顔◎",
-            "清楚・透明感"
+            "お姉さんリード"
           ],
-          "highlight": "スレンダーで洗練された魅力が光る城田さん♡"
+          "highlight": "思わず目を奪われてしまうほどの抜群のスタイルを誇る、モデル級の美人さんが登場です！！"
         },
         {
           "store_key": "hachioji",
           "cno": "18",
           "disp_no": "No.40",
           "name": "東条",
-          "size_text": "T158 B85(D) W55 H85",
+          "size_text": "T158 B98(D) W75 H95",
           "height": 158,
-          "bust": 85,
+          "bust": 98,
           "cup": "D",
-          "waist": 55,
-          "hip": 85,
+          "waist": 75,
+          "hip": 95,
           "tagline": "会わない理由が見つからない。",
           "today_shift": "14:00～24:00",
-          "tomorrow_shift": "10:00-24:00",
+          "tomorrow_shift": "14:00-24:00",
           "rank": 2,
           "badges": [
             "おすすめ"
@@ -4485,36 +4556,37 @@
               "高校1年生の時です♪♪"
             ]
           ],
-          "mbti": "ISFP",
-          "mbti_label": "自然体で寄り添う癒やし系",
+          "mbti": "ESFJ",
+          "mbti_label": "気遣い満点の王道彼女タイプ",
           "mbti_source": "inferred",
           "axes": {
-            "e": 29,
+            "e": 88,
             "n": 18,
             "f": 88,
-            "j": 18
+            "j": 52
           },
           "feature_tags": [
             "美乳Dカップ",
-            "恋人イチャ感",
-            "守りたいピュア感"
+            "愛嬌・笑顔◎",
+            "癒やし包み込み",
+            "恋人イチャ感"
           ],
-          "highlight": "落ち着いた空気をまとった、完全未経験の女の子"
+          "highlight": "今回ご紹介するのは、小柄で愛らしい雰囲気と、"
         },
         {
           "store_key": "hachioji",
           "cno": "19",
           "disp_no": "No.43",
           "name": "水瀬",
-          "size_text": "T156 B85(D) W61 H85",
+          "size_text": "T156 B95(D) W70 H95",
           "height": 156,
-          "bust": 85,
+          "bust": 95,
           "cup": "D",
-          "waist": 61,
-          "hip": 85,
+          "waist": 70,
+          "hip": 95,
           "tagline": "気づいたらハマってるタイプ！！",
-          "today_shift": "10:00～17:00",
-          "tomorrow_shift": "",
+          "today_shift": "",
+          "tomorrow_shift": "10:00-17:00",
           "rank": null,
           "badges": [],
           "photo_url": "https://alice-hachiouji.com/img/c/19_2.jpg?v=1793591581",
@@ -4562,116 +4634,38 @@
               "多分高校生の時だと思う！"
             ]
           ],
-          "mbti": "ESFP",
-          "mbti_label": "明るく親しみやすい愛嬌タイプ",
+          "mbti": "ESFJ",
+          "mbti_label": "気遣い満点の王道彼女タイプ",
           "mbti_source": "inferred",
           "axes": {
-            "e": 88,
+            "e": 60,
             "n": 18,
-            "f": 88,
-            "j": 18
+            "f": 83,
+            "j": 88
           },
           "feature_tags": [
             "美乳Dカップ",
             "愛嬌・笑顔◎",
-            "癒やし包み込み",
-            "恋人イチャ感"
-          ],
-          "highlight": "初めてでもアナタの心を温めてくれるステキな水瀬さんです！！"
-        },
-        {
-          "store_key": "hachioji",
-          "cno": "20",
-          "disp_no": "No.45",
-          "name": "平野",
-          "size_text": "T152 B85(B) W58 H84",
-          "height": 152,
-          "bust": 85,
-          "cup": "B",
-          "waist": 58,
-          "hip": 84,
-          "tagline": "恵比寿系お姉さん",
-          "today_shift": "",
-          "tomorrow_shift": "22:00-24:00",
-          "rank": null,
-          "badges": [],
-          "photo_url": "https://alice-hachiouji.com/img/c/20_2.jpg?v=1786084724",
-          "profile_url": "https://alice-hachiouji.com/profile.php?cno=20",
-          "detail_url": "https://ranking-deli.jp/tokyo/area220/style4/41760/4032902/",
-          "qa": [
-            [
-              "好きな食べ物、飲み物は?",
-              "甘いもの！チョコとミルクティーがすき♡"
-            ],
-            [
-              "嫌いな食べ物は、飲み物は?",
-              "特にないかな？"
-            ],
-            [
-              "自分の性格は?",
-              "ツンデレかな？猫っぽいって言われます笑"
-            ],
-            [
-              "チャームポイントは?(自慢のパーツは?)",
-              "目！！二重がポイントです"
-            ],
-            [
-              "趣味や特技を教えて下さい！",
-              "お出かけが好きです！ 最近はプロジェクターでネトフリめっちゃみます！"
-            ],
-            [
-              "好きな男性(理想のタイプ⁉)",
-              "塩顔のちょっとS気味な､､､"
-            ],
-            [
-              "何フェチですか？",
-              "匂いフェチ"
-            ],
-            [
-              "貴方はどんな時にエッチになりますか？",
-              "お酒飲んでいちゃいちゃしてる時？？"
-            ],
-            [
-              "SかMどちらですか？",
-              "M寄りだけどSになったりも､､､"
-            ],
-            [
-              "初体験の年齢は？",
-              "高校生"
-            ]
-          ],
-          "mbti": "ISFJ",
-          "mbti_label": "礼儀正しく丁寧な清楚系タイプ",
-          "mbti_source": "inferred",
-          "axes": {
-            "e": 43,
-            "n": 18,
-            "f": 88,
-            "j": 88
-          },
-          "feature_tags": [
-            "小柄152cm",
-            "華奢スレンダー",
-            "愛嬌・笑顔◎",
+            "清楚・透明感",
             "癒やし包み込み"
           ],
-          "highlight": "落ち着いた雰囲気と自然な可愛らしさが魅力の平野さん♡"
+          "highlight": "思わず笑顔になってしまうほど愛嬌抜群！！"
         },
         {
           "store_key": "hachioji",
           "cno": "2",
           "disp_no": "No.46",
           "name": "皐月",
-          "size_text": "T156 B87(C) W59 H88",
+          "size_text": "T156 B87(C) W59 H80",
           "height": 156,
           "bust": 87,
           "cup": "C",
           "waist": 59,
-          "hip": 88,
-          "tagline": "癒し系頑張りっ娘",
-          "today_shift": "10:00～18:00",
-          "tomorrow_shift": "10:00-18:00",
-          "rank": 3,
+          "hip": 80,
+          "tagline": "癒し系あらあらお姉さん",
+          "today_shift": "10:00～15:00",
+          "tomorrow_shift": "",
+          "rank": null,
           "badges": [],
           "photo_url": "https://alice-hachiouji.com/img/c/2_2.jpg?v=1794801369",
           "profile_url": "https://alice-hachiouji.com/profile.php?cno=2",
@@ -4718,37 +4712,37 @@
               "内緒♡"
             ]
           ],
-          "mbti": "ISFP",
-          "mbti_label": "自然体で寄り添う癒やし系",
+          "mbti": "ISFJ",
+          "mbti_label": "一途に尽くす献身清楚マドンナ",
           "mbti_source": "inferred",
           "axes": {
-            "e": 18,
+            "e": 27,
             "n": 18,
             "f": 88,
-            "j": 23
+            "j": 77
           },
           "feature_tags": [
             "美乳Cカップ",
-            "清楚・透明感",
+            "愛嬌・笑顔◎",
             "癒やし包み込み",
-            "恋人イチャ感"
+            "お姉さんリード"
           ],
-          "highlight": "まさに「初々しい」という言葉がピッタリな未経験嬢。"
+          "highlight": "今回ご紹介するキャストさんは"
         },
         {
           "store_key": "hachioji",
           "cno": "21",
           "disp_no": "No.49",
           "name": "花野",
-          "size_text": "T155 B84(D) W56 H79",
+          "size_text": "T155 B86(D) W58 H80",
           "height": 155,
-          "bust": 84,
+          "bust": 86,
           "cup": "D",
-          "waist": 56,
-          "hip": 79,
+          "waist": 58,
+          "hip": 80,
           "tagline": "可愛さ全振り愛嬌満点の妹系",
           "today_shift": "",
-          "tomorrow_shift": "12:00-20:00",
+          "tomorrow_shift": "",
           "rank": null,
           "badges": [
             "おすすめ"
@@ -4766,42 +4760,42 @@
               "牛乳がちょっぴり苦手です…！"
             ],
             [
-              "自分の性格は?",
+              "チャームポイントは?(自慢のパーツは?)",
               "くちびるかな？♡ 柔らかいねって褒めてもらえることが多いです♪"
             ],
             [
-              "チャームポイントは?(自慢のパーツは?)",
-              "スーツ姿フェチです♡ いつもと違う大人っぽい雰囲気にドキッとしちゃいます！"
-            ],
-            [
-              "趣味や特技を教えて下さい！",
-              "スーツ姿フェチです♡ いつもと違う大人っぽい雰囲気にドキッとしちゃいます！"
-            ],
-            [
               "好きな男性(理想のタイプ⁉)",
-              "M寄りかな？♡ でも仲良くなったら、ちょっぴりSな一面もあるかも…？"
+              "スーツ姿フェチです♡ いつもと違う大人っぽい雰囲気にドキッとしちゃいます！"
             ],
             [
               "何フェチですか？",
+              "スーツ姿フェチです♡ いつもと違う大人っぽい雰囲気にドキッとしちゃいます！"
+            ],
+            [
+              "SかMどちらですか？",
+              "M寄りかな？♡ でも仲良くなったら、ちょっぴりSな一面もあるかも…？"
+            ],
+            [
+              "初体験の年齢は？",
               "実はまだなんです…♡ ちょっぴり恥ずかしいっ(ˆ. .⸝⸝ˆ)՞ ՞"
             ]
           ],
           "mbti": "ESFP",
-          "mbti_label": "明るく親しみやすい愛嬌タイプ",
+          "mbti_label": "笑顔はじける太陽系アイドル",
           "mbti_source": "inferred",
           "axes": {
             "e": 88,
             "n": 18,
-            "f": 67,
+            "f": 80,
             "j": 18
           },
           "feature_tags": [
             "美乳Dカップ",
             "愛嬌・笑顔◎",
-            "恋人イチャ感",
-            "守りたいピュア感"
+            "癒やし包み込み",
+            "恋人イチャ感"
           ],
-          "highlight": "小動物みたいな可愛らしさと、思わず甘やかしたくなる愛嬌を兼ね備えた妹系キャストが入店しました✨"
+          "highlight": "小動物のような可愛らしさと、思わず甘やかしたくなる愛嬌を兼ね備えた"
         },
         {
           "store_key": "hachioji",
@@ -4865,10 +4859,10 @@
             ]
           ],
           "mbti": "ESFP",
-          "mbti_label": "明るく親しみやすい愛嬌タイプ",
+          "mbti_label": "笑顔はじける太陽系アイドル",
           "mbti_source": "inferred",
           "axes": {
-            "e": 82,
+            "e": 77,
             "n": 18,
             "f": 88,
             "j": 18
@@ -4877,23 +4871,23 @@
             "小柄153cm",
             "美乳Cカップ",
             "愛嬌・笑顔◎",
-            "癒やし包み込み"
+            "清楚・透明感"
           ],
-          "highlight": "可愛らしさと明るさが溢れる姫宮ちゃん♡"
+          "highlight": "まるでお姫様がそのまま飛び出してきたかのような、"
         },
         {
           "store_key": "hachioji",
           "cno": "3",
           "disp_no": "No.53",
           "name": "小鳥遊",
-          "size_text": "T155 B93(E) W63 H87",
+          "size_text": "T155 B93(E) W75 H90",
           "height": 155,
           "bust": 93,
           "cup": "E",
-          "waist": 63,
-          "hip": 87,
+          "waist": 75,
+          "hip": 90,
           "tagline": "お姉さんと濃密な時間を",
-          "today_shift": "10:00～24:00",
+          "today_shift": "16:00～24:00",
           "tomorrow_shift": "10:00-24:00",
           "rank": null,
           "badges": [],
@@ -4943,10 +4937,10 @@
             ]
           ],
           "mbti": "ESFJ",
-          "mbti_label": "気配り上手な王道彼女タイプ",
+          "mbti_label": "気遣い満点の王道彼女タイプ",
           "mbti_source": "inferred",
           "axes": {
-            "e": 88,
+            "e": 67,
             "n": 18,
             "f": 88,
             "j": 88
@@ -4957,21 +4951,21 @@
             "癒やし包み込み",
             "恋人イチャ感"
           ],
-          "highlight": "ふんわり笑顔が魅力の小鳥遊ちゃん♡"
+          "highlight": "初対面でも自然と会話が弾んでしまうような、親しみやすさ抜群の女の子♪"
         },
         {
           "store_key": "hachioji",
           "cno": "27",
           "disp_no": "No.54",
           "name": "遠坂",
-          "size_text": "T165 B96(E) W58 H90",
+          "size_text": "T165 B96(E) W58 H86",
           "height": 165,
           "bust": 96,
           "cup": "E",
           "waist": 58,
-          "hip": 90,
+          "hip": 86,
           "tagline": "いっぱいイチャイチャして楽しい時間を過ごしましょう♡",
-          "today_shift": "14:00～20:00",
+          "today_shift": "",
           "tomorrow_shift": "14:00-20:00",
           "rank": null,
           "badges": [],
@@ -5020,13 +5014,13 @@
               "ご想像にお任せします♡"
             ]
           ],
-          "mbti": "INFJ",
-          "mbti_label": "透明感と落ち着きのある上品系",
+          "mbti": "INTJ",
+          "mbti_label": "高嶺の花の気品あふれるクール美女",
           "mbti_source": "inferred",
           "axes": {
-            "e": 43,
+            "e": 26,
             "n": 72,
-            "f": 76,
+            "f": 45,
             "j": 88
           },
           "feature_tags": [
@@ -5035,7 +5029,7 @@
             "清楚・透明感",
             "恋人イチャ感"
           ],
-          "highlight": "ぱっと目を惹く綺麗なルックスに、上品な色気も兼ね備えた魅力的な女の子です♪"
+          "highlight": "思わず目を奪われてしまうほどの圧倒的な美しさ！！"
         },
         {
           "store_key": "hachioji",
@@ -5049,8 +5043,8 @@
           "waist": 60,
           "hip": 84,
           "tagline": "可愛さと透明感そのすべてを",
-          "today_shift": "",
-          "tomorrow_shift": "10:00-19:00",
+          "today_shift": "19:00～24:00",
+          "tomorrow_shift": "",
           "rank": null,
           "badges": [],
           "photo_url": "https://alice-hachiouji.com/img/c/23_2.jpg?v=1787298021",
@@ -5099,21 +5093,20 @@
             ]
           ],
           "mbti": "ISFP",
-          "mbti_label": "自然体で寄り添う癒やし系",
+          "mbti_label": "自然体で寄り添う癒やし系小動物",
           "mbti_source": "inferred",
           "axes": {
-            "e": 29,
+            "e": 18,
             "n": 18,
-            "f": 88,
+            "f": 72,
             "j": 18
           },
           "feature_tags": [
             "美乳Cカップ",
-            "愛嬌・笑顔◎",
             "清楚・透明感",
             "癒やし包み込み"
           ],
-          "highlight": "思わず「守ってあげたい」と感じてしまうような、透明感あふれる女の子が入店しました♡"
+          "highlight": "思わず目を奪われてしまうほどのスタイル抜群な美しさ。上品で洗練された雰囲気をまとう、"
         },
         {
           "store_key": "hachioji",
@@ -5126,9 +5119,9 @@
           "cup": "B",
           "waist": 60,
           "hip": 80,
-          "tagline": "安心感に身を委ねる",
+          "tagline": "ふわふわ不思議ちゃん♪",
           "today_shift": "",
-          "tomorrow_shift": "10:00-14:00",
+          "tomorrow_shift": "",
           "rank": null,
           "badges": [],
           "photo_url": "https://alice-hachiouji.com/img/c/24_2.jpg?v=1786088187",
@@ -5176,22 +5169,21 @@
               "秘密"
             ]
           ],
-          "mbti": "ISFP",
-          "mbti_label": "自然体で寄り添う癒やし系",
+          "mbti": "INFP",
+          "mbti_label": "守ってあげたい純粋ピュア天使",
           "mbti_source": "inferred",
           "axes": {
             "e": 48,
-            "n": 18,
-            "f": 82,
-            "j": 18
+            "n": 55,
+            "f": 88,
+            "j": 47
           },
           "feature_tags": [
             "華奢スレンダー",
-            "愛嬌・笑顔◎",
-            "清楚・透明感",
-            "癒やし包み込み"
+            "癒やし包み込み",
+            "恋人イチャ感"
           ],
-          "highlight": "色白で透き通るような美肌は"
+          "highlight": "思わず目を奪われてしまうほど、鼻筋の通った綺麗で整ったお顔立ちが魅力的な女の子が登場！！"
         },
         {
           "store_key": "hachioji",
@@ -5255,7 +5247,7 @@
             ]
           ],
           "mbti": "ISFP",
-          "mbti_label": "自然体で寄り添う癒やし系",
+          "mbti_label": "自然体で寄り添う癒やし系小動物",
           "mbti_source": "inferred",
           "axes": {
             "e": 18,
@@ -5276,16 +5268,16 @@
           "cno": "35",
           "disp_no": "No.13",
           "name": "立花",
-          "size_text": "T164 B78(B) W53 H65",
+          "size_text": "T164 B82(B) W68 H91",
           "height": 164,
-          "bust": 78,
+          "bust": 82,
           "cup": "B",
-          "waist": 53,
-          "hip": 65,
+          "waist": 68,
+          "hip": 91,
           "tagline": "♡誰もが振り返る魅惑の美脚♡",
-          "today_shift": "10:00～19:00",
+          "today_shift": "17:30～22:00",
           "tomorrow_shift": "",
-          "rank": null,
+          "rank": 3,
           "badges": [
             "NEW"
           ],
@@ -5335,7 +5327,7 @@
             ]
           ],
           "mbti": "ESTP",
-          "mbti_label": "華やかでノリの良い人気タイプ",
+          "mbti_label": "ノリ抜群の華やかギャルマインド",
           "mbti_source": "inferred",
           "axes": {
             "e": 54,
@@ -5413,7 +5405,7 @@
             ]
           ],
           "mbti": "ISFP",
-          "mbti_label": "自然体で寄り添う癒やし系",
+          "mbti_label": "自然体で寄り添う癒やし系小動物",
           "mbti_source": "inferred",
           "axes": {
             "e": 30,
@@ -5440,7 +5432,7 @@
           "waist": 55,
           "hip": 80,
           "tagline": "甘えさせるのが好きなので甘えに来てください♡",
-          "today_shift": "10:00～16:00",
+          "today_shift": "",
           "tomorrow_shift": "",
           "rank": null,
           "badges": [
@@ -5493,7 +5485,7 @@
             ]
           ],
           "mbti": "ISFJ",
-          "mbti_label": "礼儀正しく丁寧な清楚系タイプ",
+          "mbti_label": "一途に尽くす献身清楚マドンナ",
           "mbti_source": "inferred",
           "axes": {
             "e": 35,
@@ -5573,7 +5565,7 @@
             ]
           ],
           "mbti": "ISFP",
-          "mbti_label": "自然体で寄り添う癒やし系",
+          "mbti_label": "自然体で寄り添う癒やし系小動物",
           "mbti_source": "inferred",
           "axes": {
             "e": 21,
@@ -5594,15 +5586,15 @@
           "cno": "34",
           "disp_no": "No.24",
           "name": "島雄",
-          "size_text": "T155 B89(F) W58 H88",
+          "size_text": "T155 B91(F) W67 H90",
           "height": 155,
-          "bust": 89,
+          "bust": 91,
           "cup": "F",
-          "waist": 58,
-          "hip": 88,
+          "waist": 67,
+          "hip": 90,
           "tagline": "笑顔がかわいい癒しの天使",
-          "today_shift": "10:00～20:00",
-          "tomorrow_shift": "10:00-20:00",
+          "today_shift": "10:00～18:00",
+          "tomorrow_shift": "",
           "rank": null,
           "badges": [
             "おすすめ",
@@ -5634,33 +5626,33 @@
             ],
             [
               "好きな男性(理想のタイプ⁉)",
-              "声と匂いフェチ"
+              "映画鑑賞、旅行、サウナ、読書"
             ],
             [
               "何フェチですか？",
-              "ぎゅーってされたり、優しく触れられたとき"
+              "声と匂いフェチ"
             ],
             [
               "貴方はどんな時にエッチになりますか？",
-              "断然M♡ いじめられるのがすきっ"
+              "ぎゅーってされたり、優しく触れられたとき"
             ],
             [
               "SかMどちらですか？",
-              "ひみつ♡ 会ったときに聞いてみてっ"
+              "断然M♡ いじめられるのがすきっ"
             ],
             [
               "初体験の年齢は？",
-              "映画鑑賞、旅行、サウナ、読書"
+              "ひみつ♡ 会ったときに聞いてみてっ"
             ]
           ],
           "mbti": "ESFP",
-          "mbti_label": "明るく親しみやすい愛嬌タイプ",
+          "mbti_label": "笑顔はじける太陽系アイドル",
           "mbti_source": "inferred",
           "axes": {
             "e": 73,
             "n": 42,
             "f": 88,
-            "j": 46
+            "j": 23
           },
           "feature_tags": [
             "迫力Fカップ",
@@ -5668,7 +5660,7 @@
             "癒やし包み込み",
             "恋人イチャ感"
           ],
-          "highlight": "笑顔がかわいい♡癒しの天使が入店しました♪"
+          "highlight": "思わず笑顔になってしまうような、愛らしい雰囲気が魅力の女の子の入店です♪"
         },
         {
           "store_key": "hachioji",
@@ -5682,7 +5674,7 @@
           "waist": 71,
           "hip": 98,
           "tagline": "高身長！！アニメボディ！！",
-          "today_shift": "",
+          "today_shift": "10:00～24:00",
           "tomorrow_shift": "",
           "rank": null,
           "badges": [
@@ -5734,7 +5726,7 @@
             ]
           ],
           "mbti": "ESFP",
-          "mbti_label": "明るく親しみやすい愛嬌タイプ",
+          "mbti_label": "笑顔はじける太陽系アイドル",
           "mbti_source": "inferred",
           "axes": {
             "e": 62,
