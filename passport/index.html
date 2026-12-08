@@ -2152,6 +2152,7 @@
     const CLOUD_VAULT_ENDPOINT = "./vault.php";
     const MOCK_CLOUD_BUCKET_KEY = "mock_encrypted_cloud_bucket_v6";
     const MOCK_STATS_LEDGER_KEY = "mock_anonymous_cast_stats_v1";
+    const MOCK_MOD_DELETED_KEY = "mock_moderation_deleted_v1";
 
     const YOJIJUKUGO_LIST = [
       "一期一会", "花鳥風月", "百花繚乱", "明鏡止水", "風林火山", "天下無双",
@@ -2459,19 +2460,29 @@
     }
 
     function buildAnonymousStatsCards(cards) {
-      return (cards || []).slice(0, 150).map(rec => ({
-        storeId: rec.storeId || "gotanda",
-        visitMonth: String(rec.visitDate || getJstDateStr()).slice(0, 7),
-        casts: getNormalizedCardCasts(rec).slice(0, 6).map(it => {
-          const fc = it.cno === "__custom__" ? null : findCast(rec.storeId, it.cno, it.customName, it.dispNo);
-          return {
-            cno: String(it.cno || "__custom__"),
-            dispNo: it.dispNo || (fc ? fc.disp_no : "") || "",
-            name: it.customName || (fc ? fc.name : "") || "",
-            nomType: normalizeNomType(it.nomType)
-          };
-        }).filter(x => x.name)
-      })).filter(x => x.casts.length > 0);
+      return (cards || []).slice(0, 150).map((rec, idx) => {
+        const vd = String(rec.visitDate || getJstDateStr()).slice(0, 10);
+        return {
+          cardId: String(rec.id || `c_${idx}`),
+          storeId: rec.storeId || "gotanda",
+          visitDate: vd,
+          visitMonth: vd.slice(0, 7),
+          capturedAt: String(rec.capturedAt || ""),
+          courseLabel: getCardCourseLabel(rec),
+          orientation: rec.orientation === "portrait" ? "portrait" : "landscape",
+          frontImg: rec.frontImg || "",
+          backImg: rec.backImg || "",
+          casts: getNormalizedCardCasts(rec).slice(0, 6).map(it => {
+            const fc = it.cno === "__custom__" ? null : findCast(rec.storeId, it.cno, it.customName, it.dispNo);
+            return {
+              cno: String(it.cno || "__custom__"),
+              dispNo: it.dispNo || (fc ? fc.disp_no : "") || "",
+              name: it.customName || (fc ? fc.name : "") || "",
+              nomType: normalizeNomType(it.nomType)
+            };
+          }).filter(x => x.name)
+        };
+      }).filter(x => x.casts.length > 0);
     }
 
     async function cloudSaveEnvelope(vaultIdHex, envelope, statsCards) {
@@ -2490,14 +2501,29 @@
         bucket[vaultIdHex] = envelope;
         sessionStorage.setItem(MOCK_CLOUD_BUCKET_KEY, JSON.stringify(bucket));
 
-        const statsLedger = JSON.parse(sessionStorage.getItem(MOCK_STATS_LEDGER_KEY) || "{}");
+        const readPreviewJson = (k) => {
+          try {
+            return JSON.parse(localStorage.getItem(k) || sessionStorage.getItem(k) || "{}");
+          } catch (_) {
+            return JSON.parse(sessionStorage.getItem(k) || "{}");
+          }
+        };
+        const writePreviewJson = (k, obj) => {
+          const s = JSON.stringify(obj);
+          try { sessionStorage.setItem(k, s); } catch (_) {}
+          try { localStorage.setItem(k, s); } catch (_) {}
+        };
+
+        const modDeleted = readPreviewJson(MOCK_MOD_DELETED_KEY);
+        const statsLedger = readPreviewJson(MOCK_STATS_LEDGER_KEY);
         const vKey = vaultIdHex.slice(0, 24);
-        if (Array.isArray(statsCards) && statsCards.length > 0) {
-          statsLedger[vKey] = statsCards;
+        const cleanStats = (statsCards || []).filter(c => !modDeleted[`${vKey}:${c.cardId}`]);
+        if (cleanStats.length > 0) {
+          statsLedger[vKey] = cleanStats;
         } else {
           delete statsLedger[vKey];
         }
-        sessionStorage.setItem(MOCK_STATS_LEDGER_KEY, JSON.stringify(statsLedger));
+        writePreviewJson(MOCK_STATS_LEDGER_KEY, statsLedger);
       } catch (_) {}
     }
 

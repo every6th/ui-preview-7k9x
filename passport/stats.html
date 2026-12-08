@@ -753,6 +753,262 @@
       gap: 6px;
     }
 
+    /* =========================================================
+       Store Manager View Switcher & Registered Card Photo List
+       ========================================================= */
+    .manager-mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: #f5f0fa;
+      border: 1px solid rgba(199, 168, 107, 0.42);
+      border-radius: 14px;
+      padding: 5px;
+      margin-bottom: 18px;
+    }
+    .mm-tab-btn {
+      appearance: none;
+      min-width: 0;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #6a5e78;
+      font-family: var(--font-mincho);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 10px 8px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+      text-align: center;
+    }
+    .mm-tab-btn.active {
+      background: var(--theme-pill-grad);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.45);
+      box-shadow: 0 4px 12px var(--theme-shadow);
+    }
+    @media (max-width: 440px) {
+      .mm-tab-btn { font-size: 11.5px; padding: 9px 4px; letter-spacing: 0; }
+    }
+
+    .manager-only-note {
+      background: #fcfaf4;
+      border: 1px solid rgba(199, 168, 107, 0.48);
+      border-radius: 11px;
+      padding: 10px 13px;
+      font-family: var(--font-mincho);
+      font-size: 12px;
+      color: #655640;
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+
+    .admin-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 268px), 1fr));
+      gap: 16px;
+    }
+    .admin-card-item {
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid rgba(199, 168, 107, 0.44);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 22px rgba(60, 25, 90, 0.06);
+      display: flex;
+      flex-direction: column;
+    }
+    .admin-card-item::before {
+      content: "";
+      display: block;
+      height: 3px;
+      background: var(--theme-card-bar);
+    }
+    .ac-top {
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: rgba(250, 247, 253, 0.85);
+      border-bottom: 1px solid rgba(199, 168, 107, 0.22);
+    }
+    .ac-date {
+      font-family: var(--font-en);
+      font-size: 13px;
+      font-weight: 600;
+      color: #5e526c;
+      letter-spacing: 0.04em;
+      font-variant-numeric: lining-nums;
+    }
+    .ac-pill {
+      display: inline-block;
+      font-family: var(--font-mincho);
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 1px 8px;
+      border-radius: 20px;
+      background: var(--theme-soft-bg);
+      border: 1px solid var(--theme-tab-border);
+      color: var(--theme-main);
+      white-space: nowrap;
+    }
+    .ac-photo-wrap {
+      position: relative;
+      padding: 10px 12px;
+      background: linear-gradient(180deg, #faf7f2 0%, #f3ede3 100%);
+      border-bottom: 1px solid rgba(199, 168, 107, 0.22);
+      cursor: pointer;
+    }
+    .ac-photo-box {
+      width: 100%;
+      aspect-ratio: 91 / 55;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(199, 168, 107, 0.45);
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ac-photo-box.portrait {
+      aspect-ratio: 55 / 78;
+      max-height: 230px;
+      width: auto;
+      margin: 0 auto;
+    }
+    .ac-photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .ac-side-badge {
+      position: absolute;
+      right: 18px;
+      bottom: 16px;
+      background: rgba(255, 255, 255, 0.93);
+      border: 1px solid rgba(199, 168, 107, 0.55);
+      color: #6b5735;
+      font-family: var(--font-mincho);
+      font-size: 10px;
+      padding: 2px 8px;
+      border-radius: 14px;
+    }
+    .ac-body {
+      padding: 11px 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      flex: 1;
+    }
+    .ac-cast-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .ac-cast-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-family: var(--font-mincho);
+      font-size: 13px;
+    }
+    .ac-nom-tag {
+      font-family: var(--font-mincho);
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 1px 8px;
+      border-radius: 16px;
+      background: rgba(199, 168, 107, 0.16);
+      border: 1px solid rgba(199, 168, 107, 0.45);
+      color: #8c6a2b;
+      white-space: nowrap;
+    }
+    .ac-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin-top: auto;
+      padding-top: 4px;
+    }
+    .danger-outline-btn {
+      appearance: none;
+      padding: 7px 6px;
+      border-radius: 30px;
+      border: 1px solid #e2aeb8;
+      background: #fff6f8;
+      color: #b4283e;
+      font-family: var(--font-mincho);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      text-align: center;
+    }
+    .danger-outline-btn:hover { background: #ffe9ee; }
+
+    .pager-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 16px;
+      font-family: var(--font-mincho);
+      font-size: 12.5px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 980;
+      background: rgba(36, 24, 50, 0.58);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      overflow-y: auto;
+    }
+    .modal-backdrop.open { display: flex; }
+    .salon-modal {
+      width: 100%;
+      max-width: 560px;
+      background: #ffffff;
+      border: 1px solid rgba(199, 168, 107, 0.58);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 22px 50px rgba(45, 22, 72, 0.24);
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .salon-modal::before {
+      content: "";
+      display: block;
+      height: 4px;
+      background: var(--theme-card-bar);
+      flex-shrink: 0;
+    }
+    .sm-header {
+      padding: 13px 18px;
+      background: var(--theme-sec-bg);
+      border-bottom: 1px solid rgba(199, 168, 107, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .sm-body {
+      padding: 16px 18px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
     .official-footer {
       background: var(--theme-footer-bg);
       color: rgba(255, 255, 255, 0.78);
@@ -817,10 +1073,10 @@
             <div class="course-card js-card-surface">
               <div class="course-head">
                 <span class="course-en">STORE PASSCODE</span>
-                <h3 id="gateStoreHeading">五反田シンデレラ 名刺登録件数一覧</h3>
+                <h3 id="gateStoreHeading">五反田シンデレラ 名刺登録管理・集計</h3>
                 <p class="course-head-sub">
-                  店舗用パスコードを入力すると、当店のキャスト別名刺登録件数（累計・今月・先月・指名区分別）をご確認いただけます。<br />
-                  ※お客様が撮影した画像やメモは一切表示・保存されません。
+                  店舗用パスコードを入力すると、キャスト別の登録件数一覧（数字のみ）および店長確認用の「登録名刺一覧（写真確認・除外）」をご確認いただけます。<br />
+                  ※ログイン直後は写真を含まない「キャスト別 登録件数」画面が開きます。
                 </p>
               </div>
 
@@ -861,58 +1117,96 @@
             <div class="course-card js-card-surface">
               <div class="course-body">
                 <div id="previewEnvNote" class="preview-env-note">
-                  ※プレビュー環境（PHP未接続）のため、同一タブの <a href="./index.html" style="color:var(--theme-main);font-weight:600;text-decoration:underline;">名刺ホルダー画面</a> でテスト登録した件数が反映されます（本番サーバー設置時は全お客様の登録件数が自動集計されます）。
+                  ※プレビュー環境（PHP未接続）のため、このブラウザの <a href="./index.html" style="color:var(--theme-main);font-weight:600;text-decoration:underline;">名刺ホルダー画面</a> でテスト登録したデータが反映されます（本番サーバー設置時は全お客様の登録データが自動集計されます）。
                 </div>
 
-                <!-- Store Totals -->
-                <div class="kpi-grid-top">
-                  <div class="kpi-card highlight">
-                    <div class="kpi-label">店舗 累計登録</div>
-                    <div class="kpi-val"><span id="sumTotal">0</span><span class="kpi-unit">件</span></div>
+                <!-- Separate View Switcher: Numbers-Only (Default) vs Registered Card Photo List -->
+                <div class="manager-mode-tabs" role="tablist" aria-label="表示切替">
+                  <button type="button" id="tabBtnCounts" class="mm-tab-btn active" onclick="switchManagerView('counts')">
+                    キャスト別 登録件数
+                  </button>
+                  <button type="button" id="tabBtnCards" class="mm-tab-btn" onclick="switchManagerView('cards')">
+                    登録名刺一覧
+                  </button>
+                </div>
+
+                <!-- VIEW 1 (DEFAULT): Numbers-Only Cast Registration Counts (Safe to show casts) -->
+                <div id="paneCastCounts">
+                  <!-- Store Totals -->
+                  <div class="kpi-grid-top">
+                    <div class="kpi-card highlight">
+                      <div class="kpi-label">店舗 累計登録</div>
+                      <div class="kpi-val"><span id="sumTotal">0</span><span class="kpi-unit">件</span></div>
+                    </div>
+                    <div class="kpi-card">
+                      <div class="kpi-label" id="lblThisMonth">今月</div>
+                      <div class="kpi-val"><span id="sumThisMonth">0</span><span class="kpi-unit">件</span></div>
+                    </div>
+                    <div class="kpi-card">
+                      <div class="kpi-label" id="lblPrevMonth">先月</div>
+                      <div class="kpi-val"><span id="sumPrevMonth">0</span><span class="kpi-unit">件</span></div>
+                    </div>
                   </div>
-                  <div class="kpi-card">
-                    <div class="kpi-label" id="lblThisMonth">今月</div>
-                    <div class="kpi-val"><span id="sumThisMonth">0</span><span class="kpi-unit">件</span></div>
+
+                  <!-- Nomination Breakdown -->
+                  <div class="kpi-grid-nom">
+                    <div class="nom-kpi-pill">
+                      <span class="nom-kpi-name">フリー</span>
+                      <span class="nom-kpi-num"><span id="sumFree">0</span><span class="kpi-unit">件</span></span>
+                    </div>
+                    <div class="nom-kpi-pill">
+                      <span class="nom-kpi-name">場内指名</span>
+                      <span class="nom-kpi-num"><span id="sumJonai">0</span><span class="kpi-unit">件</span></span>
+                    </div>
+                    <div class="nom-kpi-pill">
+                      <span class="nom-kpi-name">本指名</span>
+                      <span class="nom-kpi-num"><span id="sumHon">0</span><span class="kpi-unit">件</span></span>
+                    </div>
                   </div>
-                  <div class="kpi-card">
-                    <div class="kpi-label" id="lblPrevMonth">先月</div>
-                    <div class="kpi-val"><span id="sumPrevMonth">0</span><span class="kpi-unit">件</span></div>
+
+                  <!-- Sort & Search Bar -->
+                  <div class="toolbar-row">
+                    <div class="sort-tabs" id="sortTabsBar">
+                      <button type="button" class="sf-tab active" data-sort="total" onclick="setSortOrder('total')">累計件数順</button>
+                      <button type="button" class="sf-tab" data-sort="this_month" onclick="setSortOrder('this_month')">今月件数順</button>
+                      <button type="button" class="sf-tab" data-sort="call_no" onclick="setSortOrder('call_no')">コールNo.順</button>
+                    </div>
+                    <input id="castSearchInput" type="text" class="search-mini-input" placeholder="コールNo.・名前で絞り込み" oninput="renderCastTable()" />
+                  </div>
+
+                  <!-- PC Table + Mobile Cards Mount -->
+                  <div id="castStatsMount"></div>
+
+                  <div class="meta-foot-note">
+                    <span id="metaRosterCount"></span>
+                    <span id="metaUpdatedAt"></span>
                   </div>
                 </div>
 
-                <!-- Nomination Breakdown -->
-                <div class="kpi-grid-nom">
-                  <div class="nom-kpi-pill">
-                    <span class="nom-kpi-name">フリー</span>
-                    <span class="nom-kpi-num"><span id="sumFree">0</span><span class="kpi-unit">件</span></span>
+                <!-- VIEW 2 (SEPARATE): Store Manager Registered Business Card Photo Gallery & Moderation -->
+                <div id="paneAdminCards" style="display:none;">
+                  <div class="manager-only-note">
+                    ※店長確認専用：登録された名刺写真一覧です。無関係な画像や不適切な登録がある場合は「集計・一覧から削除」で除外できます。
                   </div>
-                  <div class="nom-kpi-pill">
-                    <span class="nom-kpi-name">場内指名</span>
-                    <span class="nom-kpi-num"><span id="sumJonai">0</span><span class="kpi-unit">件</span></span>
+
+                  <div class="toolbar-row">
+                    <div class="sort-tabs" id="adminMonthTabs">
+                      <button type="button" class="sf-tab active" data-mf="all" onclick="setAdminMonthFilter('all')">全期間</button>
+                      <button type="button" class="sf-tab" data-mf="this_month" onclick="setAdminMonthFilter('this_month')">今月</button>
+                      <button type="button" class="sf-tab" data-mf="prev_month" onclick="setAdminMonthFilter('prev_month')">先月</button>
+                    </div>
+                    <input id="adminCardSearchInput" type="text" class="search-mini-input" placeholder="コールNo.・名前・日付で検索" oninput="onAdminSearchInput()" />
                   </div>
-                  <div class="nom-kpi-pill">
-                    <span class="nom-kpi-name">本指名</span>
-                    <span class="nom-kpi-num"><span id="sumHon">0</span><span class="kpi-unit">件</span></span>
+
+                  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 10px;margin-bottom:10px;font-family:var(--font-mincho);font-size:12px;color:#6f637d;">
+                    <span id="adminCardsCountLabel" style="white-space:nowrap;font-weight:600;">登録名刺：0枚</span>
+                    <span style="white-space:nowrap;">写真タップで拡大確認</span>
                   </div>
+
+                  <div id="adminCardsMount"></div>
+                  <div id="adminCardsPager"></div>
                 </div>
 
-                <!-- Sort & Search Bar -->
-                <div class="toolbar-row">
-                  <div class="sort-tabs" id="sortTabsBar">
-                    <button type="button" class="sf-tab active" data-sort="total" onclick="setSortOrder('total')">累計件数順</button>
-                    <button type="button" class="sf-tab" data-sort="this_month" onclick="setSortOrder('this_month')">今月件数順</button>
-                    <button type="button" class="sf-tab" data-sort="call_no" onclick="setSortOrder('call_no')">コールNo.順</button>
-                  </div>
-                  <input id="castSearchInput" type="text" class="search-mini-input" placeholder="コールNo.・名前で絞り込み" oninput="renderCastTable()" />
-                </div>
-
-                <!-- PC Table + Mobile Cards Mount -->
-                <div id="castStatsMount"></div>
-
-                <div class="meta-foot-note">
-                  <span id="metaRosterCount"></span>
-                  <span id="metaUpdatedAt"></span>
-                </div>
               </div>
             </div>
           </section>
@@ -923,8 +1217,45 @@
   </main>
 
   <footer class="official-footer">
-    キャスト・スタッフ専用 名刺ホルダー登録件数確認ページ（部外秘）
+    店舗管理者専用 名刺ホルダー集計・登録名刺確認ページ（部外秘）
   </footer>
+
+  <!-- Store Manager Photo Zoom Modal -->
+  <div id="adminZoomBackdrop" class="modal-backdrop" onclick="if(event.target===this)closeAdminZoomModal()">
+    <div class="salon-modal">
+      <div class="sm-header">
+        <div>
+          <div style="font-family:var(--font-en);font-size:11px;letter-spacing:0.2em;color:var(--gold-deep);">CARD INSPECTION</div>
+          <div style="font-family:var(--font-mincho);font-size:15px;font-weight:600;color:var(--theme-deep);">登録名刺の拡大確認</div>
+        </div>
+        <button type="button" class="salon-secondary-btn" style="padding:5px 13px;font-size:12px;" onclick="closeAdminZoomModal()">閉じる</button>
+      </div>
+      <div class="sm-body" id="adminZoomBody"></div>
+    </div>
+  </div>
+
+  <!-- Store Manager Delete / Exclude Confirmation Modal -->
+  <div id="adminDeleteBackdrop" class="modal-backdrop" style="z-index:1050;" onclick="if(event.target===this)closeAdminDeleteModal()">
+    <div class="salon-modal" style="max-width:420px;">
+      <div class="sm-header">
+        <div>
+          <div style="font-family:var(--font-en);font-size:11px;letter-spacing:0.2em;color:#b4283e;">MODERATION</div>
+          <div style="font-family:var(--font-mincho);font-size:15px;font-weight:600;color:var(--theme-deep);">登録データの削除（集計除外）</div>
+        </div>
+        <button type="button" class="salon-secondary-btn" style="padding:5px 13px;font-size:12px;" onclick="closeAdminDeleteModal()">閉じる</button>
+      </div>
+      <div class="sm-body">
+        <p id="adminDeleteTargetText" style="font-family:var(--font-mincho);font-size:13.5px;color:#3d3249;line-height:1.7;"></p>
+        <p style="font-family:var(--font-mincho);font-size:12px;color:#8a7d96;line-height:1.6;">
+          削除すると「登録名刺一覧」および「キャスト別 登録件数」の両方から除外されます。
+        </p>
+        <div style="display:flex;gap:8px;justify-content:flex-end;">
+          <button type="button" class="salon-secondary-btn" onclick="closeAdminDeleteModal()">キャンセル</button>
+          <button type="button" class="salon-primary-btn" style="width:auto;padding:10px 18px;background:linear-gradient(135deg,#cb2d46,#98192e);border-color:#e49aa6;" onclick="executeAdminDeleteCard()">削除（集計から除外）</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <script>
     const IS_ARTIFACT_SANDBOX = false;
@@ -934,6 +1265,7 @@
 
     const CLOUD_VAULT_ENDPOINT = "./vault.php";
     const MOCK_STATS_LEDGER_KEY = "mock_anonymous_cast_stats_v1";
+    const MOCK_MOD_DELETED_KEY = "mock_moderation_deleted_v1";
     const SESSION_PASS_KEY = "salon_staff_unlocked_v1";
 
     const STORES = {
@@ -944,7 +1276,13 @@
 
     let state = {
       storeId: "gotanda",
+      activeView: "counts",
       sortBy: "total",
+      adminMonthFilter: "all",
+      adminSearch: "",
+      adminPage: 1,
+      adminCardsPayload: null,
+      pendingDeleteTarget: null,
       unlockedPassByStore: {},
       masterPass: "",
       backendMode: "detecting",
@@ -1080,8 +1418,10 @@
 
       let ledger = {};
       try {
-        ledger = JSON.parse(sessionStorage.getItem(MOCK_STATS_LEDGER_KEY) || "{}");
-      } catch (_) {}
+        ledger = JSON.parse(localStorage.getItem(MOCK_STATS_LEDGER_KEY) || sessionStorage.getItem(MOCK_STATS_LEDGER_KEY) || "{}");
+      } catch (_) {
+        try { ledger = JSON.parse(sessionStorage.getItem(MOCK_STATS_LEDGER_KEY) || "{}"); } catch (__) {}
+      }
 
       const summary = { total: 0, this_month: 0, prev_month: 0, free: 0, jonai: 0, hon: 0, unique_holders: 0, total_cards: 0 };
 
@@ -1184,6 +1524,8 @@
         document.getElementById("staffPassInput").type = "password";
         document.getElementById("passVisBtn").textContent = "表示";
 
+        state.activeView = "counts";
+        state.adminCardsPayload = null;
         state.lastPayload = data;
         renderPortal();
       } catch (_) {
@@ -1199,14 +1541,21 @@
         const data = await fetchStoreStats(state.storeId, pass);
         if (data && data.ok) {
           state.lastPayload = data;
+          if (state.activeView === "cards") {
+            await loadAdminCardsList(state.adminPage);
+          }
           renderPortal();
         }
       } catch (_) {}
     }
 
     function lockStatsPortal() {
+      closeAdminZoomModal();
+      closeAdminDeleteModal();
       delete state.unlockedPassByStore[state.storeId];
       state.masterPass = "";
+      state.activeView = "counts";
+      state.adminCardsPayload = null;
       state.lastPayload = null;
       persistSessionPasses();
       renderPortal();
@@ -1233,7 +1582,12 @@
 
     async function switchStore(storeId) {
       if (!STORES[storeId]) return;
+      closeAdminZoomModal();
+      closeAdminDeleteModal();
       state.storeId = storeId;
+      state.activeView = "counts";
+      state.adminPage = 1;
+      state.adminCardsPayload = null;
       document.body.setAttribute("data-store", storeId);
       document.querySelectorAll(".salon-tab").forEach(btn => {
         btn.classList.toggle("active", btn.getAttribute("data-target") === storeId);
@@ -1349,6 +1703,327 @@
         : `<div style="text-align:center;padding:28px 14px;font-family:var(--font-mincho);font-size:13px;color:#7c7188;">該当するキャストが見つかりませんでした。</div>`;
     }
 
+    function formatDotDate(s) {
+      return String(s || "").replace(/-/g, ".");
+    }
+
+    function readPreviewStorageJson(k) {
+      try {
+        return JSON.parse(localStorage.getItem(k) || sessionStorage.getItem(k) || "{}");
+      } catch (_) {
+        try { return JSON.parse(sessionStorage.getItem(k) || "{}"); } catch (__) { return {}; }
+      }
+    }
+
+    function writePreviewStorageJson(k, obj) {
+      const s = JSON.stringify(obj);
+      try { sessionStorage.setItem(k, s); } catch (_) {}
+      try { localStorage.setItem(k, s); } catch (_) {}
+    }
+
+    async function computeSimulatedAdminCards(storeId, passcode, page, monthFilter, search) {
+      const stHash = await sha256Hex(`STAFF_GATE_V1::${storeId}::${passcode}`);
+      const masterHash = await sha256Hex(`STAFF_GATE_MASTER_V1::${passcode}`);
+      if (masterHash !== PREVIEW_GATE_HASHES.master && stHash !== PREVIEW_GATE_HASHES[storeId]) {
+        return { ok: false, error: "invalid_passcode" };
+      }
+      const mInfo = getJstMonthInfo();
+      const ledger = readPreviewStorageJson(MOCK_STATS_LEDGER_KEY);
+      const q = String(search || "").trim().toLowerCase();
+      const perPage = 24;
+      let totalStoreCards = 0;
+      const matched = [];
+
+      for (const vKey of Object.keys(ledger)) {
+        const arr = ledger[vKey];
+        if (!Array.isArray(arr)) continue;
+        arr.forEach((card, idx) => {
+          if (!card || card.storeId !== storeId) return;
+          totalStoreCards++;
+          const vm = String(card.visitMonth || String(card.visitDate || "").slice(0, 7));
+          if (monthFilter === "this_month" && vm !== mInfo.thisKey) return;
+          if (monthFilter === "prev_month" && vm !== mInfo.prevKey) return;
+          if (q) {
+            const castStr = (card.casts || []).map(c => `${c.dispNo || ""} ${c.name || ""} ${c.nomType || ""}`).join(" ");
+            const hay = `${card.visitDate || ""} ${card.courseLabel || ""} ${castStr}`.toLowerCase();
+            if (!hay.includes(q)) return;
+          }
+          matched.push({
+            vaultKey: vKey,
+            cardId: String(card.cardId || `c_${idx}`),
+            visitDate: String(card.visitDate || (vm ? `${vm}-01` : "")),
+            visitMonth: vm,
+            capturedAt: String(card.capturedAt || ""),
+            courseLabel: String(card.courseLabel || ""),
+            orientation: card.orientation === "portrait" ? "portrait" : "landscape",
+            casts: card.casts || [],
+            frontImg: card.frontImg || "",
+            backImg: card.backImg || ""
+          });
+        });
+      }
+
+      matched.sort((a, b) => {
+        const ca = a.capturedAt || a.visitDate;
+        const cb = b.capturedAt || b.visitDate;
+        return cb.localeCompare(ca);
+      });
+
+      const totalFiltered = matched.length;
+      const totalPages = Math.max(1, Math.ceil(totalFiltered / perPage));
+      const curPage = Math.min(Math.max(1, page || 1), totalPages);
+      const slice = matched.slice((curPage - 1) * perPage, curPage * perPage);
+
+      return {
+        ok: true,
+        store_id: storeId,
+        total_store_cards: totalStoreCards,
+        total_filtered: totalFiltered,
+        page: curPage,
+        per_page: perPage,
+        total_pages: totalPages,
+        cards: slice
+      };
+    }
+
+    async function fetchAdminCards(storeId, passcode, page = 1) {
+      if (state.backendMode === "detecting") await detectBackend();
+      if (state.backendMode === "live_php") {
+        const res = await fetch(CLOUD_VAULT_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "admin_cards",
+            storeId,
+            passcode,
+            page,
+            monthFilter: state.adminMonthFilter,
+            search: state.adminSearch
+          })
+        });
+        return await res.json();
+      }
+      return await computeSimulatedAdminCards(storeId, passcode, page, state.adminMonthFilter, state.adminSearch);
+    }
+
+    async function switchManagerView(viewName) {
+      state.activeView = viewName === "cards" ? "cards" : "counts";
+      document.getElementById("tabBtnCounts").classList.toggle("active", state.activeView === "counts");
+      document.getElementById("tabBtnCards").classList.toggle("active", state.activeView === "cards");
+      document.getElementById("paneCastCounts").style.display = state.activeView === "counts" ? "block" : "none";
+      document.getElementById("paneAdminCards").style.display = state.activeView === "cards" ? "block" : "none";
+
+      const st = STORES[state.storeId];
+      document.getElementById("unlockedStoreTitle").textContent = state.activeView === "cards"
+        ? `${st.name} 登録名刺一覧（店長確認）`
+        : `${st.name} キャスト別登録件数`;
+
+      if (state.activeView === "cards") {
+        await loadAdminCardsList(state.adminPage || 1);
+      }
+    }
+
+    async function loadAdminCardsList(page = 1) {
+      const pass = state.masterPass || state.unlockedPassByStore[state.storeId];
+      if (!pass) return;
+      state.adminPage = page;
+      const data = await fetchAdminCards(state.storeId, pass, page);
+      if (data && data.ok) {
+        state.adminCardsPayload = data;
+        renderAdminCardsGallery();
+      }
+    }
+
+    function setAdminMonthFilter(mf) {
+      state.adminMonthFilter = mf;
+      document.querySelectorAll("#adminMonthTabs .sf-tab").forEach(b => {
+        b.classList.toggle("active", b.getAttribute("data-mf") === mf);
+      });
+      loadAdminCardsList(1);
+    }
+
+    let adminSearchTimer = null;
+    function onAdminSearchInput() {
+      state.adminSearch = (document.getElementById("adminCardSearchInput").value || "").trim();
+      clearTimeout(adminSearchTimer);
+      adminSearchTimer = setTimeout(() => loadAdminCardsList(1), 220);
+    }
+
+    function renderAdminCardsGallery() {
+      const p = state.adminCardsPayload;
+      const mount = document.getElementById("adminCardsMount");
+      const pager = document.getElementById("adminCardsPager");
+      const lbl = document.getElementById("adminCardsCountLabel");
+      if (!p) {
+        mount.innerHTML = "";
+        pager.innerHTML = "";
+        return;
+      }
+
+      lbl.textContent = p.total_filtered === p.total_store_cards
+        ? `登録名刺：全 ${p.total_store_cards} 枚`
+        : `絞り込み結果：${p.total_filtered} 枚（店舗全体 ${p.total_store_cards} 枚）`;
+
+      if (!Array.isArray(p.cards) || p.cards.length === 0) {
+        mount.innerHTML = `
+          <div style="text-align:center;padding:34px 16px;background:rgba(255,255,255,0.72);border:1px dashed rgba(199,168,107,0.5);border-radius:15px;font-family:var(--font-mincho);font-size:13px;color:#786c84;">
+            該当する登録名刺データはございません。
+          </div>
+        `;
+        pager.innerHTML = "";
+        return;
+      }
+
+      mount.innerHTML = `<div class="admin-cards-grid">${p.cards.map((rec, idx) => {
+        const castsHtml = (rec.casts || []).map((c, ci) => `
+          <div class="ac-cast-row">
+            <div style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+              ${rec.casts.length > 1 ? `<span style="color:var(--gold-deep);font-size:11.5px;margin-right:3px;">${ci + 1}.</span>` : ""}
+              ${c.dispNo ? `<span class="call-no-badge" style="min-width:auto;padding:0 7px;margin-right:5px;font-size:11.5px;">${escHtml(c.dispNo)}</span>` : ""}
+              <span style="font-weight:600;color:#362c40;">${escHtml(c.name)}</span>
+            </div>
+            <span class="ac-nom-tag">${escHtml(c.nomType || "フリー")}</span>
+          </div>
+        `).join("");
+
+        const photoInner = rec.frontImg
+          ? `<img src="${rec.frontImg}" alt="登録名刺写真" />`
+          : `<span style="font-family:var(--font-mincho);font-size:12px;color:#968aa4;">画像データなし</span>`;
+
+        return `
+          <article class="admin-card-item">
+            <div class="ac-top">
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <span class="ac-date">${escHtml(formatDotDate(rec.visitDate))}</span>
+                ${rec.courseLabel ? `<span class="ac-pill">${escHtml(rec.courseLabel)}</span>` : ""}
+              </div>
+              ${rec.backImg ? `<span class="ac-pill">両面あり</span>` : ""}
+            </div>
+            <div class="ac-photo-wrap" onclick="openAdminCardZoom(${idx})">
+              <div class="ac-photo-box ${rec.orientation === "portrait" ? "portrait" : ""}">
+                ${photoInner}
+              </div>
+              <span class="ac-side-badge">拡大確認</span>
+            </div>
+            <div class="ac-body">
+              <div class="ac-cast-list">${castsHtml}</div>
+              <div class="ac-actions">
+                <button type="button" class="salon-secondary-btn" style="padding:7px 6px;font-size:11.5px;white-space:nowrap;" onclick="openAdminCardZoom(${idx})">写真を拡大確認</button>
+                <button type="button" class="danger-outline-btn" onclick="requestAdminDeleteCard(${idx})">集計・一覧から削除</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("")}</div>`;
+
+      if (p.total_pages > 1) {
+        pager.innerHTML = `
+          <div class="pager-row">
+            <button type="button" class="salon-secondary-btn" style="padding:6px 13px;font-size:12px;" ${p.page <= 1 ? "disabled style='opacity:0.4;padding:6px 13px;font-size:12px;'" : ""} onclick="loadAdminCardsList(${p.page - 1})">‹ 前へ</button>
+            <span>${p.page} / ${p.total_pages} ページ</span>
+            <button type="button" class="salon-secondary-btn" style="padding:6px 13px;font-size:12px;" ${p.page >= p.total_pages ? "disabled style='opacity:0.4;padding:6px 13px;font-size:12px;'" : ""} onclick="loadAdminCardsList(${p.page + 1})">次へ ›</button>
+          </div>
+        `;
+      } else {
+        pager.innerHTML = "";
+      }
+    }
+
+    function openAdminCardZoom(idx) {
+      const p = state.adminCardsPayload;
+      if (!p || !p.cards || !p.cards[idx]) return;
+      const rec = p.cards[idx];
+      const castText = (rec.casts || []).map(c => `${c.dispNo ? c.dispNo + " " : ""}${c.name}（${c.nomType || "フリー"}）`).join(" ／ ");
+      document.getElementById("adminZoomBody").innerHTML = `
+        <div style="padding:11px 13px;border-radius:12px;background:var(--theme-soft-bg);border:1px solid var(--gold-border);">
+          <div style="font-family:var(--font-mincho);font-size:12.5px;color:#5c506b;">ご来店日：${escHtml(formatDotDate(rec.visitDate))}${rec.courseLabel ? ` ／ ${escHtml(rec.courseLabel)}` : ""}</div>
+          <div style="font-family:var(--font-mincho);font-size:13.5px;font-weight:600;color:var(--theme-deep);margin-top:4px;">${escHtml(castText)}</div>
+        </div>
+        <div>
+          <div style="font-family:var(--font-mincho);font-size:12px;color:var(--gold-deep);margin-bottom:4px;">メッセージ面</div>
+          ${rec.frontImg
+            ? `<img src="${rec.frontImg}" alt="メッセージ面" style="width:100%;border-radius:10px;border:1px solid var(--gold-border);" />`
+            : `<div style="padding:20px;text-align:center;background:#f8f5fb;border-radius:10px;color:#8e829b;font-size:12.5px;">画像データなし</div>`
+          }
+        </div>
+        ${rec.backImg ? `
+          <div>
+            <div style="font-family:var(--font-mincho);font-size:12px;color:var(--gold-deep);margin-bottom:4px;">もう片面</div>
+            <img src="${rec.backImg}" alt="もう片面" style="width:100%;border-radius:10px;border:1px solid var(--gold-border);" />
+          </div>
+        ` : ""}
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="danger-outline-btn" style="padding:8px 14px;" onclick="requestAdminDeleteCard(${idx})">この登録を集計・一覧から削除</button>
+          <button type="button" class="salon-secondary-btn" onclick="closeAdminZoomModal()">閉じる</button>
+        </div>
+      `;
+      document.getElementById("adminZoomBackdrop").classList.add("open");
+    }
+
+    function closeAdminZoomModal() {
+      document.getElementById("adminZoomBackdrop").classList.remove("open");
+    }
+
+    function requestAdminDeleteCard(idx) {
+      const p = state.adminCardsPayload;
+      if (!p || !p.cards || !p.cards[idx]) return;
+      const rec = p.cards[idx];
+      state.pendingDeleteTarget = { vaultKey: rec.vaultKey, cardId: rec.cardId };
+      const castText = (rec.casts || []).map(c => `${c.dispNo ? c.dispNo + " " : ""}${c.name}`).join("・");
+      document.getElementById("adminDeleteTargetText").textContent =
+        `「${formatDotDate(rec.visitDate)} ／ ${castText}」の登録データを削除（除外）しますか？`;
+      document.getElementById("adminDeleteBackdrop").classList.add("open");
+    }
+
+    function closeAdminDeleteModal() {
+      state.pendingDeleteTarget = null;
+      document.getElementById("adminDeleteBackdrop").classList.remove("open");
+    }
+
+    async function executeAdminDeleteCard() {
+      const target = state.pendingDeleteTarget;
+      if (!target) return;
+      const pass = state.masterPass || state.unlockedPassByStore[state.storeId];
+      if (!pass) return;
+
+      closeAdminDeleteModal();
+      closeAdminZoomModal();
+
+      if (state.backendMode === "live_php") {
+        await fetch(CLOUD_VAULT_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "admin_delete_card",
+            storeId: state.storeId,
+            passcode: pass,
+            vaultKey: target.vaultKey,
+            cardId: target.cardId
+          })
+        });
+      } else {
+        const modDeleted = readPreviewStorageJson(MOCK_MOD_DELETED_KEY);
+        modDeleted[`${target.vaultKey}:${target.cardId}`] = new Date().toISOString();
+        writePreviewStorageJson(MOCK_MOD_DELETED_KEY, modDeleted);
+
+        const ledger = readPreviewStorageJson(MOCK_STATS_LEDGER_KEY);
+        if (Array.isArray(ledger[target.vaultKey])) {
+          ledger[target.vaultKey] = ledger[target.vaultKey].filter((c, idx) =>
+            !(c.storeId === state.storeId && String(c.cardId || `c_${idx}`) === target.cardId)
+          );
+          if (ledger[target.vaultKey].length === 0) delete ledger[target.vaultKey];
+          writePreviewStorageJson(MOCK_STATS_LEDGER_KEY, ledger);
+        }
+      }
+
+      const freshStats = await fetchStoreStats(state.storeId, pass);
+      if (freshStats && freshStats.ok) {
+        state.lastPayload = freshStats;
+      }
+      await loadAdminCardsList(state.adminPage || 1);
+      renderPortal();
+    }
+
     function renderPortal() {
       const st = STORES[state.storeId];
       document.getElementById("hdr-logo").src = st.logo;
@@ -1370,7 +2045,14 @@
       unlockedEl.style.display = "block";
 
       const d = state.lastPayload;
-      document.getElementById("unlockedStoreTitle").textContent = `${st.name} キャスト別登録件数`;
+      document.getElementById("tabBtnCounts").classList.toggle("active", state.activeView === "counts");
+      document.getElementById("tabBtnCards").classList.toggle("active", state.activeView === "cards");
+      document.getElementById("paneCastCounts").style.display = state.activeView === "counts" ? "block" : "none";
+      document.getElementById("paneAdminCards").style.display = state.activeView === "cards" ? "block" : "none";
+
+      document.getElementById("unlockedStoreTitle").textContent = state.activeView === "cards"
+        ? `${st.name} 登録名刺一覧（店長確認）`
+        : `${st.name} キャスト別登録件数`;
       document.getElementById("previewEnvNote").style.display = d.is_preview ? "block" : "none";
 
       document.getElementById("sumTotal").textContent = d.summary.total;
