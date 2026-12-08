@@ -799,22 +799,26 @@
       appearance: none;
       width: 100%;
       min-height: 56px;
-      padding: 10px 20px;
+      padding: 10px 14px;
       border-radius: 999px;
       border: 2px solid #f0dbb0;
       background: var(--theme-pill-grad);
       color: #ffffff;
       font-family: var(--font-mincho);
-      font-size: 15.5px;
+      font-size: 14.5px;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
       cursor: pointer;
       box-shadow: 0 8px 22px var(--theme-shadow);
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 12px;
+      gap: 10px;
       transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    @media (max-width: 420px) {
+      .shutter-cta-btn { font-size: 13.5px; padding: 10px 12px; gap: 8px; letter-spacing: 0.03em; }
     }
     .shutter-cta-btn:active { transform: scale(0.98); }
     .shutter-ring {
@@ -836,16 +840,59 @@
       display: block;
     }
     .slot-clear-chip {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      z-index: 2;
       appearance: none;
       border: 1px solid #e4b4bd;
-      background: #fff6f8;
+      background: rgba(255, 246, 248, 0.94);
       color: #b4283e;
       font-family: var(--font-mincho);
       font-size: 10px;
       font-weight: 600;
-      padding: 1px 7px;
+      padding: 2px 8px;
       border-radius: 12px;
       cursor: pointer;
+      box-shadow: 0 2px 6px rgba(40, 20, 60, 0.12);
+    }
+    .slot-req-tag {
+      display: inline-block;
+      font-family: var(--font-mincho);
+      font-size: 9.5px;
+      font-weight: 600;
+      padding: 0 5px;
+      border-radius: 8px;
+      margin-left: 4px;
+      vertical-align: 1px;
+    }
+    .slot-req-tag.req {
+      background: var(--theme-main);
+      color: #ffffff;
+    }
+    .slot-req-tag.opt {
+      background: #efeaf5;
+      color: #6e627c;
+      border: 1px solid rgba(199, 168, 107, 0.35);
+    }
+    .side-preview-wrap { position: relative; }
+    .slot-empty-guide {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      line-height: 1.35;
+      text-align: center;
+      padding: 4px;
+    }
+    .slot-empty-guide strong {
+      font-weight: 600;
+      font-size: 11px;
+      color: #6d607b;
+    }
+    .slot-empty-guide span {
+      font-size: 10.5px;
+      color: #9b8fa8;
     }
 
     /* Photographed Business Card Mat & 3D Turn */
@@ -1691,7 +1738,7 @@
             <div class="course-card js-card-surface">
               <div class="course-body">
                 <div id="collectionHintBar" class="collection-controls-bar" style="display:none;">
-                  <span style="font-family:var(--font-mincho);font-size:11.5px;color:#7c7188;">名刺画像をタップすると裏面を表示します</span>
+                  <span style="font-family:var(--font-mincho);font-size:11.5px;color:#7c7188;">名刺画像をタップするともう片面を表示します</span>
                 </div>
 
                 <div id="binderMount"></div>
@@ -1749,9 +1796,9 @@
       </div>
 
       <div class="sm-body">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-          <span class="salon-field-label" style="font-size:12px;">名刺の撮影（表・裏）</span>
-          <select id="camOrientSelect" class="gold-chip-btn" style="padding:4px 10px;" onchange="onCamOrientChange()">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+          <span class="salon-field-label" style="font-size:11.5px;white-space:nowrap;">名刺の撮影（メッセージ面必須）</span>
+          <select id="camOrientSelect" class="gold-chip-btn" style="padding:4px 9px;flex-shrink:0;" onchange="onCamOrientChange()">
             <option value="landscape">横型名刺</option>
             <option value="portrait">縦型名刺</option>
           </select>
@@ -1766,7 +1813,7 @@
               <span class="vf-corner bl"></span>
               <span class="vf-corner br"></span>
               <span id="vfSizeTag" class="vf-size-tag">91×55mm</span>
-              <span id="vfSideIndicator" class="vf-guide-caption">おもて面を枠に合わせて撮影</span>
+              <span id="vfSideIndicator" class="vf-guide-caption">メッセージ面を枠に合わせて撮影</span>
             </div>
           </div>
           <div id="shutterFlashEl" class="shutter-flash"></div>
@@ -1786,7 +1833,7 @@
         <div id="camShutterBar" style="display:none;flex-direction:column;gap:6px;">
           <button type="button" id="btnSnapLive" class="shutter-cta-btn" onclick="snapFromLiveVideo()">
             <span class="shutter-ring"><span class="shutter-ring-core"></span></span>
-            <span id="btnSnapLiveLabel">おもて面を撮影する</span>
+            <span id="btnSnapLiveLabel">メッセージ面を撮影する</span>
           </button>
         </div>
 
@@ -1802,23 +1849,23 @@
         <div class="dual-slots-row">
           <div id="slotFrontBox" class="side-slot active" onclick="setActiveCaptureSide('front')">
             <div class="side-slot-head">
-              <span>おもて面（必須）</span>
-              <span style="display:inline-flex;align-items:center;gap:4px;">
-                <span id="slotFrontStatus">選択中</span>
-                <button type="button" id="btnClearFront" class="slot-clear-chip" style="display:none;" onclick="event.stopPropagation();clearCapturedSide('front')">削除</button>
-              </span>
+              <span>メッセージ面<span class="slot-req-tag req">必須</span></span>
+              <span id="slotFrontStatus">選択中</span>
             </div>
-            <div id="slotFrontPreview" class="side-preview-box">未撮影</div>
+            <div class="side-preview-wrap">
+              <div id="slotFrontPreview" class="side-preview-box"><div class="slot-empty-guide"><strong>メッセージ記入面</strong><span>未撮影</span></div></div>
+              <button type="button" id="btnClearFront" class="slot-clear-chip" style="display:none;" onclick="event.stopPropagation();clearCapturedSide('front')">削除</button>
+            </div>
           </div>
           <div id="slotBackBox" class="side-slot" onclick="setActiveCaptureSide('back')">
             <div class="side-slot-head">
-              <span>うら面（任意）</span>
-              <span style="display:inline-flex;align-items:center;gap:4px;">
-                <span id="slotBackStatus">未撮影</span>
-                <button type="button" id="btnClearBack" class="slot-clear-chip" style="display:none;" onclick="event.stopPropagation();clearCapturedSide('back')">削除</button>
-              </span>
+              <span>もう片面<span class="slot-req-tag opt">任意</span></span>
+              <span id="slotBackStatus">未撮影</span>
             </div>
-            <div id="slotBackPreview" class="side-preview-box">未撮影</div>
+            <div class="side-preview-wrap">
+              <div id="slotBackPreview" class="side-preview-box"><div class="slot-empty-guide"><strong>デザイン面など</strong><span>未撮影</span></div></div>
+              <button type="button" id="btnClearBack" class="slot-clear-chip" style="display:none;" onclick="event.stopPropagation();clearCapturedSide('back')">削除</button>
+            </div>
           </div>
         </div>
 
@@ -2702,9 +2749,9 @@
       const lbl = document.getElementById("btnSnapLiveLabel");
       if (!lbl) return;
       if (camStudio.activeSide === "front") {
-        lbl.textContent = camStudio.frontDataUrl ? "おもて面を撮り直す" : "おもて面を撮影する";
+        lbl.textContent = camStudio.frontDataUrl ? "メッセージ面を撮り直す" : "メッセージ面を撮影する";
       } else {
-        lbl.textContent = camStudio.backDataUrl ? "うら面を撮り直す" : "うら面を撮影する（任意）";
+        lbl.textContent = camStudio.backDataUrl ? "もう片面を撮り直す" : "もう片面を撮影する（任意）";
       }
     }
 
@@ -2713,8 +2760,8 @@
       document.getElementById("slotFrontBox").classList.toggle("active", side === "front");
       document.getElementById("slotBackBox").classList.toggle("active", side === "back");
       document.getElementById("vfSideIndicator").textContent = side === "front"
-        ? "おもて面を枠に合わせて撮影"
-        : "うら面を枠に合わせて撮影";
+        ? "メッセージ面を枠に合わせて撮影"
+        : "もう片面を枠に合わせて撮影";
       refreshCamSlotPreviews();
     }
 
@@ -2729,8 +2776,12 @@
     }
 
     function refreshCamSlotPreviews() {
-      document.getElementById("slotFrontPreview").innerHTML = camStudio.frontDataUrl ? `<img src="${camStudio.frontDataUrl}" alt="おもて面" />` : "未撮影";
-      document.getElementById("slotBackPreview").innerHTML = camStudio.backDataUrl ? `<img src="${camStudio.backDataUrl}" alt="うら面" />` : "未撮影";
+      document.getElementById("slotFrontPreview").innerHTML = camStudio.frontDataUrl
+        ? `<img src="${camStudio.frontDataUrl}" alt="メッセージ面" />`
+        : `<div class="slot-empty-guide"><strong>メッセージ記入面</strong><span>未撮影</span></div>`;
+      document.getElementById("slotBackPreview").innerHTML = camStudio.backDataUrl
+        ? `<img src="${camStudio.backDataUrl}" alt="もう片面" />`
+        : `<div class="slot-empty-guide"><strong>デザイン面など</strong><span>未撮影</span></div>`;
       document.getElementById("slotFrontStatus").textContent = camStudio.frontDataUrl ? "撮影済" : (camStudio.activeSide === "front" ? "選択中" : "未撮影");
       document.getElementById("slotBackStatus").textContent = camStudio.backDataUrl ? "撮影済" : (camStudio.activeSide === "back" ? "選択中" : "未撮影");
       const cf = document.getElementById("btnClearFront");
@@ -2834,7 +2885,7 @@
       const errEl = document.getElementById("camSaveError");
       errEl.style.display = "none";
       if (!camStudio.frontDataUrl) {
-        errEl.textContent = "おもて面を撮影（または画像選択）してください。";
+        errEl.textContent = "メッセージ記入面を撮影（または画像選択）してください。";
         errEl.style.display = "block";
         return;
       }
@@ -2945,18 +2996,19 @@
           <div style="font-family:var(--font-mincho);font-size:12.5px;font-weight:600;color:#3f334c;margin-top:4px;line-height:1.5;">${castSummaryHtml}</div>
         </div>
         <div>
-          <img src="${rec.frontImg}" alt="おもて面" style="width:100%;border-radius:10px;border:1px solid var(--gold-border);" />
+          ${rec.backImg ? `<div style="font-family:var(--font-mincho);font-size:12px;color:var(--gold-deep);margin-bottom:4px;">メッセージ面</div>` : ""}
+          <img src="${rec.frontImg}" alt="メッセージ面" style="width:100%;border-radius:10px;border:1px solid var(--gold-border);" />
         </div>
         ${rec.backImg ? `
           <div>
-            <div style="font-family:var(--font-mincho);font-size:12px;color:var(--gold-deep);margin-bottom:4px;">うら面</div>
-            <img src="${rec.backImg}" alt="うら面" style="width:100%;border-radius:10px;border:1px solid var(--gold-border);" />
+            <div style="font-family:var(--font-mincho);font-size:12px;color:var(--gold-deep);margin-bottom:4px;">もう片面</div>
+            <img src="${rec.backImg}" alt="もう片面" style="width:100%;border-radius:10px;border:1px solid var(--gold-border);" />
           </div>
         ` : ""}
         <div style="display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap;">
           <button type="button" class="danger-outline-btn" onclick="deleteBinderCard('${escHtml(rec.id)}')">名刺を削除</button>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="button" class="salon-secondary-btn" onclick="closeZoomModal();openCameraModal(false,'${escHtml(rec.storeId)}',null,'${escHtml(rec.id)}','front')">編集・裏面登録</button>
+            <button type="button" class="salon-secondary-btn" onclick="closeZoomModal();openCameraModal(false,'${escHtml(rec.storeId)}',null,'${escHtml(rec.id)}','front')">編集・写真追加</button>
             <a href="tel:${escHtml(st.tel)}" class="salon-primary-btn" style="width:auto;padding:10px 18px;">Tel: ${escHtml(st.tel)}</a>
           </div>
         </div>
@@ -3193,15 +3245,15 @@
             <div class="card-photo-mat">
               <div id="stage-${escHtml(rec.id)}" class="card-3d-stage ${rec.orientation === "portrait" ? "portrait" : ""} ${flipped ? "is-flipped" : ""}" onclick="toggleFlipCard('${escHtml(rec.id)}')">
                 <div class="card-3d-inner">
-                  <div class="card-face"><img src="${rec.frontImg}" alt="${escHtml(altLabel)} おもて面" /></div>
+                  <div class="card-face"><img src="${rec.frontImg}" alt="${escHtml(altLabel)} メッセージ面" /></div>
                   <div class="card-face card-face-back">
                     ${rec.backImg
-                      ? `<img src="${rec.backImg}" alt="${escHtml(altLabel)} うら面" />`
-                      : `<div style="padding:14px;text-align:center;color:#8a7d6b;font-family:var(--font-mincho);font-size:12px;">うら面 未登録</div>`
+                      ? `<img src="${rec.backImg}" alt="${escHtml(altLabel)} もう片面" />`
+                      : `<div style="padding:14px;text-align:center;color:#8a7d6b;font-family:var(--font-mincho);font-size:12px;">もう片面 未登録</div>`
                     }
                   </div>
                 </div>
-                <span class="turn-indicator">おもて ／ うら</span>
+                <span class="turn-indicator">タップで切替</span>
               </div>
             </div>
 
@@ -3212,7 +3264,7 @@
 
               <div class="album-btn-row">
                 <button type="button" class="salon-secondary-btn" style="padding:8px 6px;font-size:11.5px;" onclick="openReceptionPassModal('${escHtml(rec.id)}')">拡大・受付提示</button>
-                <button type="button" class="salon-secondary-btn" style="padding:8px 6px;font-size:11.5px;" onclick="openCameraModal(false,'${escHtml(rec.storeId)}',null,'${escHtml(rec.id)}','back')">編集・裏面登録</button>
+                <button type="button" class="salon-secondary-btn" style="padding:8px 6px;font-size:11.5px;" onclick="openCameraModal(false,'${escHtml(rec.storeId)}',null,'${escHtml(rec.id)}','back')">編集・写真追加</button>
               </div>
             </div>
           </article>
