@@ -49,6 +49,8 @@
       --theme-hero-veil: linear-gradient(90deg, rgba(255,255,255,.95) 0%, rgba(250,246,255,.89) 54%, rgba(247,242,251,.58) 100%);
       --theme-footer-bg: linear-gradient(180deg, #3d2a57 0%, #241638 100%);
       --theme-sticky-line: linear-gradient(90deg, #8a67c3, #d6bf82, #8a67c3);
+      --dex-theme-bg: linear-gradient(135deg, #ffffff 0%, #f1eaff 52%, #e2d3fc 100%);
+      --dex-theme-border: #a685e2;
     }
 
     /* Tachikawa Big Love */
@@ -78,6 +80,8 @@
       --theme-hero-veil: linear-gradient(90deg, rgba(255,255,255,.95) 0%, rgba(255,247,248,.88) 54%, rgba(255,240,242,.52) 100%);
       --theme-footer-bg: linear-gradient(180deg, #9E0814 0%, #63040C 52%, #380004 100%);
       --theme-sticky-line: linear-gradient(90deg, #EF0414, #F65351, #ffffff, #F65351, #EF0414);
+      --dex-theme-bg: linear-gradient(135deg, #ffffff 0%, #ffeaec 52%, #ffd3d7 100%);
+      --dex-theme-border: #eb6a74;
     }
 
     /* Hachioji Alice */
@@ -107,6 +111,8 @@
       --theme-hero-veil: linear-gradient(90deg, rgba(255,255,255,.96) 0%, rgba(255,249,252,.90) 52%, rgba(255,244,250,.50) 100%);
       --theme-footer-bg: linear-gradient(180deg, #7A2640 0%, #420E1F 100%);
       --theme-sticky-line: linear-gradient(90deg, #FF5190, #FE90CA, #ffffff, #FE90CA, #FF5190);
+      --dex-theme-bg: linear-gradient(135deg, #ffffff 0%, #ffeaf4 52%, #ffd2e7 100%);
+      --dex-theme-border: #f472a8;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -808,6 +814,45 @@
       padding-top: 12px;
       border-top: 1px dashed rgba(199, 168, 107, 0.42);
     }
+    .cp-tier-legend {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      margin-bottom: 10px;
+      font-family: var(--font-mincho);
+      font-size: 10.5px;
+      color: #6b5f78;
+    }
+    .cp-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+    .cp-swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .cp-swatch.sw-silver {
+      background: linear-gradient(135deg, #f5f7fa, #cfd6e3);
+      border: 1px solid #9aa5b8;
+    }
+    .cp-swatch.sw-theme {
+      background: var(--dex-theme-bg);
+      border: 1px solid var(--dex-theme-border);
+    }
+    .cp-swatch.sw-gold {
+      background: linear-gradient(135deg, #fff8e3, #ebc978);
+      border: 1px solid #c29537;
+    }
+    .cp-swatch.sw-rainbow {
+      background: linear-gradient(120deg, #ec6c9d 0%, #e5ab3c 26%, #52c195 52%, #5b9be8 78%, #b36be8 100%);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+    }
     .cp-dex-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(min(100%, 148px), 1fr));
@@ -827,16 +872,75 @@
       min-width: 0;
     }
     .dex-chip:hover { transform: translateY(-1px); }
-    .dex-chip.collected {
-      background: #ffffff;
-      border: 1px solid rgba(199, 168, 107, 0.65);
-      color: var(--theme-deep);
-      box-shadow: 0 3px 9px rgba(60, 25, 90, 0.05);
-    }
     .dex-chip.uncollected {
       background: rgba(255, 255, 255, 0.52);
       border: 1px dashed rgba(180, 168, 192, 0.52);
       color: #8f839c;
+    }
+    /* 1-2 Cards: Brushed Platinum Silver */
+    .dex-chip.tier-silver {
+      background: linear-gradient(135deg, #ffffff 0%, #eef1f6 52%, #dfe5ef 100%);
+      border: 1px solid #aeb8c8;
+      color: #363f4e;
+      box-shadow: 0 2px 7px rgba(80, 95, 120, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+    .dex-chip.tier-silver .dex-mark,
+    .dex-chip.tier-silver .dex-no { color: #5c687c; }
+    .dex-chip.tier-silver .dex-cnt {
+      background: linear-gradient(135deg, #8b96a9, #687387);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      color: #ffffff;
+    }
+    /* 3-4 Cards: Store Theme Color */
+    .dex-chip.tier-theme {
+      background: var(--dex-theme-bg);
+      border: 1px solid var(--dex-theme-border);
+      color: var(--theme-deep);
+      box-shadow: 0 3px 9px var(--theme-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+    .dex-chip.tier-theme .dex-mark,
+    .dex-chip.tier-theme .dex-no { color: var(--theme-main); }
+    .dex-chip.tier-theme .dex-cnt {
+      background: var(--theme-pill-grad);
+      border: 1px solid rgba(255, 255, 255, 0.68);
+      color: #ffffff;
+    }
+    /* 5-9 Cards: Champagne Gold */
+    .dex-chip.tier-gold {
+      background: linear-gradient(135deg, #fffef9 0%, #fbf0cf 50%, #f2da99 100%);
+      border: 1.5px solid #c79a3b;
+      color: #49330d;
+      box-shadow: 0 3px 10px rgba(185, 140, 45, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+    }
+    .dex-chip.tier-gold .dex-mark,
+    .dex-chip.tier-gold .dex-no { color: #966c16; }
+    .dex-chip.tier-gold .dex-cnt {
+      background: linear-gradient(135deg, #ce9f3b, #a17419);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      color: #ffffff;
+    }
+    /* 10+ Cards: Holographic Prism Rainbow */
+    .dex-chip.tier-rainbow {
+      border: 1.5px solid transparent;
+      background:
+        linear-gradient(125deg, #fff5f9 0%, #fffbe6 24%, #eefcf5 50%, #eef5ff 76%, #faf0ff 100%) padding-box,
+        linear-gradient(120deg, #e86396 0%, #e5a935 24%, #4bc092 50%, #5596e8 76%, #b266e8 100%) border-box;
+      color: #3d2856;
+      box-shadow: 0 4px 13px rgba(155, 105, 210, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+    .dex-chip.tier-rainbow .dex-mark {
+      background: linear-gradient(120deg, #db5185, #d4941f, #39a97c, #4782d6, #9d50d6);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-weight: 700;
+    }
+    .dex-chip.tier-rainbow .dex-no { color: #7a49a5; }
+    .dex-chip.tier-rainbow .dex-cnt {
+      background: linear-gradient(120deg, #de598c 0%, #d59726 26%, #41aa80 52%, #4a84d4 78%, #9e56d4 100%);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(45, 20, 70, 0.28);
     }
     .dex-left {
       display: flex;
@@ -3427,15 +3531,30 @@
         ? `<strong>✦ 全在籍キャスト（${totalActive}名）コンプリート達成！</strong> ／ 総保管枚数 ${storeCards.length}枚`
         : `コンプリートまであと <strong>${remaining}名</strong> ／ 総保管枚数 ${storeCards.length}枚${extraCastCount > 0 ? `（ほか卒業・手入力 ${extraCastCount}名）` : ""}`;
 
+      const getDexTierClass = (cnt) => {
+        if (cnt >= 10) return "tier-rainbow";
+        if (cnt >= 5) return "tier-gold";
+        if (cnt >= 3) return "tier-theme";
+        if (cnt >= 1) return "tier-silver";
+        return "uncollected";
+      };
+
       const dexHtml = appState.dexOpen ? `
         <div class="cp-dex-panel">
+          <div class="cp-tier-legend">
+            <span class="cp-legend-item"><span class="cp-swatch sw-silver"></span>1〜2枚 シルバー</span>
+            <span class="cp-legend-item"><span class="cp-swatch sw-theme"></span>3〜4枚 店舗カラー</span>
+            <span class="cp-legend-item"><span class="cp-swatch sw-gold"></span>5〜9枚 ゴールド</span>
+            <span class="cp-legend-item"><span class="cp-swatch sw-rainbow"></span>10枚〜 レインボー</span>
+          </div>
           <div class="cp-dex-grid">
             ${activeRoster.map(rc => {
               const cnt = activeCardCounts[String(rc.cno)] || 0;
               const profUrl = (rc.profile_url && !/\/profile\.php/i.test(rc.profile_url)) ? rc.profile_url : `${curStore.baseUrl}/cast.php`;
               if (cnt > 0) {
+                const tierCls = getDexTierClass(cnt);
                 return `
-                  <a href="${escHtml(profUrl)}" target="_blank" rel="noopener" class="dex-chip collected">
+                  <a href="${escHtml(profUrl)}" target="_blank" rel="noopener" class="dex-chip ${tierCls}">
                     <span class="dex-left">
                       <span class="dex-mark">✦</span>
                       ${rc.disp_no ? `<span class="dex-no">${escHtml(rc.disp_no)}</span>` : ""}
