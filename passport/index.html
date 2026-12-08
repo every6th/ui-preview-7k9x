@@ -814,45 +814,6 @@
       padding-top: 12px;
       border-top: 1px dashed rgba(199, 168, 107, 0.42);
     }
-    .cp-tier-legend {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 6px 10px;
-      margin-bottom: 10px;
-      font-family: var(--font-mincho);
-      font-size: 10.5px;
-      color: #6b5f78;
-    }
-    .cp-legend-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      white-space: nowrap;
-    }
-    .cp-swatch {
-      width: 11px;
-      height: 11px;
-      border-radius: 3px;
-      display: inline-block;
-      flex-shrink: 0;
-    }
-    .cp-swatch.sw-silver {
-      background: linear-gradient(135deg, #f5f7fa, #cfd6e3);
-      border: 1px solid #9aa5b8;
-    }
-    .cp-swatch.sw-theme {
-      background: var(--dex-theme-bg);
-      border: 1px solid var(--dex-theme-border);
-    }
-    .cp-swatch.sw-gold {
-      background: linear-gradient(135deg, #fff8e3, #ebc978);
-      border: 1px solid #c29537;
-    }
-    .cp-swatch.sw-rainbow {
-      background: linear-gradient(120deg, #ec6c9d 0%, #e5ab3c 26%, #52c195 52%, #5b9be8 78%, #b36be8 100%);
-      border: 1px solid rgba(255, 255, 255, 0.7);
-    }
     .cp-dex-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(min(100%, 148px), 1fr));
@@ -3541,12 +3502,6 @@
 
       const dexHtml = appState.dexOpen ? `
         <div class="cp-dex-panel">
-          <div class="cp-tier-legend">
-            <span class="cp-legend-item"><span class="cp-swatch sw-silver"></span>1〜2枚 シルバー</span>
-            <span class="cp-legend-item"><span class="cp-swatch sw-theme"></span>3〜4枚 店舗カラー</span>
-            <span class="cp-legend-item"><span class="cp-swatch sw-gold"></span>5〜9枚 ゴールド</span>
-            <span class="cp-legend-item"><span class="cp-swatch sw-rainbow"></span>10枚〜 レインボー</span>
-          </div>
           <div class="cp-dex-grid">
             ${activeRoster.map(rc => {
               const cnt = activeCardCounts[String(rc.cno)] || 0;
