@@ -370,7 +370,7 @@
     .quiz-top {
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 7px;
     }
     .quiz-meta-row {
       display: flex;
@@ -389,7 +389,7 @@
     }
     .prog-track {
       width: 100%;
-      height: 3px;
+      height: 5px;
       border-radius: 99px;
       background: var(--border);
       overflow: hidden;
@@ -399,31 +399,73 @@
       background: linear-gradient(90deg, var(--gold-mid), var(--accent));
       transition: width 0.25s ease;
     }
-    .quiz-cat {
-      font-size: 10.5px;
+    .quiz-question-box {
+      background: linear-gradient(135deg, #ffffff 0%, var(--band-bg) 100%);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--accent);
+      border-radius: 9px;
+      padding: 11px 12px 12px;
+      box-shadow: 0 4px 14px rgba(51, 36, 69, 0.07);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .quiz-q-head {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .q-num-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 9px;
+      border-radius: 99px;
+      background: var(--btn-grad);
+      color: #ffffff;
+      font-size: 11px;
       font-weight: 700;
-      color: var(--accent);
       letter-spacing: 0.06em;
-      margin-top: 2px;
+      line-height: 1.3;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px var(--btn-shadow);
+    }
+    .quiz-cat {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      letter-spacing: 0.05em;
     }
     .quiz-q {
       margin: 0;
-      font-size: 14.5px;
+      font-size: 15.8px;
       font-weight: 700;
       color: var(--ink);
-      line-height: 1.42;
+      line-height: 1.5;
+      letter-spacing: 0.02em;
+      word-break: auto-phrase;
+    }
+    .nw {
+      display: inline-block;
+    }
+    .opts-guide-label {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+      margin: 2px 0 -2px;
     }
     .opts-stack {
       flex: 1 1 auto;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 6px;
+      gap: 7px;
     }
     .opt-card {
       width: 100%;
       text-align: left;
-      padding: 9px 10px;
+      padding: 10px 11px;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: #ffffff;
@@ -431,8 +473,23 @@
       align-items: center;
       gap: 9px;
       cursor: pointer;
-      box-shadow: 0 2px 8px rgba(51, 36, 69, 0.03);
+      box-shadow: 0 2px 8px rgba(51, 36, 69, 0.035);
       transition: border-color 0.15s ease, background 0.15s ease, transform 0.08s ease;
+    }
+    .opt-title-text {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.48;
+      word-break: auto-phrase;
+    }
+    .opt-sub-text {
+      display: block;
+      font-size: 10.2px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+      line-height: 1.35;
     }
     .opt-card:hover {
       border-color: var(--accent);
@@ -756,8 +813,14 @@
           <button type="button" id="prevQBtn" class="back-link">‹ 前の質問へ</button>
         </div>
         <div class="prog-track"><div id="qProgressBar" class="prog-fill" style="width:14%;"></div></div>
-        <div id="qCategory" class="quiz-cat"></div>
-        <h2 id="qTitle" class="quiz-q ja-mincho"></h2>
+        <div class="quiz-question-box">
+          <div class="quiz-q-head">
+            <span id="qNumPill" class="q-num-pill en-serif">Q1</span>
+            <div id="qCategory" class="quiz-cat"></div>
+          </div>
+          <h2 id="qTitle" class="quiz-q ja-mincho"></h2>
+        </div>
+        <div class="opts-guide-label">当てはまるものを1つお選びください</div>
       </div>
 
       <div id="qOptionsList" class="opts-stack"></div>
@@ -896,68 +959,68 @@
 
     const QUESTIONS = [
       {
-        cat: "✦ 第一印象の雰囲気",
-        q: "対面した瞬間、どのような雰囲気で迎えてほしいですか？",
+        cat: "第一印象の雰囲気",
+        qHtml: '<span class="nw">対面した瞬間、どのような雰囲気で</span><span class="nw">迎えてほしいですか？</span>',
         opts: [
-          { idx: "A", title: "明るい笑顔で気さくに話しかけて、緊張をほぐしてほしい", sub: "愛嬌・フレンドリーさを重視", eff: { targetE: 85, targetF: 75, spoil: 12, userE: 35 } },
-          { idx: "B", title: "おっとり優しい笑顔で、穏やかに距離を縮めたい", sub: "清楚感・落ち着きを重視", eff: { targetE: 25, targetF: 82, spoil: 14, userE: 25 } },
-          { idx: "C", title: "凛とした大人っぽい雰囲気で、スマートに迎えてほしい", sub: "綺麗系・上品な佇まいを重視", eff: { targetE: 45, targetF: 35, spoil: 8, userE: 65 } }
+          { idx: "A", titleHtml: '<span class="nw">明るい笑顔で気さくに話しかけて、</span><span class="nw">緊張をほぐしてほしい</span>', sub: "愛嬌・フレンドリーさを重視", eff: { targetE: 85, targetF: 75, spoil: 12, userE: 35 } },
+          { idx: "B", titleHtml: '<span class="nw">おっとり優しい笑顔で、</span><span class="nw">穏やかに距離を縮めたい</span>', sub: "清楚感・落ち着きを重視", eff: { targetE: 25, targetF: 82, spoil: 14, userE: 25 } },
+          { idx: "C", titleHtml: '<span class="nw">凛とした大人っぽい雰囲気で、</span><span class="nw">スマートに迎えてほしい</span>', sub: "綺麗系・上品な佇まいを重視", eff: { targetE: 45, targetF: 35, spoil: 8, userE: 65 } }
         ]
       },
       {
-        cat: "✦ 理想の過ごし方",
-        q: "お仕事帰りや休日に立ち寄るなら、どんな時間を過ごしたいですか？",
+        cat: "理想の過ごし方",
+        qHtml: '<span class="nw">お仕事帰りや休日に立ち寄るなら、</span><span class="nw">どんな時間を過ごしたいですか？</span>',
         opts: [
-          { idx: "A", title: "優しく包み込まれて、日頃の疲れをゆっくり癒やされたい", sub: "包容力・甘えられる空気感", eff: { targetF: 92, targetJ: 75, spoil: 32, userF: 85 } },
-          { idx: "B", title: "初々しくて素直な子を前に、穏やかな気持ちで癒やされたい", sub: "ピュア感・未経験系の雰囲気", eff: { targetF: 72, targetJ: 20, spoil: 8, userF: 60 } },
-          { idx: "C", title: "気を使わない恋人のような距離感で、楽しく過ごしたい", sub: "恋人ムード・親しみやすさ", eff: { targetF: 88, targetN: 25, spoil: 22, userF: 75 } }
+          { idx: "A", titleHtml: '<span class="nw">優しく包み込まれて、</span><span class="nw">日頃の疲れをゆっくり癒やされたい</span>', sub: "包容力・甘えられる空気感", eff: { targetF: 92, targetJ: 75, spoil: 32, userF: 85 } },
+          { idx: "B", titleHtml: '<span class="nw">初々しくて素直な子を前に、</span><span class="nw">穏やかな気持ちで癒やされたい</span>', sub: "ピュア感・未経験系の雰囲気", eff: { targetF: 72, targetJ: 20, spoil: 8, userF: 60 } },
+          { idx: "C", titleHtml: '<span class="nw">気を使わない恋人のような距離感で、</span><span class="nw">楽しく過ごしたい</span>', sub: "恋人ムード・親しみやすさ", eff: { targetF: 88, targetN: 25, spoil: 22, userF: 75 } }
         ]
       },
       {
-        cat: "✦ リードのバランス",
-        q: "2人きりの空間では、どちらがリードする関係が心地よいですか？",
+        cat: "リードのバランス",
+        qHtml: '<span class="nw">2人きりの空間では、どちらが</span><span class="nw">リードする関係が心地よいですか？</span>',
         opts: [
-          { idx: "A", title: "積極的なお姉さんタイプに、ゆったり身を委ねたい", sub: "リード上手・積極的なタイプと好相性", eff: { targetJ: 88, spoil: 26, userP: 80 } },
-          { idx: "B", title: "控えめで素直に反応してくれる子を、優しくリードしたい", sub: "受け身・控えめなタイプと好相性", eff: { targetJ: 18, spoil: 6, userP: 20 } },
-          { idx: "C", title: "その場の空気に合わせて、自然体で歩調を合わせたい", sub: "ナチュラル・バランス型と好相性", eff: { targetJ: 50, spoil: 16, userP: 50 } }
+          { idx: "A", titleHtml: '<span class="nw">積極的なお姉さんタイプに、</span><span class="nw">ゆったり身を委ねたい</span>', sub: "リード上手・積極的なタイプと好相性", eff: { targetJ: 88, spoil: 26, userP: 80 } },
+          { idx: "B", titleHtml: '<span class="nw">控えめで素直に反応してくれる子を、</span><span class="nw">優しくリードしたい</span>', sub: "受け身・控えめなタイプと好相性", eff: { targetJ: 18, spoil: 6, userP: 20 } },
+          { idx: "C", titleHtml: '<span class="nw">その場の空気に合わせて、</span><span class="nw">自然体で歩調を合わせたい</span>', sub: "ナチュラル・バランス型と好相性", eff: { targetJ: 50, spoil: 16, userP: 50 } }
         ]
       },
       {
-        cat: "✦ 会話のテンポ",
-        q: "お部屋での会話や空気感は、どのようなテンポがお好みですか？",
+        cat: "会話のテンポ",
+        qHtml: '<span class="nw">お部屋での会話や空気感は、</span><span class="nw">どのようなテンポがお好みですか？</span>',
         opts: [
-          { idx: "A", title: "楽しくおしゃべりをして、自然と笑顔になれる時間", sub: "会話の弾み・ノリの良さを重視", eff: { targetE: 88, userE: 75, spoil: 8 } },
-          { idx: "B", title: "言葉は少なめでも心地よい、しっとり落ち着いた時間", sub: "密着感・穏やかなぬくもりを重視", eff: { targetE: 22, targetF: 86, userE: 25, spoil: 18 } },
-          { idx: "C", title: "最初は少し雑談でほぐれて、徐々に甘い雰囲気になる流れ", sub: "丁寧な気配り・王道の距離感を重視", eff: { targetE: 52, targetN: 30, userE: 50, spoil: 13 } }
+          { idx: "A", titleHtml: '<span class="nw">楽しくおしゃべりをして、</span><span class="nw">自然と笑顔になれる時間</span>', sub: "会話の弾み・ノリの良さを重視", eff: { targetE: 88, userE: 75, spoil: 8 } },
+          { idx: "B", titleHtml: '<span class="nw">言葉は少なめでも心地よい、</span><span class="nw">しっとり落ち着いた時間</span>', sub: "密着感・穏やかなぬくもりを重視", eff: { targetE: 22, targetF: 86, userE: 25, spoil: 18 } },
+          { idx: "C", titleHtml: '<span class="nw">最初は少し雑談でほぐれて、</span><span class="nw">徐々に甘い雰囲気になる流れ</span>', sub: "丁寧な気配り・王道の距離感を重視", eff: { targetE: 52, targetN: 30, userE: 50, spoil: 13 } }
         ]
       },
       {
-        cat: "✦ 惹かれる魅力",
-        q: "写真やプロフィールを見るとき、特に惹かれるポイントは？",
+        cat: "惹かれる魅力",
+        qHtml: '<span class="nw">写真やプロフィールを見るとき、</span><span class="nw">特に惹かれるポイントは？</span>',
         opts: [
-          { idx: "A", title: "パッと目を引く華やかさや、特別感のあるビジュアル", sub: "華やかさ・ヒロイン感を重視", eff: { targetN: 86, userN: 80 } },
-          { idx: "B", title: "隣にいてホッとするような、自然体の親しみやすさ", sub: "ナチュラル感・安心感を重視", eff: { targetN: 20, userN: 25 } },
-          { idx: "C", title: "清楚な印象と、2人きりで見せる大人っぽさのギャップ", sub: "透明感とギャップを重視", eff: { targetE: 30, targetN: 72, userN: 68 } }
+          { idx: "A", titleHtml: '<span class="nw">パッと目を引く華やかさや、</span><span class="nw">特別感のあるビジュアル</span>', sub: "華やかさ・ヒロイン感を重視", eff: { targetN: 86, userN: 80 } },
+          { idx: "B", titleHtml: '<span class="nw">隣にいてホッとするような、</span><span class="nw">自然体の親しみやすさ</span>', sub: "ナチュラル感・安心感を重視", eff: { targetN: 20, userN: 25 } },
+          { idx: "C", titleHtml: '<span class="nw">清楚な第一印象と、2人きりで</span><span class="nw">見せる大人っぽさのギャップ</span>', sub: "透明感とギャップを重視", eff: { targetE: 30, targetN: 72, userN: 68 } }
         ]
       },
       {
-        cat: "✦ お好みのシルエット",
-        q: "シルエットのお好みとして、惹かれる身長のタイプはありますか？",
+        cat: "お好みのシルエット",
+        qHtml: '<span class="nw">シルエットのお好みとして、</span><span class="nw">惹かれる身長のタイプはありますか？</span>',
         opts: [
-          { idx: "A", title: "小柄で可愛らしいシルエット（〜154cm）", sub: "", eff: { prefHeight: "petite" } },
-          { idx: "B", title: "バランスの良い王道シルエット（155〜160cm）", sub: "", eff: { prefHeight: "medium" } },
-          { idx: "C", title: "すらりとした長身・モデル系（161cm〜）", sub: "", eff: { prefHeight: "tall" } },
-          { idx: "D", title: "身長にはこだわらない（雰囲気・相性を優先）", sub: "", eff: { prefHeight: "any" } }
+          { idx: "A", titleHtml: '<span class="nw">小柄で可愛らしいシルエット</span><span class="nw">（〜154cm）</span>', sub: "", eff: { prefHeight: "petite" } },
+          { idx: "B", titleHtml: '<span class="nw">バランスの良い王道シルエット</span><span class="nw">（155〜160cm）</span>', sub: "", eff: { prefHeight: "medium" } },
+          { idx: "C", titleHtml: '<span class="nw">すらりとした長身・モデル系</span><span class="nw">（161cm〜）</span>', sub: "", eff: { prefHeight: "tall" } },
+          { idx: "D", titleHtml: '<span class="nw">身長にはこだわらない</span><span class="nw">（雰囲気・相性を優先）</span>', sub: "", eff: { prefHeight: "any" } }
         ]
       },
       {
-        cat: "✦ プロポーションのお好み",
-        q: "最後に、スタイル（カップ数・ライン）のお好みを教えてください。",
+        cat: "プロポーションのお好み",
+        qHtml: '<span class="nw">最後に、スタイル（カップ数・ライン）の</span><span class="nw">お好みを教えてください。</span>',
         opts: [
-          { idx: "A", title: "女性らしい曲線美のグラマー系（Eカップ〜）", sub: "", eff: { prefCup: "glamour", spoil: 6 } },
-          { idx: "B", title: "シルエットが整った王道バランス（C〜Dカップ）", sub: "", eff: { prefCup: "standard", spoil: 4 } },
-          { idx: "C", title: "華奢で引き締まったスレンダー系（A〜B・細身）", sub: "", eff: { prefCup: "slender", spoil: 2 } },
-          { idx: "D", title: "スタイルは問わない（内面・フィーリング優先）", sub: "", eff: { prefCup: "any", spoil: 4 } }
+          { idx: "A", titleHtml: '<span class="nw">女性らしい曲線美のグラマー系</span><span class="nw">（Eカップ〜）</span>', sub: "", eff: { prefCup: "glamour", spoil: 6 } },
+          { idx: "B", titleHtml: '<span class="nw">シルエットが整った王道バランス</span><span class="nw">（C〜Dカップ）</span>', sub: "", eff: { prefCup: "standard", spoil: 4 } },
+          { idx: "C", titleHtml: '<span class="nw">華奢で引き締まったスレンダー系</span><span class="nw">（A〜B・細身）</span>', sub: "", eff: { prefCup: "slender", spoil: 2 } },
+          { idx: "D", titleHtml: '<span class="nw">スタイルは問わない</span><span class="nw">（内面・フィーリング優先）</span>', sub: "", eff: { prefCup: "any", spoil: 4 } }
         ]
       }
     ];
@@ -1304,9 +1367,10 @@
       const numStr = String(stepIdx + 1).padStart(2, "0");
       const totStr = String(QUESTIONS.length).padStart(2, "0");
       document.getElementById("qStepBadge").textContent = `QUESTION ${numStr} / ${totStr}`;
+      document.getElementById("qNumPill").textContent = `Q${stepIdx + 1}`;
       document.getElementById("qProgressBar").style.width = `${Math.round(((stepIdx + 1) / QUESTIONS.length) * 100)}%`;
       document.getElementById("qCategory").textContent = item.cat;
-      document.getElementById("qTitle").textContent = item.q;
+      document.getElementById("qTitle").innerHTML = item.qHtml || item.q || "";
       document.getElementById("prevQBtn").textContent = stepIdx === 0 ? "‹ トップへ戻る" : "‹ 前の質問へ";
 
       const isCompact = item.opts.length >= 4;
@@ -1316,12 +1380,12 @@
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "opt-card";
-        if (isCompact) btn.style.padding = "8px 10px";
+        if (isCompact) btn.style.padding = "8.5px 10px";
         btn.innerHTML = `
           <span class="opt-idx en-serif">${opt.idx}</span>
           <span style="flex:1;min-width:0;">
-            <span style="display:block;font-size:12px;font-weight:700;color:var(--ink);line-height:1.38;">${opt.title}</span>
-            ${opt.sub ? `<span style="display:block;font-size:10px;color:var(--ink-muted);margin-top:1px;">${opt.sub}</span>` : ""}
+            <span class="opt-title-text">${opt.titleHtml || opt.title || ""}</span>
+            ${opt.sub ? `<span class="opt-sub-text">${opt.sub}</span>` : ""}
           </span>
           <span class="opt-chevron">›</span>
         `;
@@ -1374,6 +1438,17 @@
       return CAST_TYPE_LABELS[c.mbti] || c.mbti_label || "";
     }
 
+    function hasExplicitCastMbti(c) {
+      return !!(c && c.mbti_source === "explicit" && c.mbti);
+    }
+
+    function getCastNonMbtiTraits(c) {
+      const fTags = ((c && c.feature_tags) || []).filter(t => !/カップ|cm/.test(t));
+      if (fTags.length) return fTags.slice(0, 2).join("・");
+      if (c && c.tagline) return c.tagline;
+      return "丁寧なおもてなし";
+    }
+
     function scoreCastForUser(cast, up) {
       const ax = cast.axes || { e: 50, n: 50, f: 65, j: 50 };
       const psychScore = 52 * (1 - (Math.abs(up.target.e - ax.e) * 0.28 + Math.abs(up.target.n - ax.n) * 0.20 + Math.abs(up.target.f - ax.f) * 0.26 + Math.abs(up.target.j - ax.j) * 0.26) / 100);
@@ -1399,8 +1474,11 @@
       const sp = [hReason, cReason].filter(Boolean);
       reasons.push(sp.length ? `ご希望の条件に一致：${sp.join(" × ")}` : `プロポーション：${cast.size_text}`);
       const typeLbl = getCastTypeLabel(cast);
-      const mPrefix = cast.mbti_source === "explicit" ? `プロフィール記載：${cast.mbti}` : `性格傾向：${cast.mbti}`;
-      reasons.push(`${mPrefix}（${typeLbl}）`);
+      if (hasExplicitCastMbti(cast)) {
+        reasons.push(`MBTI：${cast.mbti}（${typeLbl}）`);
+      } else {
+        reasons.push(`雰囲気・特徴：${getCastNonMbtiTraits(cast)}`);
+      }
       const cleanAns = s => String(s || "").replace(/[^\u0020-\u007E\u3000-\u30FF\u4E00-\u9FFF\uFF01-\uFF60♡♪❤]/g, "").replace(/[\(>ᴗ<,\-\s\)]+$/g, "").trim();
       const niceQa = (cast.qa || []).find(([q, a]) => a && cleanAns(a).length >= 2 && cleanAns(a).length <= 26 && /(過ごし方|距離感|性格|チャーム|パーツ|肌|癒|一言|フェチ|仕草|リード|タイプ|デート|趣味)/.test(q));
       if (niceQa) reasons.push(`本人Q&A「${niceQa[0]}：${cleanAns(niceQa[1])}」`);
@@ -1472,7 +1550,7 @@
               </div>
               <div style="font-size:11px;font-weight:600;color:var(--ink-sub);">${c.size_text}</div>
               <div style="font-size:10.5px;font-weight:700;color:var(--accent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
-                ${c.mbti}｜${typeLbl}
+                ${hasExplicitCastMbti(c) ? `MBTI：${c.mbti}｜${typeLbl}` : getCastNonMbtiTraits(c)}
               </div>
             </div>
           </div>
@@ -1496,7 +1574,7 @@
       const persona = USER_TYPE_PERSONAS[up.userMbti] || USER_TYPE_PERSONAS.ENFP;
 
       document.getElementById("resUserTypeBadge").textContent = `YOUR TYPE : ${up.userMbti}`;
-      document.getElementById("resIdealPartnerBadge").textContent = `好相性：${up.idealPartnerMbti}系`;
+      document.getElementById("resIdealPartnerBadge").textContent = `好相性：${CAST_TYPE_LABELS[up.idealPartnerMbti] || ""}`;
       document.getElementById("resUserCatch").textContent = persona.title;
       document.getElementById("resSpoilPct").textContent = `${up.spoilPct}%`;
       document.getElementById("resUserDesc").textContent = persona.desc;
@@ -1516,6 +1594,9 @@
       tEl.innerHTML = pickList.map(it => {
         const c = it.cast;
         const typeLbl = getCastTypeLabel(c);
+        const subTraitHtml = hasExplicitCastMbti(c)
+          ? `<span style="color:var(--accent);font-weight:600;">MBTI：${c.mbti}（${typeLbl}）</span>`
+          : `<span style="color:var(--ink-sub);">${getCastNonMbtiTraits(c)}</span>`;
         const shHtml = c.today_shift
           ? `<span class="shift-pill"><i class="dot-live"></i>本日 ${c.today_shift}</span>`
           : `<span class="shift-pill" style="color:var(--gold-ink);"><i class="dot-tmr"></i>明日 ${c.tomorrow_shift}</span>`;
@@ -1530,7 +1611,7 @@
                 <span class="match-badge">相性 ${it.matchPct}%</span>
               </div>
               <div style="font-size:10.2px;color:var(--ink-sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
-                ${c.size_text} ｜ <span style="color:var(--accent);font-weight:600;">${c.mbti}（${typeLbl}）</span>
+                ${c.size_text} ｜ ${subTraitHtml}
               </div>
               <div style="display:flex;align-items:center;justify-content:space-between;font-size:10.5px;">
                 ${shHtml}
@@ -1607,6 +1688,13 @@
       const grid = document.getElementById("catalogGrid");
       grid.innerHTML = slice.map(c => {
         const typeLbl = getCastTypeLabel(c);
+        const nonMbtiTrait = getCastNonMbtiTraits(c);
+        const nonMbtiSub = (c.tagline && c.tagline !== nonMbtiTrait) ? c.tagline : (c.highlight || "");
+        const mbtiOrTraitRows = hasExplicitCastMbti(c)
+          ? `<div style="color:var(--accent);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">MBTI：${c.mbti}</div>
+             <div style="font-size:9.2px;color:var(--ink-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${typeLbl}</div>`
+          : `<div style="color:var(--ink-sub);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${nonMbtiTrait}</div>
+             <div style="font-size:9.2px;color:var(--ink-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${nonMbtiSub}</div>`;
         const sh = c.today_shift
           ? `<span class="shift-pill" style="font-size:9.8px;"><i class="dot-live"></i>${c.today_shift}</span>`
           : (c.tomorrow_shift ? `<span style="font-size:9.8px;color:var(--gold-ink);font-weight:600;">明日 ${c.tomorrow_shift}</span>` : `<span style="font-size:9.8px;color:var(--ink-muted);">シフトはHP確認</span>`);
@@ -1618,8 +1706,7 @@
                 <span style="font-size:9.5px;color:var(--gold-ink);margin-right:3px;">${c.disp_no}</span>${c.name}
               </div>
               <div style="color:var(--ink-sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">T${c.height || "-"} / ${c.cup || "-"}カップ</div>
-              <div style="color:var(--accent);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${c.mbti}タイプ</div>
-              <div style="font-size:9.2px;color:var(--ink-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${typeLbl}</div>
+              ${mbtiOrTraitRows}
               <div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px;">${sh}</div>
             </div>
           </a>
