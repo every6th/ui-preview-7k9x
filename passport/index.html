@@ -689,45 +689,18 @@
     .salon-secondary-btn:hover { border-color: var(--theme-main); }
 
     /* =========================================================
-       Unlocked Binder Filter Bar & Card Grid
+       Unlocked Binder Header Bar & Card Grid
        ========================================================= */
     .collection-controls-bar {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-    .store-filter-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-    }
-    .sf-tab {
-      appearance: none;
-      border: 1px solid var(--theme-tab-border);
-      background: var(--theme-tab-bg);
-      color: var(--theme-tab-text);
-      border-radius: 30px;
-      padding: 6px 15px;
-      font-family: var(--font-mincho);
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .sf-tab.active {
-      background: var(--theme-tab-active);
-      border-color: rgba(255, 255, 255, 0.6);
-      color: #ffffff;
-      box-shadow: 0 5px 14px var(--theme-shadow);
+      justify-content: flex-end;
+      margin-bottom: 14px;
     }
 
     .cards-album-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(min(100%, 255px), 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
       gap: 18px;
     }
 
@@ -1048,15 +1021,6 @@
       border: 1px solid rgba(199, 168, 107, 0.45);
       color: #8c6a2b;
     }
-    .store-tag-pill {
-      font-family: var(--font-mincho);
-      font-size: 10.5px;
-      padding: 1px 9px;
-      border-radius: 20px;
-      background: var(--theme-tab-bg);
-      border: 1px solid var(--theme-tab-border);
-      color: var(--theme-tab-text);
-    }
     .album-sub-links {
       display: flex;
       align-items: center;
@@ -1086,9 +1050,13 @@
     .album-btn-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      gap: 7px;
       margin-top: auto;
       padding-top: 4px;
+    }
+    .album-btn-row button {
+      white-space: nowrap;
+      letter-spacing: 0.03em;
     }
 
     .empty-album-box {
@@ -1722,13 +1690,7 @@
 
             <div class="course-card js-card-surface">
               <div class="course-body">
-                <div class="collection-controls-bar">
-                  <div class="store-filter-tabs" id="holderFilterPills">
-                    <button type="button" class="sf-tab active" data-hf="all" onclick="setHolderFilter('all')">全店舗</button>
-                    <button type="button" class="sf-tab" data-hf="gotanda" onclick="setHolderFilter('gotanda')">五反田</button>
-                    <button type="button" class="sf-tab" data-hf="tachikawa" onclick="setHolderFilter('tachikawa')">立川</button>
-                    <button type="button" class="sf-tab" data-hf="hachioji" onclick="setHolderFilter('hachioji')">八王子</button>
-                  </div>
+                <div id="collectionHintBar" class="collection-controls-bar" style="display:none;">
                   <span style="font-family:var(--font-mincho);font-size:11.5px;color:#7c7188;">名刺画像をタップすると裏面を表示します</span>
                 </div>
 
@@ -1861,19 +1823,9 @@
         </div>
 
         <div class="modal-form-box">
-          <div class="grid-2col">
-            <div>
-              <label class="salon-field-label" style="font-size:12px;margin-bottom:5px;" for="camStoreSelect">ご利用店舗</label>
-              <select id="camStoreSelect" class="modal-field" onchange="onCamStoreChange(this.value)">
-                <option value="gotanda">五反田シンデレラ</option>
-                <option value="tachikawa">立川ビッグラブ</option>
-                <option value="hachioji">八王子アリス</option>
-              </select>
-            </div>
-            <div>
-              <label class="salon-field-label" style="font-size:12px;margin-bottom:5px;" for="camDateInput">ご来店日</label>
-              <input id="camDateInput" type="date" class="modal-field" />
-            </div>
+          <div>
+            <label class="salon-field-label" style="font-size:12px;margin-bottom:5px;" for="camDateInput">ご来店日</label>
+            <input id="camDateInput" type="date" class="modal-field" />
           </div>
 
           <div>
@@ -2061,12 +2013,12 @@
 
     let appState = {
       storeId: "gotanda",
-      holderFilter: "all",
       cards: [],
       flippedIds: {}
     };
 
     let camStudio = {
+      storeId: "gotanda",
       stream: null,
       facingMode: "environment",
       activeSide: "front",
@@ -2372,7 +2324,8 @@
           await syncBinderToEncryptedCloud();
         }
         renderAll();
-        showToast(existingEnvelope ? `名刺ホルダーを開きました（保管枚数 ${loadedCards.length}枚）` : "名刺ホルダーを作成しました。「名刺を撮影して登録」から追加いただけます。");
+        const storeCardCount = loadedCards.filter(c => (c.storeId || appState.storeId) === appState.storeId).length;
+        showToast(existingEnvelope ? `名刺ホルダーを開きました（保管枚数 ${storeCardCount}枚）` : "名刺ホルダーを作成しました。「名刺を撮影して登録」から追加いただけます。");
       } catch (_) {
         errEl.textContent = "通信エラーが発生しました。時間をおいて再度お試しください。";
         errEl.style.display = "block";
@@ -2526,7 +2479,7 @@
     }
 
     function renderCamCourseControls() {
-      const stId = document.getElementById("camStoreSelect").value || appState.storeId;
+      const stId = camStudio.storeId || appState.storeId;
       const cats = getStoreCourseCats(stId);
       let activeCat = cats.find(c => c.catId === camStudio.courseCatId);
       if (!activeCat) {
@@ -2561,7 +2514,7 @@
     }
 
     function renderCamCastSlots() {
-      const stId = document.getElementById("camStoreSelect").value || appState.storeId;
+      const stId = camStudio.storeId || appState.storeId;
       const roster = getStoreCasts(stId);
       const foundOpt = findCourseOption(stId, camStudio.courseOptId).opt;
       const baseCount = foundOpt ? foundOpt.castCount : 1;
@@ -2620,25 +2573,8 @@
       }
     }
 
-    function onCamStoreChange(stId) {
-      const roster = getStoreCasts(stId);
-      camStudio.castSlots.forEach(s => {
-        if (s.cno && s.cno !== "__custom__" && !roster.some(c => String(c.cno) === String(s.cno))) {
-          s.cno = "";
-        }
-      });
-      renderCamCourseControls();
-      const activeOpt = findCourseOption(stId, camStudio.courseOptId).opt;
-      if (camStudio.courseCatId === "m2m") {
-        ensureCastSlotsCount(1);
-      } else if (camStudio.castSlots.length < activeOpt.castCount) {
-        ensureCastSlotsCount(activeOpt.castCount);
-      }
-      renderCamCastSlots();
-    }
-
     function selectCamCourseCat(catId) {
-      const stId = document.getElementById("camStoreSelect").value || appState.storeId;
+      const stId = camStudio.storeId || appState.storeId;
       const cat = getStoreCourseCats(stId).find(c => c.catId === catId) || getStoreCourseCats(stId)[0];
       camStudio.courseCatId = cat.catId;
       camStudio.courseOptId = cat.options[0].optId;
@@ -2648,7 +2584,7 @@
     }
 
     function selectCamCourseOpt(optId) {
-      const stId = document.getElementById("camStoreSelect").value || appState.storeId;
+      const stId = camStudio.storeId || appState.storeId;
       const { cat, opt } = findCourseOption(stId, optId);
       camStudio.courseCatId = cat.catId;
       camStudio.courseOptId = opt.optId;
@@ -2690,7 +2626,7 @@
     function openCameraModal(autoStartLive = false, preStore = null, preCno = null, editId = null, defSide = "front") {
       if (!vaultSession.unlocked) return;
       const targetStore = (preStore && STORES[preStore]) ? preStore : appState.storeId;
-      document.getElementById("camStoreSelect").value = targetStore;
+      camStudio.storeId = targetStore;
       document.getElementById("camDateInput").value = getJstDateStr();
       document.getElementById("camMemoInput").value = "";
       document.getElementById("camErrorNote").textContent = "";
@@ -2707,7 +2643,7 @@
         const ex = appState.cards.find(x => x.id === editId);
         if (ex) {
           const exStore = STORES[ex.storeId] ? ex.storeId : targetStore;
-          document.getElementById("camStoreSelect").value = exStore;
+          camStudio.storeId = exStore;
           document.getElementById("camDateInput").value = ex.visitDate || getJstDateStr();
           document.getElementById("camOrientSelect").value = ex.orientation || "landscape";
           const normCasts = getNormalizedCardCasts(ex);
@@ -2902,7 +2838,7 @@
         errEl.style.display = "block";
         return;
       }
-      const stId = document.getElementById("camStoreSelect").value || appState.storeId;
+      const stId = camStudio.storeId || appState.storeId;
       const visitDate = document.getElementById("camDateInput").value || getJstDateStr();
       const { cat, opt } = findCourseOption(stId, camStudio.courseOptId);
 
@@ -3087,17 +3023,23 @@
     function switchStore(storeId) {
       if (!STORES[storeId]) return;
       appState.storeId = storeId;
+      camStudio.storeId = storeId;
       document.body.setAttribute("data-store", storeId);
       document.querySelectorAll(".salon-tab").forEach(btn => {
         btn.classList.toggle("active", btn.getAttribute("data-target") === storeId);
       });
+      if (document.getElementById("cameraModalBackdrop").classList.contains("open") && !camStudio.editingCardId) {
+        const roster = getStoreCasts(storeId);
+        camStudio.castSlots.forEach(s => {
+          if (s.cno && s.cno !== "__custom__" && !roster.some(c => String(c.cno) === String(s.cno))) s.cno = "";
+        });
+        renderCamCourseControls();
+        const activeOpt = findCourseOption(storeId, camStudio.courseOptId).opt;
+        if (camStudio.courseCatId === "m2m") ensureCastSlotsCount(1);
+        else if (camStudio.castSlots.length < activeOpt.castCount) ensureCastSlotsCount(activeOpt.castCount);
+        renderCamCastSlots();
+      }
       renderAll();
-    }
-
-    function setHolderFilter(f) {
-      appState.holderFilter = f;
-      document.querySelectorAll("#holderFilterPills .sf-tab").forEach(b => b.classList.toggle("active", b.getAttribute("data-hf") === f));
-      renderVaultAndBinder();
     }
 
     /* --- Official Branding & Album Rendering --- */
@@ -3146,10 +3088,13 @@
 
       lockedEl.style.display = "none";
       unlockedEl.style.display = "block";
-      document.getElementById("totalVaultCardsLabel").textContent = `保管中の名刺一覧（${appState.cards.length}枚）`;
+      const storeCards = appState.cards.filter(c => (c.storeId || appState.storeId) === appState.storeId);
+      document.getElementById("totalVaultCardsLabel").textContent = `保管中の名刺一覧（${storeCards.length}枚）`;
+      const hintBar = document.getElementById("collectionHintBar");
+      if (hintBar) hintBar.style.display = storeCards.length > 0 ? "flex" : "none";
 
       const countMap = {};
-      for (const c of appState.cards) {
+      for (const c of storeCards) {
         const seenInThisCard = {};
         for (const it of getNormalizedCardCasts(c)) {
           const k = `${c.storeId}:${it.cno === "__custom__" ? it.customName : it.cno}`;
@@ -3160,13 +3105,9 @@
         }
       }
 
-      const filtered = appState.holderFilter === "all"
-        ? appState.cards
-        : appState.cards.filter(c => c.storeId === appState.holderFilter);
-
       const mount = document.getElementById("binderMount");
 
-      if (appState.cards.length === 0) {
+      if (storeCards.length === 0) {
         mount.innerHTML = `
           <div class="empty-album-box">
             <h4>保管されている名刺はまだございません</h4>
@@ -3178,19 +3119,8 @@
         return;
       }
 
-      if (filtered.length === 0) {
-        mount.innerHTML = `
-          <div class="empty-album-box">
-            <p>選択中の店舗に登録された名刺はございません。</p>
-            <button type="button" class="salon-secondary-btn" onclick="setHolderFilter('all')">全店舗を表示する</button>
-          </div>
-        `;
-        applyCardSurfaces();
-        return;
-      }
-
-      mount.innerHTML = `<div class="cards-album-grid">${filtered.map(rec => {
-        const cst = STORES[rec.storeId] || STORES.gotanda;
+      mount.innerHTML = `<div class="cards-album-grid">${storeCards.map(rec => {
+        const cst = STORES[rec.storeId] || STORES[appState.storeId] || STORES.gotanda;
         const normCasts = getNormalizedCardCasts(rec);
         const courseLbl = getCardCourseLabel(rec);
         const flipped = !!appState.flippedIds[rec.id];
@@ -3212,7 +3142,6 @@
                 <span class="inline-tag">${escHtml(it.nomType || "フリー")}</span>
                 ${cnt > 1 ? `<span class="inline-tag">${cnt}枚保管</span>` : ""}
               </div>
-              <span class="store-tag-pill">${escHtml(cst.shortJa)}</span>
             </div>
             <div class="album-sub-links">
               <span>${cast && cast.today_shift ? `本日 ${escHtml(cast.today_shift)}` : "出勤予定はHPにて確認"}</span>
@@ -3223,7 +3152,6 @@
           bodyRosterHtml = `
             <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
               <span style="font-family:var(--font-mincho);font-size:11.5px;font-weight:600;color:var(--theme-deep);">担当キャスト（${normCasts.length}名）</span>
-              <span class="store-tag-pill">${escHtml(cst.shortJa)}</span>
             </div>
             <div class="multi-cast-roster">
               ${normCasts.map((it, idx) => {
@@ -3283,8 +3211,8 @@
               <input type="text" class="album-memo-input" placeholder="メモ" value="${escHtml(rec.memo || "")}" oninput="updateBinderCardMemo('${escHtml(rec.id)}', this.value)" />
 
               <div class="album-btn-row">
-                <button type="button" class="salon-secondary-btn" style="padding:8px 10px;font-size:12px;" onclick="openReceptionPassModal('${escHtml(rec.id)}')">拡大・受付提示</button>
-                <button type="button" class="salon-secondary-btn" style="padding:8px 10px;font-size:12px;" onclick="openCameraModal(false,'${escHtml(rec.storeId)}',null,'${escHtml(rec.id)}','back')">編集・裏面登録</button>
+                <button type="button" class="salon-secondary-btn" style="padding:8px 6px;font-size:11.5px;" onclick="openReceptionPassModal('${escHtml(rec.id)}')">拡大・受付提示</button>
+                <button type="button" class="salon-secondary-btn" style="padding:8px 6px;font-size:11.5px;" onclick="openCameraModal(false,'${escHtml(rec.storeId)}',null,'${escHtml(rec.id)}','back')">編集・裏面登録</button>
               </div>
             </div>
           </article>
@@ -3305,6 +3233,7 @@
       const qStore = params.get("s") || params.get("store");
       const initStore = (qStore && STORES[qStore]) ? qStore : "gotanda";
       appState.storeId = initStore;
+      camStudio.storeId = initStore;
       document.body.setAttribute("data-store", initStore);
       document.querySelectorAll(".salon-tab").forEach(btn => {
         btn.classList.toggle("active", btn.getAttribute("data-target") === initStore);
