@@ -784,15 +784,15 @@
         <div class="intro-point-row">
           <span class="point-num en-serif">02</span>
           <div>
-            <div class="point-title">身長・カップ数・本人Q&amp;Aと丁寧に照合</div>
-            <div class="point-desc">公式プロフィールのスリーサイズや紹介文をもとに選出します</div>
+            <div class="point-title">身長・カップ数・人気実績と丁寧に照合</div>
+            <div class="point-desc">公式プロフィールのスリーサイズやお店の人気実績をもとに選出します</div>
           </div>
         </div>
         <div class="intro-point-row">
           <span class="point-num en-serif">03</span>
           <div>
-            <div class="point-title">本日これから会える出勤キャストも確認</div>
-            <div class="point-desc">「本日出勤のおすすめ」と「全在籍の総合相性」を見比べられます</div>
+            <div class="point-title">全在籍の総合相性＋本日の出勤キャストも確認</div>
+            <div class="point-desc">「全在籍の総合相性」を軸に、別タブで「本日出勤のおすすめ」も見比べられます</div>
           </div>
         </div>
       </div>
@@ -844,13 +844,23 @@
       </div>
 
       <div class="res-tabs" id="resTabsBar">
-        <button type="button" data-rtab="today" class="res-tab-btn is-active">本日出勤のおすすめ</button>
-        <button type="button" data-rtab="overall" class="res-tab-btn">全在籍 総合相性</button>
+        <button type="button" data-rtab="overall" class="res-tab-btn is-active">全在籍 総合相性</button>
+        <button type="button" data-rtab="today" class="res-tab-btn">本日出勤のおすすめ</button>
         <button type="button" data-rtab="chart" class="res-tab-btn">診断傾向・店舗</button>
       </div>
 
-      <!-- Tab 1: Working Today / Tomorrow Top 3 -->
-      <div id="resPaneToday" class="res-pane">
+      <!-- Tab 1 (Default): All-Roster Top 3 Featured Profile -->
+      <div id="resPaneOverall" class="res-pane">
+        <div class="rank-selector" id="overallRankPills">
+          <button type="button" data-ridx="0" class="rank-pill-btn is-active">No.1</button>
+          <button type="button" data-ridx="1" class="rank-pill-btn">No.2</button>
+          <button type="button" data-ridx="2" class="rank-pill-btn">No.3</button>
+        </div>
+        <div id="overallSingleMount" style="flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;"></div>
+      </div>
+
+      <!-- Tab 2: Working Today / Tomorrow Top 3 -->
+      <div id="resPaneToday" class="res-pane hidden">
         <div id="todaySecSub" style="font-size:10.5px;color:var(--ink-sub);text-align:center;"></div>
         <div id="todayMatchesList" style="display:flex;flex-direction:column;gap:5px;flex:1 1 auto;justify-content:center;"></div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
@@ -861,16 +871,6 @@
             <span>お電話で空き確認</span>
           </a>
         </div>
-      </div>
-
-      <!-- Tab 2: All-Roster Top 3 Featured Profile -->
-      <div id="resPaneOverall" class="res-pane hidden">
-        <div class="rank-selector" id="overallRankPills">
-          <button type="button" data-ridx="0" class="rank-pill-btn is-active">No.1</button>
-          <button type="button" data-ridx="1" class="rank-pill-btn">No.2</button>
-          <button type="button" data-ridx="2" class="rank-pill-btn">No.3</button>
-        </div>
-        <div id="overallSingleMount" style="flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;"></div>
       </div>
 
       <!-- Tab 3: User Tendency & Store Guide -->
@@ -1044,7 +1044,7 @@
       ISTJ: { title: "落ち着きと誠実さを大切にする「王道清楚・大和撫子タイプ」", desc: "丁寧な言葉遣いや上品な振る舞いに安心感を覚えるタイプです。清楚系キャストや安定感のあるおすすめキャストが最適です。" }
     };
 
-    const STORAGE_KEY = "matcher_state_v2";
+    const STORAGE_KEY = "matcher_state_v3";
     let db = EMBEDDED_DB;
     let currentStore = "gotanda";
     let activeView = "introView";
@@ -1053,7 +1053,7 @@
     let stepIdx = 0;
     let answers = [];
     let hasFinishedQuiz = false;
-    let currentResTab = "today";
+    let currentResTab = "overall";
     let selectedRankIdx = 0;
     let lastRankedAll = [];
     let catPage = 0;
@@ -1114,7 +1114,7 @@
       stepIdx = Math.max(0, Math.min(QUESTIONS.length - 1, s.stepIdx || 0));
       answers = Array.isArray(s.answers) ? s.answers.slice() : [];
       hasFinishedQuiz = !!s.hasFinishedQuiz;
-      currentResTab = s.resTab || "today";
+      currentResTab = s.resTab || "overall";
       selectedRankIdx = s.rankIdx || 0;
       catPage = s.catPage || 0;
 
@@ -1176,7 +1176,7 @@
         const baseIntro = {
           app: "matcher_v2", depth: 0, store: saved.store || "gotanda",
           view: "introView", prevNonCatView: "introView", stepIdx: 0,
-          answers: [], hasFinishedQuiz: false, resTab: "today", rankIdx: 0, catPage: 0
+          answers: [], hasFinishedQuiz: false, resTab: "overall", rankIdx: 0, catPage: 0
         };
         try { history.replaceState(baseIntro, ""); } catch (_) {}
         let d = 0;
@@ -1399,8 +1399,8 @@
           } else {
             hasFinishedQuiz = true;
             selectedRankIdx = 0;
-            currentResTab = "today";
-            switchResTabUI("today");
+            currentResTab = "overall";
+            switchResTabUI("overall");
             renderResults();
             pushAppState("resultView");
           }
@@ -1455,9 +1455,23 @@
       return "丁寧なおもてなし";
     }
 
+    function computePerformanceScore(cast) {
+      let rankPts = 0;
+      const rk = Number(cast && cast.rank);
+      if (rk === 1) rankPts = 6;
+      else if (rk === 2) rankPts = 5;
+      else if (rk === 3) rankPts = 4;
+      else if (rk >= 4 && rk <= 5) rankPts = 3;
+      else if (rk >= 6 && rk <= 10) rankPts = 1;
+      const badges = (cast && cast.badges) || [];
+      const shimeiPts = badges.includes("特別指名") ? 4 : 0;
+      const osusumePts = badges.includes("おすすめ") ? 2 : 0;
+      return Math.min(12, rankPts + shimeiPts + osusumePts);
+    }
+
     function scoreCastForUser(cast, up) {
       const ax = cast.axes || { e: 50, n: 50, f: 65, j: 50 };
-      const psychScore = 52 * (1 - (Math.abs(up.target.e - ax.e) * 0.28 + Math.abs(up.target.n - ax.n) * 0.20 + Math.abs(up.target.f - ax.f) * 0.26 + Math.abs(up.target.j - ax.j) * 0.26) / 100);
+      const psychScore = 50 * (1 - (Math.abs(up.target.e - ax.e) * 0.28 + Math.abs(up.target.n - ax.n) * 0.20 + Math.abs(up.target.f - ax.f) * 0.26 + Math.abs(up.target.j - ax.j) * 0.26) / 100);
       let hScore = 15, hReason = "";
       const h = cast.height;
       if (up.prefHeight !== "any" && h) {
@@ -1473,8 +1487,9 @@
         else if (up.prefCup === "standard") { cScore = ["C", "D"].includes(cup) ? 20 : 11; if (["C", "D"].includes(cup)) cReason = `${cup}カップ`; }
         else if (up.prefCup === "slender") { cScore = (["A", "B"].includes(cup) || waist <= 55) ? 20 : 8; if (waist <= 56) cReason = `W${waist}cmスレンダー`; }
       }
-      const bonus = 3 + (cast.rank && cast.rank <= 5 ? 3 : 0) + ((cast.badges || []).includes("おすすめ") ? 2 : 0) + ((cast.qa || []).length >= 3 ? 2 : 0);
-      const matchPct = Math.max(78, Math.min(99, Math.round(62 + (psychScore + hScore + cScore + bonus) * 0.38)));
+      const perfScore = computePerformanceScore(cast);
+      const rawTotal = psychScore + hScore + cScore + perfScore;
+      const matchPct = Math.max(78, Math.min(99, Math.round(62 + rawTotal * 0.38)));
 
       const reasons = [];
       const sp = [hReason, cReason].filter(Boolean);
@@ -1489,7 +1504,7 @@
       const niceQa = (cast.qa || []).find(([q, a]) => a && cleanAns(a).length >= 2 && cleanAns(a).length <= 26 && /(過ごし方|距離感|性格|チャーム|パーツ|肌|癒|一言|フェチ|仕草|リード|タイプ|デート|趣味)/.test(q));
       if (niceQa) reasons.push(`本人Q&A「${niceQa[0]}：${cleanAns(niceQa[1])}」`);
       else if (cast.tagline) reasons.push(`お店紹介「${cast.tagline}」`);
-      return { cast, matchPct, reasons };
+      return { cast, matchPct, perfScore, rawTotal, reasons };
     }
 
     function getPhotoSrc(c) {
@@ -1585,7 +1600,11 @@
       document.getElementById("resSpoilPct").textContent = `${up.spoilPct}%`;
       document.getElementById("resUserDesc").textContent = persona.desc;
 
-      lastRankedAll = (st.casts || []).filter(hasCompleteThreeSizes).map(c => scoreCastForUser(c, up)).sort((a, b) => b.matchPct - a.matchPct);
+      lastRankedAll = (st.casts || [])
+        .map((c, rosterIdx) => ({ c, rosterIdx }))
+        .filter(x => hasCompleteThreeSizes(x.c))
+        .map(x => ({ ...scoreCastForUser(x.c, up), rosterIdx: x.rosterIdx }))
+        .sort((a, b) => (b.matchPct - a.matchPct) || (b.perfScore - a.perfScore) || (b.rawTotal - a.rawTotal) || (a.rosterIdx - b.rosterIdx));
       const topM = lastRankedAll[0];
 
       const todayList = lastRankedAll.filter(x => x.cast.today_shift);
