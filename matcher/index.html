@@ -1442,6 +1442,12 @@
       return !!(c && c.mbti_source === "explicit" && c.mbti);
     }
 
+    function hasCompleteThreeSizes(c) {
+      if (!c) return false;
+      if (/[?]/.test(String(c.size_text || ""))) return false;
+      return !!(c.height && c.bust && c.cup && c.waist && c.hip);
+    }
+
     function getCastNonMbtiTraits(c) {
       const fTags = ((c && c.feature_tags) || []).filter(t => !/カップ|cm/.test(t));
       if (fTags.length) return fTags.slice(0, 2).join("・");
@@ -1579,7 +1585,7 @@
       document.getElementById("resSpoilPct").textContent = `${up.spoilPct}%`;
       document.getElementById("resUserDesc").textContent = persona.desc;
 
-      lastRankedAll = (st.casts || []).map(c => scoreCastForUser(c, up)).sort((a, b) => b.matchPct - a.matchPct);
+      lastRankedAll = (st.casts || []).filter(hasCompleteThreeSizes).map(c => scoreCastForUser(c, up)).sort((a, b) => b.matchPct - a.matchPct);
       const topM = lastRankedAll[0];
 
       const todayList = lastRankedAll.filter(x => x.cast.today_shift);
