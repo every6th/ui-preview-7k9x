@@ -1,5 +1,5 @@
 {
-  "synced_at": "2026-12-09 11:48",
+  "synced_at": "2026-12-09 16:42",
   "stores": {
     "gotanda": {
       "meta": {
@@ -300,7 +300,7 @@
           "hip": 80,
           "tagline": "ブレイク確実艶やかの到達点",
           "today_shift": "",
-          "tomorrow_shift": "11:00-20:00",
+          "tomorrow_shift": "12:00-20:00",
           "rank": 2,
           "badges": [],
           "photo_url": "https://gotanda-cinderella.com/img/c/80_1.jpg?v=1795673923",
@@ -837,7 +837,7 @@
           "waist": 59,
           "hip": 83,
           "tagline": "純粋無垢美少女",
-          "today_shift": "14:00-24:00",
+          "today_shift": "",
           "tomorrow_shift": "14:00-24:00",
           "rank": null,
           "badges": [],
@@ -1062,7 +1062,7 @@
           "waist": 56,
           "hip": 83,
           "tagline": "スレンダー清楚系少女",
-          "today_shift": "10:00-21:00",
+          "today_shift": "",
           "tomorrow_shift": "10:00-16:00",
           "rank": null,
           "badges": [],
@@ -1099,7 +1099,7 @@
           "waist": 56,
           "hip": 86,
           "tagline": "沼レベルのドハマりにご注意",
-          "today_shift": "14:00-18:00",
+          "today_shift": "",
           "tomorrow_shift": "",
           "rank": null,
           "badges": [
@@ -1705,7 +1705,7 @@
           "waist": 56,
           "hip": 85,
           "tagline": "初心者だけど頑張るよ！あんまり経験ないけど",
-          "today_shift": "17:00-24:00",
+          "today_shift": "16:00-24:00",
           "tomorrow_shift": "",
           "rank": null,
           "badges": [
@@ -2613,7 +2613,7 @@
           "waist": 55,
           "hip": 85,
           "tagline": "分からないことたくさんあるけど頑張ります！",
-          "today_shift": "19:00-24:00",
+          "today_shift": "22:00-24:00",
           "tomorrow_shift": "19:00-24:00",
           "rank": null,
           "badges": [
