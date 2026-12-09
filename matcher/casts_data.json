@@ -1,5 +1,5 @@
 {
-  "synced_at": "2026-12-08 19:14",
+  "synced_at": "2026-12-09 11:48",
   "stores": {
     "gotanda": {
       "meta": {
@@ -28,7 +28,7 @@
           "hip": 80,
           "tagline": "会えば会うほど彼女にしたい♡",
           "today_shift": "",
-          "tomorrow_shift": "",
+          "tomorrow_shift": "12:00-20:00",
           "rank": null,
           "badges": [
             "おすすめ"
@@ -66,8 +66,8 @@
           "waist": 56,
           "hip": 89,
           "tagline": "圧倒的！五反田の看板エース！",
-          "today_shift": "10:00-14:00",
-          "tomorrow_shift": "10:00-21:00",
+          "today_shift": "10:00-21:00",
+          "tomorrow_shift": "",
           "rank": null,
           "badges": [
             "おすすめ",
@@ -131,8 +131,8 @@
           "waist": 56,
           "hip": 83,
           "tagline": "宝石のように美しく輝く",
-          "today_shift": "12:00-16:00",
-          "tomorrow_shift": "12:00-17:00",
+          "today_shift": "12:00-17:00",
+          "tomorrow_shift": "",
           "rank": null,
           "badges": [
             "おすすめ"
@@ -250,8 +250,8 @@
           "waist": 54,
           "hip": 80,
           "tagline": "完全未経験のシンデレラ",
-          "today_shift": "",
-          "tomorrow_shift": "19:00-24:00",
+          "today_shift": "19:00-24:00",
+          "tomorrow_shift": "",
           "rank": 2,
           "badges": [
             "おすすめ",
@@ -299,8 +299,8 @@
           "waist": 54,
           "hip": 80,
           "tagline": "ブレイク確実艶やかの到達点",
-          "today_shift": "11:00-20:00",
-          "tomorrow_shift": "",
+          "today_shift": "",
+          "tomorrow_shift": "11:00-20:00",
           "rank": 2,
           "badges": [],
           "photo_url": "https://gotanda-cinderella.com/img/c/80_1.jpg?v=1795673923",
@@ -394,7 +394,7 @@
           "hip": 79,
           "tagline": "まず可愛い！！が第一印象！！",
           "today_shift": "",
-          "tomorrow_shift": "",
+          "tomorrow_shift": "16:00-24:00",
           "rank": null,
           "badges": [
             "おすすめ"
@@ -433,7 +433,7 @@
           "hip": 86,
           "tagline": "理性吹き飛ぶプロポーション♪",
           "today_shift": "20:30-24:00",
-          "tomorrow_shift": "20:30-24:00",
+          "tomorrow_shift": "",
           "rank": 3,
           "badges": [
             "NEW"
@@ -510,8 +510,8 @@
           "waist": 58,
           "hip": 83,
           "tagline": "ピュアな王道妹系美少女",
-          "today_shift": "18:00-24:00",
-          "tomorrow_shift": "18:00-24:00",
+          "today_shift": "",
+          "tomorrow_shift": "",
           "rank": 3,
           "badges": [
             "おすすめ"
@@ -668,8 +668,8 @@
           "waist": 55,
           "hip": 80,
           "tagline": "芸能人レベルの圧倒的美しさ",
-          "today_shift": "",
-          "tomorrow_shift": "12:00-21:00",
+          "today_shift": "12:00-21:00",
+          "tomorrow_shift": "",
           "rank": 1,
           "badges": [
             "おすすめ",
@@ -732,8 +732,8 @@
           "waist": 54,
           "hip": 87,
           "tagline": "大和撫子清楚美女！",
-          "today_shift": "12:00-18:00",
-          "tomorrow_shift": "",
+          "today_shift": "",
+          "tomorrow_shift": "12:00-18:00",
           "rank": null,
           "badges": [
             "NEW"
@@ -771,7 +771,7 @@
           "waist": 56,
           "hip": 83,
           "tagline": "お目目パチッとギャル系美女",
-          "today_shift": "",
+          "today_shift": "15:00-24:00",
           "tomorrow_shift": "15:00-24:00",
           "rank": null,
           "badges": [],
@@ -837,7 +837,7 @@
           "waist": 59,
           "hip": 83,
           "tagline": "純粋無垢美少女",
-          "today_shift": "",
+          "today_shift": "14:00-24:00",
           "tomorrow_shift": "14:00-24:00",
           "rank": null,
           "badges": [],
@@ -1005,8 +1005,8 @@
           "waist": 59,
           "hip": 89,
           "tagline": "ふわっとカワイイ今時ガール♡",
-          "today_shift": "",
-          "tomorrow_shift": "14:00-19:00",
+          "today_shift": "14:00-19:00",
+          "tomorrow_shift": "",
           "rank": null,
           "badges": [],
           "photo_url": "https://gotanda-cinderella.com/img/c/79_1.jpg?v=1794534132",
@@ -1062,8 +1062,8 @@
           "waist": 56,
           "hip": 83,
           "tagline": "スレンダー清楚系少女",
-          "today_shift": "",
-          "tomorrow_shift": "10:00-21:00",
+          "today_shift": "10:00-21:00",
+          "tomorrow_shift": "10:00-16:00",
           "rank": null,
           "badges": [],
           "photo_url": "https://gotanda-cinderella.com/img/c/15_2.jpg?v=1794058061",
@@ -1100,7 +1100,7 @@
           "hip": 86,
           "tagline": "沼レベルのドハマりにご注意",
           "today_shift": "14:00-18:00",
-          "tomorrow_shift": "14:00-18:00",
+          "tomorrow_shift": "",
           "rank": null,
           "badges": [
             "おすすめ"
@@ -1128,175 +1128,6 @@
         },
         {
           "store_key": "gotanda",
-          "cno": "43",
-          "disp_no": "No.34",
-          "name": "愛川",
-          "size_text": "T149 88(C) W59 H89",
-          "height": 149,
-          "bust": 88,
-          "cup": "C",
-          "waist": 59,
-          "hip": 89,
-          "tagline": "癒し系エッチなお姉さん",
-          "today_shift": "",
-          "tomorrow_shift": "10:00-16:00",
-          "rank": null,
-          "badges": [
-            "おすすめ"
-          ],
-          "photo_url": "https://gotanda-cinderella.com/img/c/43_2.jpg?v=1794058114",
-          "profile_url": "https://gotanda-cinderella.com/profile.php?cno=43",
-          "detail_url": "https://ranking-deli.jp/tokyo/area26/style4/45947/5716067/",
-          "qa": [
-            [
-              "チャームポイントは？",
-              "目"
-            ],
-            [
-              "何フェチ？",
-              "匂い、寝癖"
-            ],
-            [
-              "趣味は？",
-              "ちいかわ集め♡"
-            ],
-            [
-              "好きな男性のタイプは？",
-              "甘えん坊な人♡"
-            ],
-            [
-              "S度M度比率",
-              "S寄りです"
-            ],
-            [
-              "何をプレゼントされたら嬉しい？",
-              "お菓子、ちいかわグッズ♡"
-            ],
-            [
-              "お兄さんたちに一言！",
-              "沢山甘えて下さい♡"
-            ]
-          ],
-          "mbti": "INFJ",
-          "mbti_label": "神秘的な透明感の深愛ミューズ",
-          "mbti_source": "inferred",
-          "axes": {
-            "e": 18,
-            "n": 54,
-            "f": 88,
-            "j": 80
-          },
-          "feature_tags": [
-            "小柄149cm",
-            "美乳Cカップ",
-            "愛嬌・笑顔◎",
-            "清楚・透明感"
-          ],
-          "highlight": "透明感あふれる色白肌と、"
-        },
-        {
-          "store_key": "gotanda",
-          "cno": "46",
-          "disp_no": "No.35",
-          "name": "佐藤",
-          "size_text": "T163 88(D) W56 H89",
-          "height": 163,
-          "bust": 88,
-          "cup": "D",
-          "waist": 56,
-          "hip": 89,
-          "tagline": "癒しの極み気品漂う美少女",
-          "today_shift": "17:00-24:00",
-          "tomorrow_shift": "",
-          "rank": null,
-          "badges": [
-            "おすすめ"
-          ],
-          "photo_url": "https://gotanda-cinderella.com/img/c/46_2.jpg?v=1789470412",
-          "profile_url": "https://gotanda-cinderella.com/profile.php?cno=46",
-          "detail_url": "https://ranking-deli.jp/tokyo/area26/style4/45947/5106855/",
-          "qa": [
-            [
-              "チャームポイントは？",
-              "笑顔です！ニコニコしてるねってよく言われますっ"
-            ],
-            [
-              "何フェチ？",
-              "声フェチです♡ 落ち着いた声や、優しい話し方に惹かれます！"
-            ],
-            [
-              "趣味は？",
-              "カフェ巡りや旅行、あとは可愛いものを集めることです！"
-            ],
-            [
-              "好きな男性のタイプは？",
-              "優しくて、一緒にいて落ち着ける人です！"
-            ],
-            [
-              "S度M度比率",
-              "S 30：M 70くらいかな？ どちらかというとM寄りです♡"
-            ],
-            [
-              "何をプレゼントされたら嬉しい？",
-              "自分のことを考えて選んでくれたものなら何でも嬉しいです♡ 可愛いものや甘いものも嬉しいです！"
-            ]
-          ],
-          "mbti": "ISFP",
-          "mbti_label": "自然体で寄り添う癒やし系小動物",
-          "mbti_source": "inferred",
-          "axes": {
-            "e": 43,
-            "n": 49,
-            "f": 88,
-            "j": 47
-          },
-          "feature_tags": [
-            "高身長163cm",
-            "美乳Dカップ",
-            "愛嬌・笑顔◎",
-            "清楚・透明感"
-          ],
-          "highlight": "上品で落ち着いた雰囲気の中に、隠しきれない大人の色気。"
-        },
-        {
-          "store_key": "gotanda",
-          "cno": "65",
-          "disp_no": "No.37",
-          "name": "日向",
-          "size_text": "T148 87(D) W60 H92",
-          "height": 148,
-          "bust": 87,
-          "cup": "D",
-          "waist": 60,
-          "hip": 92,
-          "tagline": "心奪われる愛しい存在",
-          "today_shift": "",
-          "tomorrow_shift": "",
-          "rank": null,
-          "badges": [],
-          "photo_url": "https://gotanda-cinderella.com/img/c/65_2.jpg?v=1793531011",
-          "profile_url": "https://gotanda-cinderella.com/profile.php?cno=65",
-          "detail_url": "https://ranking-deli.jp/tokyo/area26/style4/45947/5560573/",
-          "qa": [],
-          "mbti": "INFJ",
-          "mbti_label": "神秘的な透明感の深愛ミューズ",
-          "mbti_source": "inferred",
-          "axes": {
-            "e": 18,
-            "n": 54,
-            "f": 88,
-            "j": 55
-          },
-          "feature_tags": [
-            "小柄148cm",
-            "美乳Dカップ",
-            "愛嬌・笑顔◎",
-            "清楚・透明感"
-          ],
-          "highlight": "小柄で可愛らしい雰囲気に、思わず目を奪われるサラサラの黒髪。"
-        },
-        {
-          "store_key": "gotanda",
           "cno": "16",
           "disp_no": "No.38",
           "name": "林",
@@ -1307,8 +1138,8 @@
           "waist": 59,
           "hip": 81,
           "tagline": "スラっとした清楚系美少女",
-          "today_shift": "12:00-18:00",
-          "tomorrow_shift": "",
+          "today_shift": "",
+          "tomorrow_shift": "12:00-20:00",
           "rank": null,
           "badges": [],
           "photo_url": "https://gotanda-cinderella.com/img/c/16_2.jpg?v=1789470578",
@@ -1344,8 +1175,8 @@
           "waist": 59,
           "hip": 86,
           "tagline": "抱き心地抜群ご奉仕系巨乳美少女",
-          "today_shift": "14:00-24:00",
-          "tomorrow_shift": "12:00-24:00",
+          "today_shift": "12:00-24:00",
+          "tomorrow_shift": "",
           "rank": null,
           "badges": [],
           "photo_url": "https://gotanda-cinderella.com/img/c/17_2.jpg?v=1789470663",
@@ -1381,8 +1212,8 @@
           "waist": 58,
           "hip": 83,
           "tagline": "愛嬌抜群清楚系少女",
-          "today_shift": "10:00-18:00",
-          "tomorrow_shift": "",
+          "today_shift": "",
+          "tomorrow_shift": "10:00-18:00",
           "rank": null,
           "badges": [],
           "photo_url": "https://gotanda-cinderella.com/img/c/35_2.jpg?v=1789470802",
@@ -1418,8 +1249,8 @@
           "waist": 59,
           "hip": 86,
           "tagline": "クール系巨乳ロリッ娘ちゃん",
-          "today_shift": "10:00-24:00",
-          "tomorrow_shift": "",
+          "today_shift": "",
+          "tomorrow_shift": "10:00-15:00",
           "rank": null,
           "badges": [],
           "photo_url": "https://gotanda-cinderella.com/img/c/71_2.jpg?v=1791128437",
@@ -1537,8 +1368,8 @@
           "waist": 55,
           "hip": 85,
           "tagline": "最高な時間にします♡",
-          "today_shift": "10:00-14:00",
-          "tomorrow_shift": "",
+          "today_shift": "",
+          "tomorrow_shift": "11:00-18:00",
           "rank": null,
           "badges": [
             "おすすめ",
@@ -1607,7 +1438,7 @@
           "hip": 80,
           "tagline": "あんまり経験ないけど頑張るよ！",
           "today_shift": "",
-          "tomorrow_shift": "",
+          "tomorrow_shift": "19:00-24:00",
           "rank": 1,
           "badges": [
             "おすすめ"
@@ -1806,7 +1637,7 @@
           "waist": 52,
           "hip": 80,
           "tagline": "頑張ります！ よろしくお願いします！",
-          "today_shift": "20:00-24:00",
+          "today_shift": "",
           "tomorrow_shift": "",
           "rank": null,
           "badges": [
@@ -1874,8 +1705,8 @@
           "waist": 56,
           "hip": 85,
           "tagline": "初心者だけど頑張るよ！あんまり経験ないけど",
-          "today_shift": "19:00-24:00",
-          "tomorrow_shift": "17:00-24:00",
+          "today_shift": "17:00-24:00",
+          "tomorrow_shift": "",
           "rank": null,
           "badges": [
             "おすすめ"
@@ -2008,7 +1839,7 @@
           "hip": 82,
           "tagline": "甘やかすの得意だよ♡ でも翻弄するのはもっと得意！",
           "today_shift": "",
-          "tomorrow_shift": "",
+          "tomorrow_shift": "10:00-19:00",
           "rank": 3,
           "badges": [
             "おすすめ",
@@ -2076,8 +1907,8 @@
           "waist": 58,
           "hip": 89,
           "tagline": "東日本No.1！私か、私以外か。",
-          "today_shift": "",
-          "tomorrow_shift": "12:00-20:30",
+          "today_shift": "12:00-20:30",
+          "tomorrow_shift": "",
           "rank": 1,
           "badges": [
             "おすすめ",
@@ -2146,7 +1977,7 @@
           "hip": 87,
           "tagline": "頑張って癒します♡",
           "today_shift": "10:00-20:00",
-          "tomorrow_shift": "10:00-20:00",
+          "tomorrow_shift": "",
           "rank": null,
           "badges": [
             "NEW"
@@ -2214,7 +2045,7 @@
           "hip": 84,
           "tagline": "初めてですが一生懸命頑張ります♡",
           "today_shift": "12:00-21:00",
-          "tomorrow_shift": "12:00-21:00",
+          "tomorrow_shift": "",
           "rank": null,
           "badges": [],
           "photo_url": "https://tachikawa-biglove.com/img/c/6_2.jpg?v=1786088157",
@@ -2277,8 +2108,8 @@
           "waist": 58,
           "hip": 91,
           "tagline": "えっちなこと大好きでドMでドSで… いろんな私を引き出してね",
-          "today_shift": "10:00-19:00",
-          "tomorrow_shift": "",
+          "today_shift": "",
+          "tomorrow_shift": "14:00-23:00",
           "rank": null,
           "badges": [],
           "photo_url": "https://tachikawa-biglove.com/img/c/7_2.jpg?v=1793802034",
@@ -2412,7 +2243,7 @@
           "hip": 86,
           "tagline": "楽しい時間にしましょう♪",
           "today_shift": "",
-          "tomorrow_shift": "",
+          "tomorrow_shift": "10:00-15:00",
           "rank": null,
           "badges": [
             "おすすめ"
@@ -2478,8 +2309,8 @@
           "waist": 53,
           "hip": 82,
           "tagline": "楽しい１日にしよ❤",
-          "today_shift": "10:00-17:00",
-          "tomorrow_shift": "10:00-19:00",
+          "today_shift": "10:00-19:00",
+          "tomorrow_shift": "",
           "rank": null,
           "badges": [],
           "photo_url": "https://tachikawa-biglove.com/img/c/22_2.jpg?v=1791166393",
@@ -2651,8 +2482,8 @@
           "waist": 54,
           "hip": 82,
           "tagline": "たくさんイチャイチャしたいです！",
-          "today_shift": "",
-          "tomorrow_shift": "10:00-17:00",
+          "today_shift": "10:00-17:00",
+          "tomorrow_shift": "",
           "rank": null,
           "badges": [],
           "photo_url": "https://tachikawa-biglove.com/img/c/8_2.jpg?v=1795074778",
@@ -2717,8 +2548,8 @@
           "waist": 56,
           "hip": 86,
           "tagline": "一生懸命がんばります！ 会いに来てください！",
-          "today_shift": "15:00-24:00",
-          "tomorrow_shift": "",
+          "today_shift": "",
+          "tomorrow_shift": "15:00-24:00",
           "rank": null,
           "badges": [],
           "photo_url": "https://tachikawa-biglove.com/img/c/23_2.jpg?v=1793802150",
@@ -2782,7 +2613,7 @@
           "waist": 55,
           "hip": 85,
           "tagline": "分からないことたくさんあるけど頑張ります！",
-          "today_shift": "",
+          "today_shift": "19:00-24:00",
           "tomorrow_shift": "19:00-24:00",
           "rank": null,
           "badges": [
@@ -3084,8 +2915,8 @@
           "waist": 63,
           "hip": 82,
           "tagline": "楽しい時間になるように頑張ります♪",
-          "today_shift": "",
-          "tomorrow_shift": "14:00-18:00",
+          "today_shift": "14:00-18:00",
+          "tomorrow_shift": "10:00-15:00",
           "rank": null,
           "badges": [],
           "photo_url": "https://tachikawa-biglove.com/img/c/27_2.jpg?v=1790923967",
@@ -3150,8 +2981,8 @@
           "waist": 64,
           "hip": 94,
           "tagline": "たくさん気持ちよくなろうね♡",
-          "today_shift": "",
-          "tomorrow_shift": "20:00-24:00",
+          "today_shift": "20:00-24:00",
+          "tomorrow_shift": "15:00-24:00",
           "rank": 2,
           "badges": [
             "おすすめ",
@@ -3218,8 +3049,8 @@
           "waist": 51,
           "hip": 79,
           "tagline": "いっぱい遊ぼ",
-          "today_shift": "20:00-24:00",
-          "tomorrow_shift": "",
+          "today_shift": "",
+          "tomorrow_shift": "20:00-24:00",
           "rank": null,
           "badges": [
             "おすすめ",
@@ -3417,8 +3248,8 @@
           "waist": 52,
           "hip": 79,
           "tagline": "一緒に楽しい時間を過ごしましょう！",
-          "today_shift": "",
-          "tomorrow_shift": "10:00-22:00",
+          "today_shift": "10:00-22:00",
+          "tomorrow_shift": "10:00-20:00",
           "rank": null,
           "badges": [],
           "photo_url": "https://tachikawa-biglove.com/img/c/12_2.jpg?v=1792599191",
@@ -3552,7 +3383,7 @@
           "hip": 82,
           "tagline": "たくさん甘やかしてほしい",
           "today_shift": "",
-          "tomorrow_shift": "",
+          "tomorrow_shift": "10:00-17:00",
           "rank": null,
           "badges": [],
           "photo_url": "https://tachikawa-biglove.com/img/c/30_2.jpg?v=1786093375",
@@ -3633,8 +3464,8 @@
           "waist": 55,
           "hip": 65,
           "tagline": "小さな天使可愛すぎ注意",
-          "today_shift": "",
-          "tomorrow_shift": "14:00-21:00",
+          "today_shift": "14:00-21:00",
+          "tomorrow_shift": "",
           "rank": null,
           "badges": [],
           "photo_url": "https://alice-hachiouji.com/img/c/8_2.jpg?v=1790313258",
@@ -3792,7 +3623,7 @@
           "waist": 53,
           "hip": 65,
           "tagline": "楽しい時間を過ごしてもらえるように頑張るので会いに来てくださ",
-          "today_shift": "19:00-23:00",
+          "today_shift": "",
           "tomorrow_shift": "",
           "rank": 1,
           "badges": [
@@ -3874,7 +3705,7 @@
           "hip": 93,
           "tagline": "えがおでたのしくさせます！たくさん会いに来てください♡",
           "today_shift": "",
-          "tomorrow_shift": "",
+          "tomorrow_shift": "10:00-22:00",
           "rank": 2,
           "badges": [
             "おすすめ",
@@ -3993,8 +3824,8 @@
           "waist": 53,
           "hip": 67,
           "tagline": "ロリかわホスピタリティ",
-          "today_shift": "",
-          "tomorrow_shift": "18:00-24:00",
+          "today_shift": "10:00-24:00",
+          "tomorrow_shift": "",
           "rank": null,
           "badges": [],
           "photo_url": "https://alice-hachiouji.com/img/c/13_2.jpg?v=1786081406",
@@ -4072,7 +3903,7 @@
           "hip": 65,
           "tagline": "正統派癒し系お姉さん",
           "today_shift": "",
-          "tomorrow_shift": "",
+          "tomorrow_shift": "10:00-24:00",
           "rank": null,
           "badges": [
             "おすすめ"
@@ -4151,8 +3982,8 @@
           "waist": 64,
           "hip": 86,
           "tagline": "天使のような唯一無二の可愛さ",
-          "today_shift": "21:00-24:00",
-          "tomorrow_shift": "19:00-24:00",
+          "today_shift": "19:00-24:00",
+          "tomorrow_shift": "22:00-24:00",
           "rank": null,
           "badges": [],
           "photo_url": "https://alice-hachiouji.com/img/c/16_2.jpg?v=1786083038",
@@ -4229,7 +4060,7 @@
           "waist": 58,
           "hip": 87,
           "tagline": "可愛いの到達地点愛嬌マシマシ",
-          "today_shift": "13:00-19:00",
+          "today_shift": "",
           "tomorrow_shift": "",
           "rank": 3,
           "badges": [
@@ -4309,7 +4140,7 @@
           "waist": 70,
           "hip": 86,
           "tagline": "見た目はクール中身はふんわり",
-          "today_shift": "10:00-17:00",
+          "today_shift": "10:00-24:00",
           "tomorrow_shift": "10:00-17:00",
           "rank": null,
           "badges": [
@@ -4389,8 +4220,8 @@
           "waist": 56,
           "hip": 80,
           "tagline": "ふわっと癒して、気づけば夢中",
-          "today_shift": "12:00-19:00",
-          "tomorrow_shift": "12:00-19:00",
+          "today_shift": "12:00-24:00",
+          "tomorrow_shift": "12:00-21:00",
           "rank": 1,
           "badges": [
             "おすすめ"
@@ -4469,7 +4300,7 @@
           "waist": 59,
           "hip": 80,
           "tagline": "クールな外見とは",
-          "today_shift": "12:00-17:00",
+          "today_shift": "",
           "tomorrow_shift": "",
           "rank": null,
           "badges": [],
@@ -4505,8 +4336,8 @@
           "waist": 75,
           "hip": 95,
           "tagline": "会わない理由が見つからない。",
-          "today_shift": "14:00-24:00",
-          "tomorrow_shift": "14:00-24:00",
+          "today_shift": "10:00-24:00",
+          "tomorrow_shift": "",
           "rank": 2,
           "badges": [
             "おすすめ"
@@ -4585,7 +4416,7 @@
           "waist": 70,
           "hip": 95,
           "tagline": "気づいたらハマってるタイプ！！",
-          "today_shift": "",
+          "today_shift": "10:00-17:00",
           "tomorrow_shift": "10:00-17:00",
           "rank": null,
           "badges": [],
@@ -4663,7 +4494,7 @@
           "waist": 59,
           "hip": 80,
           "tagline": "癒し系あらあらお姉さん",
-          "today_shift": "10:00-15:00",
+          "today_shift": "",
           "tomorrow_shift": "",
           "rank": null,
           "badges": [],
@@ -4887,8 +4718,8 @@
           "waist": 75,
           "hip": 90,
           "tagline": "お姉さんと濃密な時間を",
-          "today_shift": "16:00-24:00",
-          "tomorrow_shift": "10:00-24:00",
+          "today_shift": "10:00-24:00",
+          "tomorrow_shift": "16:00-24:00",
           "rank": null,
           "badges": [],
           "photo_url": "https://alice-hachiouji.com/img/c/3_2.jpg?v=1784965371",
@@ -4966,7 +4797,7 @@
           "hip": 86,
           "tagline": "いっぱいイチャイチャして楽しい時間を過ごしましょう♡",
           "today_shift": "",
-          "tomorrow_shift": "14:00-20:00",
+          "tomorrow_shift": "",
           "rank": null,
           "badges": [],
           "photo_url": "https://alice-hachiouji.com/img/c/27_2.jpg?v=1793950973",
@@ -5043,7 +4874,7 @@
           "waist": 60,
           "hip": 84,
           "tagline": "可愛さと透明感そのすべてを",
-          "today_shift": "18:00-24:00",
+          "today_shift": "",
           "tomorrow_shift": "",
           "rank": null,
           "badges": [],
@@ -5121,7 +4952,7 @@
           "hip": 80,
           "tagline": "ふわふわ不思議ちゃん♪",
           "today_shift": "",
-          "tomorrow_shift": "",
+          "tomorrow_shift": "10:00-14:00",
           "rank": null,
           "badges": [],
           "photo_url": "https://alice-hachiouji.com/img/c/24_2.jpg?v=1786088187",
@@ -5275,7 +5106,7 @@
           "waist": 68,
           "hip": 91,
           "tagline": "♡誰もが振り返る魅惑の美脚♡",
-          "today_shift": "17:30-22:00",
+          "today_shift": "",
           "tomorrow_shift": "",
           "rank": 3,
           "badges": [
@@ -5433,7 +5264,7 @@
           "hip": 80,
           "tagline": "甘えさせるのが好きなので甘えに来てください♡",
           "today_shift": "",
-          "tomorrow_shift": "",
+          "tomorrow_shift": "16:00-19:00",
           "rank": null,
           "badges": [
             "おすすめ",
@@ -5593,8 +5424,8 @@
           "waist": 67,
           "hip": 90,
           "tagline": "笑顔がかわいい癒しの天使",
-          "today_shift": "10:00-18:00",
-          "tomorrow_shift": "",
+          "today_shift": "12:00-18:00",
+          "tomorrow_shift": "10:00-18:00",
           "rank": null,
           "badges": [
             "おすすめ",
@@ -5674,8 +5505,8 @@
           "waist": 71,
           "hip": 98,
           "tagline": "高身長！！アニメボディ！！",
-          "today_shift": "10:00-24:00",
-          "tomorrow_shift": "",
+          "today_shift": "",
+          "tomorrow_shift": "20:00-24:00",
           "rank": null,
           "badges": [
             "NEW"
