@@ -1,0 +1,76 @@
+name: Auto-Sync 3-Store Matcher & Deploy Pages
+
+on:
+  schedule:
+    # Runs every 3 hours (09:05, 12:05, 15:05, 18:05, 21:05, 00:05, 03:05, 06:05 JST)
+    - cron: '5 */3 * * *'
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages-and-matcher-sync"
+  cancel-in-progress: false
+
+jobs:
+  sync-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python
+        if: github.event_name != 'push'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch latest 3-store casts, MBTI, rankings, and schedules
+        if: github.event_name != 'push'
+        run: python scripts/sync_matcher_casts.py
+
+      - name: Commit updated cast data to main
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add matcher/casts_data.json matcher/index.html
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(matcher): auto-sync 3-store casts"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          else
+            echo "No changes to commit."
+          fi
+
+      - name: Stage public site files
+        run: |
+          mkdir -p _site
+          for item in .nojekyll robots.txt index.html calculator databook matcher passport simulator; do
+            if [ -e "$item" ]; then
+              cp -r "$item" _site/
+            fi
+          done
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '_site'
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
