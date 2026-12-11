@@ -17,7 +17,7 @@ import re
 import time
 import urllib.request
 
-REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
+REPO_ROOT = pathlib.Path(os.environ.get("SYNC_REPO_ROOT") or pathlib.Path(__file__).resolve().parent.parent)
 MATCHER_DIR = REPO_ROOT / "matcher"
 CASTS_JSON_PATH = MATCHER_DIR / "casts_data.json"
 INDEX_HTML_PATH = MATCHER_DIR / "index.html"
@@ -353,14 +353,26 @@ def infer_personality_and_mbti(cast_obj: dict, copy_text: str, mgr_comment: str,
     summary_line = ""
     src_txt = copy_text or mgr_comment
     if src_txt:
-        for ln in src_txt.splitlines():
-            ln = ln.strip()
-            if 12 <= len(ln) <= 52 and not any(x in ln for x in ("面接官", "～～", "ご予約", "お問い合わせ", "【", "×")):
+        raw_lines = [ln.strip() for ln in src_txt.splitlines() if ln.strip()]
+        for li, ln in enumerate(raw_lines):
+            if any(x in ln for x in ("面接官", "～～", "ご予約", "お問い合わせ", "【", "×")):
+                continue
+            if re.search(r"[、，のとがはをにでへもや「『（(]$", ln) and (li + 1) < len(raw_lines):
+                joined = ln.rstrip() + raw_lines[li + 1]
+                if len(joined) <= 54:
+                    ln = joined
+            if 12 <= len(ln) <= 54:
+                if re.search(r"[、，のとがはをにでへもや「『（(]$", ln):
+                    ln = ln.rstrip("、， ") + "…"
                 summary_line = ln
                 break
         if not summary_line:
             flat = re.sub(r"\s+", " ", src_txt).strip()
-            summary_line = flat[:46] + "…"
+            m_sent = re.match(r"^(.{12,48}?[。！!？?♪♡❤])", flat)
+            if m_sent:
+                summary_line = m_sent.group(1)
+            else:
+                summary_line = flat[:44].rstrip("、， ") + "…"
 
     return {
         "mbti": mbti,

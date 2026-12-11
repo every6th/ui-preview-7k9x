@@ -3,7 +3,6 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8" />
-  <meta name="robots" content="noindex, nofollow, noarchive" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>社交クエスト 〜30秒で不安ゼロ！はじめての入店体験シミュレーター〜</title>
   <meta name="description" content="入店・受付の不安を30秒で解消！指名確認・待ち時間案内・選び直し・前払いお財布ロック・感謝の名刺まで体験できる動的ドット絵RPG" />
@@ -1413,6 +1412,9 @@
       white-space: nowrap;
       flex-shrink: 0;
     }
+    .status-pill-inline.pill-busy {
+      color: #064e3b !important;
+    }
     .cast-mini-row .cast-spec {
       font-size: 8.8px !important;
       padding: 0 !important;
@@ -1573,9 +1575,10 @@
       white-space: nowrap !important;
     }
 
-    /* === FLEX-AUTO-FIT CANVAS & ZERO-OVERFLOW PATCH === */
+    /* === FLEX-AUTO-FIT CANVAS & SHORT-VIEWPORT SCROLL SAFETY PATCH === */
     .rpg-console {
-      overflow: hidden !important;
+      overflow-x: hidden !important;
+      overflow-y: auto !important;
     }
     .hud-grid {
       display: flex !important;
@@ -1757,7 +1760,7 @@
       <div class="prod-row">
         <div class="prod-grp" id="storeTabs">
           <button data-store="gotanda" class="store-tab prod-pill">🍇 五反田</button>
-          <button data-store="tachikawa" class="store-tab prod-pill">🌊 立川</button>
+          <button data-store="tachikawa" class="store-tab prod-pill">💎 立川</button>
           <button data-store="hachioji" class="store-tab prod-pill">🌸 八王子</button>
         </div>
         <div class="prod-grp">
@@ -1769,7 +1772,7 @@
       <div class="prod-row prod-row-div">
         <span style="font-size:11px;font-weight:800;color:#94a3b8;">💴 来店時間帯（30分基本料金）切替：</span>
         <div class="prod-grp" id="timeTabs">
-          <button data-band="day" class="time-pill">☀️ 朝 ¥7,000</button>
+          <button data-band="day" class="time-pill">☀️ 早割・昼 ¥7,000</button>
           <button data-band="eve" class="time-pill">🌆 夕 ¥8,000</button>
           <button data-band="night" class="time-pill active">🌙 夜 ¥9,000</button>
         </div>
@@ -1995,7 +1998,7 @@
         <!-- TAB 3: Replay / Scene Controls -->
         <div id="clearTabScene" class="clear-tab-pane hidden">
           <button type="button" id="clearReplayBtn" class="rpg-cmd primary-go span-2" style="justify-content:center;">
-            ↺ 時間帯（朝・夕・夜）や店舗を変えてもう一度体験する
+            ↺ 時間帯（昼・夕・夜）や店舗を変えてもう一度体験する
           </button>
         </div>
       </div>
@@ -2025,7 +2028,7 @@
         neon: "#e879f9",
         btnGrad: "linear-gradient(135deg, #7e22ce, #db2777)",
         prices: { day: 7000, eve: 8000, night: 9000 },
-        timeNotes: { day: "朝 OPEN〜14:59", eve: "夕 15:00〜17:59", night: "夜 18:00〜LAST" },
+        timeNotes: { day: "早割・昼 OPEN〜14:59", eve: "夕 15:00〜17:59", night: "夜 18:00〜LAST" },
         nominationFee: 2000,
         vipFee: 1000,
         simDiscount: 2000,
@@ -2041,11 +2044,11 @@
         sub: "TACHIKAWA OFFICIAL PANEL",
         emblem: "💎",
         area: "JR立川駅南口 徒歩2分",
-        accent: "#1d4ed8",
-        neon: "#60a5fa",
-        btnGrad: "linear-gradient(135deg, #1d4ed8, #0284c7)",
+        accent: "#dc2626",
+        neon: "#f87171",
+        btnGrad: "linear-gradient(135deg, #dc2626, #991b1b)",
         prices: { day: 7000, eve: 8000, night: 9000 },
-        timeNotes: { day: "朝 OPEN〜16:59", eve: "夕 17:00〜18:59", night: "夜 19:00〜LAST" },
+        timeNotes: { day: "早割・昼 OPEN〜16:59", eve: "夕 17:00〜18:59", night: "夜 19:00〜LAST" },
         nominationFee: 2000,
         vipFee: 1000,
         simDiscount: 2000,
@@ -2065,7 +2068,7 @@
         neon: "#f472b6",
         btnGrad: "linear-gradient(135deg, #be185d, #ec4899)",
         prices: { day: 7000, eve: 8000, night: 9000 },
-        timeNotes: { day: "朝 OPEN〜16:59", eve: "夕 17:00〜18:59", night: "夜 19:00〜LAST" },
+        timeNotes: { day: "早割・昼 OPEN〜16:59", eve: "夕 17:00〜18:59", night: "夜 19:00〜LAST" },
         nominationFee: 2000,
         vipFee: 1000,
         simDiscount: 2000,
@@ -2076,14 +2079,25 @@
       }
     };
 
+    function isOfficialSimProdHost() {
+      return /(?:gotanda-cinderella|tachikawa-biglove|alice-hachiouji)\.com$/i.test(window.location.hostname || "");
+    }
+
+    function getSimWebContentUrl(slug, st) {
+      if (isOfficialSimProdHost()) {
+        return slug === "calculator" ? `${st.baseUrl}/system.php` : `${st.baseUrl}/${slug}/`;
+      }
+      return `../${slug}/index.html?store=${encodeURIComponent(st.key)}`;
+    }
+
     function getStorePages(st) {
       return [
-        { key: "top",      icon: "🎁", title: "イベント・割引TOP", desc: "曜日割・HP限定割バナーはここ！", url: `${st.baseUrl}/top.php`, badge: "必見!" },
-        { key: "schedule", icon: "📅", title: "本日の出勤表",       desc: "今すぐ会える子・時間帯を確認",   url: `${st.baseUrl}/schedule.php`, badge: "LIVE" },
-        { key: "ranking",  icon: "👑", title: "人気ランキング",     desc: "初指名で迷ったらTOPランカー！",  url: `${st.baseUrl}/ranking.php`, badge: "人気" },
-        { key: "newface",  icon: "🌱", title: "新人キャスト",       desc: "入店したての初々しい子を発掘",   url: `${st.baseUrl}/new_face.php`, badge: "狙い目" },
-        { key: "cast",     icon: "👗", title: "在籍一覧・サイズ",   desc: "清楚・ギャル・スリーサイズ比較", url: `${st.baseUrl}/cast.php`, badge: "図鑑" },
-        { key: "system",   icon: "💴", title: "料金システム",       desc: "時間割・回転・VIP詳細を事前確認", url: `${st.baseUrl}/system.php`, badge: "明朗" }
+        { key: "top",        icon: "🎁", title: "イベント・割引TOP",   desc: "曜日割・HP限定割バナーはここ！",   url: `${st.baseUrl}/top.php`, badge: "必見!" },
+        { key: "schedule",   icon: "📅", title: "本日の出勤表",         desc: "今すぐ会える子・時間帯を確認",     url: `${st.baseUrl}/schedule.php`, badge: "LIVE" },
+        { key: "matcher",    icon: "💖", title: "キャスト相性診断",     desc: "7つの質問で好相性のキャスト診断",  url: getSimWebContentUrl("matcher", st), badge: "診断", sameTab: true },
+        { key: "calculator", icon: "💴", title: "料金シミュレーター",   desc: "コース・ご指名総額をその場で試算", url: getSimWebContentUrl("calculator", st), badge: "明朗", sameTab: true },
+        { key: "passport",   icon: "📱", title: "デジタル名刺ホルダー", desc: "貰った名刺をスマホで写真保管",     url: getSimWebContentUrl("passport", st), badge: "特典", sameTab: true },
+        { key: "databook",   icon: "📊", title: "店舗データ図鑑",       desc: "狙い目時間帯・在籍傾向データを公開", url: getSimWebContentUrl("databook", st), badge: "穴場", sameTab: true }
       ];
     }
 
@@ -2517,7 +2531,7 @@
       targetPrice = p.total;
 
       document.body.dataset.band = timeBand;
-      const bandTag = timeBand === "day" ? "☀️朝" : (timeBand === "eve" ? "🌆夕" : "🌙夜");
+      const bandTag = timeBand === "day" ? "☀️昼割" : (timeBand === "eve" ? "🌆夕" : "🌙夜");
       document.getElementById("vpPriceTag").textContent =
         `${bandTag}${fmtYen(p.base)}/指名+${fmtYen(st.nominationFee)}`;
 
@@ -2620,8 +2634,10 @@
         const visited = visitedHpPages.has(pg.key);
         const a = document.createElement("a");
         a.href = pg.url;
-        a.target = "_blank";
-        a.rel = "noopener noreferrer";
+        if (!pg.sameTab && !isOfficialSimProdHost()) {
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+        }
         a.className = "hp-card" + (visited ? " visited" : "");
         a.innerHTML = `
           <div class="flex items-center justify-between gap-1">
@@ -2631,7 +2647,7 @@
             </span>
           </div>
           <div style="font-size:10px;color:#cbd5e1;line-height:1.35;">${pg.desc}</div>
-          <div style="font-size:9.5px;font-weight:800;color:#93c5fd;text-align:right;">公式ページを開く ↗</div>
+          <div style="font-size:9.5px;font-weight:800;color:#93c5fd;text-align:right;">コンテンツを開く →</div>
         `;
         a.addEventListener("click", () => {
           sfx.coin();
@@ -3090,11 +3106,13 @@
             <div class="cast-portrait-wrap">
               <img src="${portSrc}" class="px-img" alt="${c.name}" />
               <div class="rank-badge">No.${c.rank}</div>
+              ${c.hasSeal ? `<div class="seal-badge" style="width:20px;height:20px;font-size:5.8px;">人気<br>注目</div>` : ""}
+              <span class="type-chip" style="font-size:7.8px;padding:0.5px 3.5px;">${c.typeLabel}</span>
             </div>
             <div class="cast-footer">
               <div class="flex items-center justify-between gap-1">
                 <span class="cast-name">${c.no} ${c.name}</span>
-                <span class="status-pill-inline ${c.statusClass}">${c.typeLabel}</span>
+                <span class="status-pill-inline ${c.statusClass}">${c.statusText}</span>
               </div>
               <div class="cast-spec ${selectedCriteria === "size" ? "spec-glow" : ""}">${c.spec}</div>
               ${waitHtml}
@@ -3119,7 +3137,7 @@
         typeWrite("🌸 判断基準：清楚系で選ぶ！", "初来店で一番安心感がある王道の清楚系（No.6 美咲・No.35 結衣）！落ち着いた優しいリードで緊張をほぐしてくれます。気になるカードをタップしよう！", false, "face_seiso");
       } else if (crit === "gyaru") {
         unlockedTags.add("ギャル推し");
-        typeWrite("✨ 判断基準：ギャル系で選ぶ！", "実はリピーター人気が超高いギャル系（No.24 莉央）！明るくてノリが良く、入室3秒で距離が縮まるので『無言で気まずくなるのが怖い人』に大正解です！", false, "face_gyaru");
+        typeWrite("✨ 判断基準：ギャル系で選ぶ！", "実はリピーター人気が超高いギャル系（No.24 莉央）！明るくてノリが良く、ご対面して3秒で距離が縮まるので『無言で気まずくなるのが怖い人』に大正解です！", false, "face_gyaru");
       } else if (crit === "size") {
         unlockedTags.add("スリーサイズ鑑定士");
         typeWrite("📏 判断基準：スリーサイズ（T/B/W/H）で選ぶ！", "名前の下の『T(身長) B(バスト・カップ) W(ウエスト) H(ヒップ)』に注目！公式HPの『在籍一覧』ページなら全キャストのサイズや特徴を事前にじっくり見比べられます！", false, "face_glamour");
@@ -3540,7 +3558,7 @@
 
       const st = STORES[currentStoreKey];
       const p = calcPriceBreakdown();
-      const bandShort = timeBand === "day" ? "☀️朝" : (timeBand === "eve" ? "🌆夕" : "🌙夜");
+      const bandShort = timeBand === "day" ? "☀️早割・昼" : (timeBand === "eve" ? "🌆夕" : "🌙夜");
       const bandNote = userPickedTimeBand
         ? `現在選択中【${bandShort}：${fmtYen(p.base)}】`
         : `🕒 現在時刻で【${bandShort}：${fmtYen(p.base)}】を自動選択中！`;
@@ -3637,7 +3655,7 @@
                 setupStage1Hotspots();
                 typeWrite(
                   "💴 不安解消②：外の看板と1円も違わない『完全前払い制』！",
-                  "30分基本料金は【朝¥7,000 / 夕¥8,000 / 夜¥9,000】（フリーなら指名料0円）！受付で決めた前払い料金から、勝手な自動延長や退店時の不明瞭な後出し請求が発生することは一切ありません。",
+                  "30分基本料金は【早割・昼¥7,000 / 夕¥8,000 / 夜¥9,000】（フリーなら指名料0円）！受付で決めた前払い料金から、勝手な自動延長や退店時の不明瞭な後出し請求が発生することは一切ありません。",
                   false, null, "💴<br>SAFE"
                 );
               }
@@ -3725,7 +3743,7 @@
               updateHUD();
               typeWrite(
                 "🛡️ 構造的にぼったくりが不可能な『完全前払い制』！",
-                "悪質店は『後払い』だから帰りに謎の料金を上乗せできますが、当店は入室前の『完全前払い制』！勝手な自動延長や強制オーダー、退店時の不明瞭な追加請求は一切ゼロ。受付でお財布をしまったらそのまま安心して遊べます！",
+                "悪質店は『後払い』だから帰りに謎の料金を上乗せできますが、当店はお席へご案内する前の『完全前払い制』！勝手な自動延長や強制オーダー、退店時の不明瞭な追加請求は一切ゼロ。受付でお財布をしまったらそのまま安心して遊べます！",
                 false, "face_staff"
               );
             }
@@ -3791,13 +3809,13 @@
 
         const c = selectedCast || CAST_LIST[0];
         const fKey = "face_" + c.id;
-        const seatLabel = isVipSeat ? "広めのVIPシート" : "店内ブース";
+        const seatLabel = isVipSeat ? "広めのVIPシート" : "通常シート";
         vpBadge.textContent = `STAGE 5/6 ｜ ${seatLabel}で対面（🔒 財布ロック中：後出し請求0円）`;
 
         renderHotspots([
           {
             fearId: "booth_safe",
-            label: "🔒 ブース内で無理な営業・追加請求なし！",
+            label: "🔒 お席で無理な営業・追加請求なし！",
             doneLabel: "安心ルール確認済！",
             left: "6%", top: "10%",
             onClick: () => {
@@ -3805,7 +3823,7 @@
               clearedFears.add("booth_safe");
               updateHUD();
               typeWrite(
-                "🔒 ブース内での裏オプション・無理な営業は一切ありません！",
+                "🔒 お席（シート）内での裏オプション・無理な営業は一切ありません！",
                 "キャストから別料金の裏オプションを持ちかけたり、無理な営業や勝手な延長をすることは店舗ルールで固く禁止されています。お財布はカバンにしまったまま安心して楽しめます！",
                 false, fKey
               );
@@ -3925,8 +3943,8 @@
       const waitMins = confirmedWaitMin > 0 ? confirmedWaitMin : 15;
       const slotTxt = confirmedSlotStr ? `${confirmedSlotStr}～のご案内まで` : "";
       vpBadge.textContent = isWaitingPattern
-        ? `STAGE 4/6 ｜ 待合ラウンジ（${slotTxt}${waitMins}分待ち）＆爪切りケア`
-        : "STAGE 4/6 ｜ 入室前の爪切り＆身だしなみケア";
+        ? `STAGE 4/6 ｜ 待合スペース（${slotTxt}${waitMins}分待ち）＆爪切りケア`
+        : "STAGE 4/6 ｜ ご案内前の爪切り＆身だしなみケア";
 
       document.getElementById("chipNail").textContent = groomNailDone ? "✂️ 爪切り：完了✨" : "✂️ 爪切り：未チェック";
       document.getElementById("chipNail").classList.toggle("done", groomNailDone);
@@ -3954,10 +3972,10 @@
 
       if (!groomNailDone && !groomWashDone) {
         typeWrite(
-          isWaitingPattern ? `【待合ラウンジ ｜ ${slotTxt}${waitMins}分待ち】` : "【入室前エチケット ｜ アメニティカウンター】",
+          isWaitingPattern ? `【待合スペース ｜ ${slotTxt}${waitMins}分待ち】` : "【ご案内前エチケット ｜ アメニティカウンター】",
           isWaitingPattern
-            ? `ご案内時間（${confirmedSlotStr || calcSlotInfo(waitMins).startStr}～）まで、仕切り付きの待合ソファでゆったり待機します。\n画面内の【✂️ 爪切り】と【🫧 マウスウォッシュ】をタップして、キャストに喜ばれる身だしなみを整えよう！`
-            : "すぐお席へご案内できます！入室前に画面内の【✂️ 爪切り】と【🫧 マウスウォッシュ】をタップして、好感度MAXの身だしなみに整えよう！",
+            ? `ご案内時間（${confirmedSlotStr || calcSlotInfo(waitMins).startStr}～）まで、待合スペースのソファでゆったり待機します。\n画面内の【✂️ 爪切り】と【🫧 マウスウォッシュ】をタップして、キャストに喜ばれる身だしなみを整えよう！`
+            : "すぐお席へご案内できます！お席へ進む前に画面内の【✂️ 爪切り】と【🫧 マウスウォッシュ】をタップして、好感度MAXの身だしなみに整えよう！",
           false, "face_staff"
         );
       }
@@ -3970,20 +3988,18 @@
           label: "⏳ 待ち時間中の過ごし方・一時外出ルールを確認",
           run: () => {
             sfx.select();
-            isWaitingPattern = true;
             focusCamera(1.22, 95, 112);
             updateHUD();
-            renderStage4Grooming();
             typeWrite(
-              "⏳ 待ち時間があるパターンの安心ルール！",
-              "① 待合ソファはパーテーション仕切り付きで他のお客さんと目線が合いにくい安心設計！スマホを見て待てばOK。\n② 30分以上待つ人気キャストの場合は、受付スタッフに声をかければ案内時間まで一時外出も可能です！",
+              "⏳ 待ち時間がある場合の安心ルール！",
+              "① 待合スペースのソファではスマホを見ながら落ち着いてお待ちいただけます（お時間になったらスタッフが順番にお声がけします！）。\n② 30分以上待つ人気キャストの場合は、受付スタッフに声をかければ案内時間まで一時外出も可能です！",
               false, "face_staff"
             );
           }
         },
         {
           primary: (groomNailDone && groomWashDone),
-          label: (groomNailDone && groomWashDone) ? `✨ 身だしなみ完璧！${isVipSeat ? "広めのVIPシート" : "ブース"}へ進む ▶` : `▶ スタッフの案内で${isVipSeat ? "広めのVIPシート" : "ブース"}へ進む`,
+          label: (groomNailDone && groomWashDone) ? `✨ 身だしなみ完璧！${isVipSeat ? "広めのVIPシート" : "お席"}へ進む ▶` : `▶ スタッフの案内で${isVipSeat ? "広めのVIPシート" : "お席"}へ進む`,
           run: () => { sfx.good(); loadStage(4); }
         }
       ].forEach(a => {
@@ -4076,7 +4092,8 @@
         `【社交クエスト 〜${st.name}編〜】\n` +
         `初来店の不安ゼロ体験RPGをクリアして称号『${titleName}』と${c.name}ちゃんの感謝の名刺を獲得！（会計：${fmtYen(p.total)}・後出し請求0円🔒）\n` +
         `#${st.hashtag} #社交クエスト`;
-      const shareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(st.baseUrl + "/top.php")}`;
+      const simShareTargetUrl = `${st.baseUrl}/simulator/`;
+      const shareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(simShareTargetUrl)}`;
       document.getElementById("xShareLink").href = shareUrl;
 
       const copyBtn = document.getElementById("copyShareBtn");
@@ -4089,7 +4106,7 @@
       copyBtn.onclick = async () => {
         sfx.select();
         try {
-          await navigator.clipboard.writeText(`${shareText}\n${st.baseUrl}/top.php`);
+          await navigator.clipboard.writeText(`${shareText}\n${simShareTargetUrl}`);
           copyBtn.textContent = "✅ コピー完了！";
           if (_copyResetTimer) clearTimeout(_copyResetTimer);
           _copyResetTimer = setTimeout(() => {
@@ -4138,10 +4155,13 @@
         if (btn.dataset.store === currentStoreKey) return;
         currentStoreKey = btn.dataset.store;
         const prevBand = timeBand;
-        if (!userPickedTimeBand) {
+        if (!userPickedTimeBand && !walletLocked) {
           setTimeBandState(getAutoTimeBand(currentStoreKey), false);
         }
         const bandChanged = timeBand !== prevBand;
+        if (!walletLocked && confirmedSlotStr) {
+          confirmedSlotStr = calcSlotInfo(confirmedWaitMin).startStr;
+        }
         if (screenMode === "walking_in") {
           clearPendingStageTimers();
           screenMode = "play";
@@ -4167,6 +4187,16 @@
 
     document.querySelectorAll(".time-pill").forEach(btn => {
       btn.addEventListener("click", () => {
+        if (walletLocked && screenMode === "play") {
+          sfx.relief();
+          typeWrite(
+            "🔒 お財布ロック中（前払い確定済み）",
+            "受付で前払い会計が完了しているため、途中から料金や時間帯が変わることは一切ありません！（クリア画面または右上の『↺』から別の時間帯をお試しいただけます）",
+            waitingNext,
+            "face_staff"
+          );
+          return;
+        }
         userPickedTimeBand = true;
         if (btn.dataset.band === timeBand) {
           sfx.select();
@@ -4175,6 +4205,9 @@
         }
         sfx.coin();
         setTimeBandState(btn.dataset.band, false);
+        if (confirmedSlotStr) {
+          confirmedSlotStr = calcSlotInfo(confirmedWaitMin).startStr;
+        }
         const flashCol = timeBand === "day" ? "#bae6fd" : (timeBand === "eve" ? "#fdba74" : "#c084fc");
         cam.flashColor = flashCol;
         cam.flashAlpha = 0.28;
@@ -4207,9 +4240,14 @@
     document.getElementById("toggleWaitModeBtn").addEventListener("click", () => {
       sfx.select();
       isWaitingPattern = !isWaitingPattern;
-      if (isWaitingPattern && confirmedWaitMin === 0) {
-        confirmedWaitMin = 15;
-        confirmedSlotStr = calcSlotInfo(15).startStr;
+      if (isWaitingPattern) {
+        if (confirmedWaitMin === 0) {
+          confirmedWaitMin = 15;
+          confirmedSlotStr = calcSlotInfo(15).startStr;
+        }
+      } else {
+        confirmedWaitMin = 0;
+        confirmedSlotStr = calcSlotInfo(0).startStr;
       }
       updateHUD();
       renderStage4Grooming();

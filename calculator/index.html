@@ -348,6 +348,157 @@
         font-size: 8.5px;
       }
     }
+    .official-gnav-strip {
+      border-top: 1px solid rgba(199, 168, 107, 0.22);
+      background: rgba(255, 255, 255, 0.94);
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .official-gnav-strip::-webkit-scrollbar {
+      display: none;
+    }
+    .official-gnav-list {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 6px 16px;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .official-gnav-list a {
+      display: block;
+      text-decoration: none;
+      text-align: center;
+      color: var(--theme-header-text);
+      white-space: nowrap;
+      padding: 3px 4px;
+      transition: opacity 0.2s;
+    }
+    .official-gnav-list a:hover {
+      opacity: 0.68;
+    }
+    .official-gnav-list a.is-current {
+      border-bottom: 2px solid var(--gold-main);
+    }
+    .official-gnav-list .en {
+      display: block;
+      font-family: var(--font-en);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      line-height: 1.1;
+    }
+    .official-gnav-list .ja {
+      display: block;
+      font-family: var(--font-mincho);
+      font-size: 9.5px;
+      color: #7d7288;
+      margin-top: 2px;
+      letter-spacing: 0.06em;
+    }
+    .card-cash-only-note {
+      margin-bottom: 10px;
+      padding: 10px 13px;
+      border-radius: 12px;
+      background: rgba(180, 40, 62, 0.06);
+      border: 1px solid rgba(180, 40, 62, 0.26);
+      color: #8f2236;
+      font-family: var(--font-mincho);
+      font-size: 12px;
+      line-height: 1.65;
+    }
+    .passport-inline-banner {
+      margin-top: 10px;
+      padding: 11px 14px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.95), var(--theme-soft-bg));
+      border: 1px dashed rgba(199, 168, 107, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .passport-inline-banner p {
+      font-family: var(--font-mincho);
+      font-size: 12px;
+      color: #5a4e67;
+      line-height: 1.6;
+      flex: 1;
+      min-width: 190px;
+    }
+    .passport-inline-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--theme-pill-grad);
+      color: #fff;
+      text-decoration: none;
+      font-family: var(--font-mincho);
+      font-size: 11.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px var(--theme-shadow);
+    }
+    .special-contents-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .special-content-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 15px 16px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(199, 168, 107, 0.48);
+      text-decoration: none;
+      color: inherit;
+      box-shadow: 0 6px 18px rgba(45, 24, 72, 0.06);
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .special-content-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--theme-main);
+    }
+    .sc-en {
+      font-family: var(--font-en);
+      font-size: 10.5px;
+      letter-spacing: 0.2em;
+      color: var(--gold-deep);
+      font-weight: 600;
+    }
+    .sc-title {
+      font-family: var(--font-mincho);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--theme-header-text);
+      line-height: 1.45;
+    }
+    .sc-desc {
+      font-size: 11.5px;
+      color: #695e75;
+      line-height: 1.6;
+    }
+    .sc-more {
+      font-family: var(--font-mincho);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--theme-main);
+      text-align: right;
+    }
+    @media (max-width: 600px) {
+      .special-contents-grid {
+        grid-template-columns: 1fr;
+      }
+    }
 
     /* =========================================================
        Official .page-hero Banner (page-title.jpg + Gold Title)
@@ -1625,14 +1776,14 @@
         </div>
       </div>
 
-      <nav class="header-nav" aria-label="店舗メニュー">
+      <nav class="header-nav" aria-label="クイックメニュー">
         <a id="nav-top" href="https://gotanda-cinderella.com/top.php" target="_blank" rel="noopener">
           <span class="en">HOME</span>
-          <span class="ja">公式トップ</span>
+          <span class="ja">ホーム</span>
         </a>
-        <a id="nav-system" href="https://gotanda-cinderella.com/system.php" target="_blank" rel="noopener">
-          <span class="en">SYSTEM</span>
-          <span class="ja">料金一覧</span>
+        <a id="nav-cast-top" href="https://gotanda-cinderella.com/cast.php" target="_blank" rel="noopener">
+          <span class="en">GIRLS LIST</span>
+          <span class="ja">在籍一覧</span>
         </a>
         <a id="nav-schedule" href="https://gotanda-cinderella.com/schedule.php" target="_blank" rel="noopener">
           <span class="en">SCHEDULE</span>
@@ -1640,6 +1791,20 @@
         </a>
       </nav>
     </div>
+    <nav class="official-gnav-strip" aria-label="公式グローバルメニュー">
+      <ul class="official-gnav-list">
+        <li><a id="gnav-top" href="https://gotanda-cinderella.com/top.php" target="_blank" rel="noopener"><span class="en">HOME</span><span class="ja">ホーム</span></a></li>
+        <li><a id="gnav-system" href="https://gotanda-cinderella.com/system.php" class="is-current" target="_blank" rel="noopener"><span class="en">SYSTEM</span><span class="ja">料金システム</span></a></li>
+        <li><a id="gnav-cast" href="https://gotanda-cinderella.com/cast.php" target="_blank" rel="noopener"><span class="en">GIRLS LIST</span><span class="ja">在籍一覧</span></a></li>
+        <li><a id="gnav-newface" href="https://gotanda-cinderella.com/new_face.php" target="_blank" rel="noopener"><span class="en">NEW FACE</span><span class="ja">新人紹介</span></a></li>
+        <li><a id="gnav-schedule" href="https://gotanda-cinderella.com/schedule.php" target="_blank" rel="noopener"><span class="en">SCHEDULE</span><span class="ja">スケジュール</span></a></li>
+        <li><a id="gnav-ranking" href="https://gotanda-cinderella.com/ranking.php" target="_blank" rel="noopener"><span class="en">RANKING</span><span class="ja">ランキング</span></a></li>
+        <li><a id="gnav-access" href="https://gotanda-cinderella.com/access.php" target="_blank" rel="noopener"><span class="en">ACCESS</span><span class="ja">アクセスマップ</span></a></li>
+        <li><a id="gnav-melmaga" href="https://gotanda-cinderella.com/melmaga.php" target="_blank" rel="noopener"><span class="en">MELMAGA</span><span class="ja">メルマガ</span></a></li>
+        <li><a id="gnav-recruit" rel="nofollow" href="https://kanto.qzin.jp/gcinderella/?v=official" target="_blank" rel="noopener"><span class="en">RECRUIT</span><span class="ja">求人情報</span></a></li>
+        <li><a id="gnav-link" href="https://gotanda-cinderella.com/link.php" target="_blank" rel="noopener"><span class="en">LINK</span><span class="ja">リンク</span></a></li>
+      </ul>
+    </nav>
   </header>
 
   <!-- Official .page-hero Banner -->
@@ -1728,13 +1893,15 @@
 
             <div class="course-card js-card-surface">
               <div class="course-body">
-                <div class="salon-sub-heading">各種オプション（任意）</div>
+                <div class="salon-sub-heading">各種オプション（任意・現金精算のみ）</div>
+                <div id="card-opt-notice"></div>
                 <div id="opt-list" class="salon-list"></div>
                 <div id="tachikawa-set-banner"></div>
 
                 <div class="salon-sub-divider"></div>
                 <div class="salon-sub-heading">名刺持参特典（現金精算時のみ）</div>
                 <div id="members-wrap" class="salon-list"></div>
+                <div id="passport-promo-wrap"></div>
               </div>
             </div>
 
@@ -1768,6 +1935,18 @@
                 <div id="pay-list" class="salon-list"></div>
               </div>
             </div>
+          </section>
+
+          <!-- 6. Official Special Web Contents Cross-Links -->
+          <section class="section-block">
+            <div class="section-title">
+              <div class="section-title-damask js-damask-bg"></div>
+              <div class="title-inner">
+                <h2>WEB CONTENTS</h2>
+                <div class="jp-title"><span>公式スペシャルコンテンツ</span></div>
+              </div>
+            </div>
+            <div id="special-contents-grid" class="special-contents-grid"></div>
           </section>
 
         </div>
@@ -1847,12 +2026,18 @@
         <img id="ftr-logo" alt="店舗ロゴ" />
       </div>
       <nav class="footer-nav" aria-label="フッターナビゲーション">
-        <a id="ftr-top" href="https://gotanda-cinderella.com/top.php" target="_blank" rel="noopener">公式ホーム</a>
+        <a id="ftr-top" href="https://gotanda-cinderella.com/top.php" target="_blank" rel="noopener">ホーム</a>
         <a id="ftr-system" href="https://gotanda-cinderella.com/system.php" target="_blank" rel="noopener">料金システム</a>
-        <a id="ftr-schedule" href="https://gotanda-cinderella.com/schedule.php" target="_blank" rel="noopener">本日の出勤</a>
         <a id="ftr-cast" href="https://gotanda-cinderella.com/cast.php" target="_blank" rel="noopener">在籍一覧</a>
+        <a id="ftr-newface" href="https://gotanda-cinderella.com/new_face.php" target="_blank" rel="noopener">新人紹介</a>
+        <a id="ftr-schedule" href="https://gotanda-cinderella.com/schedule.php" target="_blank" rel="noopener">スケジュール</a>
+        <a id="ftr-ranking" href="https://gotanda-cinderella.com/ranking.php" target="_blank" rel="noopener">ランキング</a>
         <a id="ftr-access" href="https://gotanda-cinderella.com/access.php" target="_blank" rel="noopener">アクセスマップ</a>
+        <a id="ftr-melmaga" href="https://gotanda-cinderella.com/melmaga.php" target="_blank" rel="noopener">メルマガ</a>
+        <a id="ftr-recruit" rel="nofollow" href="https://kanto.qzin.jp/gcinderella/?v=official" target="_blank" rel="noopener">求人情報</a>
+        <a id="ftr-link" href="https://gotanda-cinderella.com/link.php" target="_blank" rel="noopener">リンク</a>
       </nav>
+      <nav id="ftr-special-nav" class="footer-nav" aria-label="スペシャルコンテンツ" style="margin-top:-6px;"></nav>
       <a id="ftr-tel" href="tel:03-5791-5400" class="footer-tel">TEL.03-5791-5400</a>
       <p class="footer-age-note">※18歳未満（高校生を含む）の方のご利用・閲覧は固くお断りいたします。</p>
     </div>
@@ -1871,6 +2056,7 @@
         tel: '03-5791-5400',
         baseUrl: 'https://gotanda-cinderella.com',
         lineUrl: 'https://backend.listy2026.com/a/fHlW_TTf',
+        recruitUrl: 'https://kanto.qzin.jp/gcinderella/?v=official',
         logo: HP_ASSETS.logo_gotanda,
         heroImg: HP_ASSETS.hero_gotanda,
         cards: 'VISA / MASTER / JCB / AMEX / Diners Club',
@@ -1878,7 +2064,7 @@
         extM2mOnly: true,
         hasVipExtSetDiscount: false,
         timeBands: [
-          { idx: 0, range: 'OPEN〜14:59', caption: '朝の部', startH: 10, endH: 15 },
+          { idx: 0, range: 'OPEN〜14:59', caption: '早割・昼の部', startH: 10, endH: 15 },
           { idx: 1, range: '15:00〜17:59', caption: '夕方の部', startH: 15, endH: 18 },
           { idx: 2, range: '18:00〜LAST', caption: '夜の部', startH: 18, endH: 24 }
         ],
@@ -1929,6 +2115,7 @@
         tel: '042-521-6226',
         baseUrl: 'https://tachikawa-biglove.com',
         lineUrl: 'https://backend.listy2026.com/a/i3Ci7R82',
+        recruitUrl: 'https://kanto.qzin.jp/tbiglove/?v=official',
         logo: HP_ASSETS.logo_tachikawa,
         heroImg: HP_ASSETS.hero_tachikawa,
         cards: 'VISA / MASTER',
@@ -1936,7 +2123,7 @@
         extM2mOnly: false,
         hasVipExtSetDiscount: true,
         timeBands: [
-          { idx: 0, range: 'OPEN〜16:59', caption: '朝の部', startH: 10, endH: 17 },
+          { idx: 0, range: 'OPEN〜16:59', caption: '早割・昼の部', startH: 10, endH: 17 },
           { idx: 1, range: '17:00〜18:59', caption: '夕方の部', startH: 17, endH: 19 },
           { idx: 2, range: '19:00〜LAST', caption: '夜の部', startH: 19, endH: 24 }
         ],
@@ -1979,6 +2166,7 @@
         tel: '042-628-7015',
         baseUrl: 'https://alice-hachiouji.com',
         lineUrl: 'https://backend.listy2026.com/e/5mRhRxQIKu86',
+        recruitUrl: 'https://kanto.qzin.jp/alicehoj/?v=official',
         logo: HP_ASSETS.logo_hachioji,
         heroImg: HP_ASSETS.hero_hachioji,
         cards: 'VISA / MASTER / JCB / AMEX / Diners Club',
@@ -1986,7 +2174,7 @@
         extM2mOnly: true,
         hasVipExtSetDiscount: false,
         timeBands: [
-          { idx: 0, range: 'OPEN〜16:59', caption: '朝の部', startH: 10, endH: 17 },
+          { idx: 0, range: 'OPEN〜16:59', caption: '早割・昼の部', startH: 10, endH: 17 },
           { idx: 1, range: '17:00〜18:59', caption: '夕方の部', startH: 17, endH: 19 },
           { idx: 2, range: '19:00〜LAST', caption: '夜の部', startH: 19, endH: 24 }
         ],
@@ -2113,8 +2301,22 @@
         state.optExt = false;
       }
       if (state.payMethod === 'card') {
+        state.optVip = false;
+        state.optExt = false;
+        state.optRedBlock = false;
         state.membersDisc = false;
       }
+    }
+
+    function isOfficialProdHost() {
+      return /(?:gotanda-cinderella|tachikawa-biglove|alice-hachiouji)\.com$/i.test(window.location.hostname || '');
+    }
+
+    function getWebContentUrl(slug, st) {
+      if (isOfficialProdHost()) {
+        return slug === 'calculator' ? (st.baseUrl + '/system.php') : (st.baseUrl + '/' + slug + '/');
+      }
+      return '../' + slug + '/index.html?store=' + encodeURIComponent(st.id);
     }
 
     function switchStore(storeId) {
@@ -2165,6 +2367,7 @@
     }
 
     function toggleOption(key) {
+      if (state.payMethod === 'card') return;
       const st = STORES[state.storeId];
       const course = getCurrentCourse(st);
       if (key === 'vip') {
@@ -2176,7 +2379,6 @@
         if (state.nomCount > 0) return;
         state.optRedBlock = !state.optRedBlock;
       } else if (key === 'members') {
-        if (state.payMethod === 'card') return;
         state.membersDisc = !state.membersDisc;
       }
       renderAll();
@@ -2185,6 +2387,9 @@
     function selectPayMethod(method) {
       state.payMethod = method;
       if (method === 'card') {
+        state.optVip = false;
+        state.optExt = false;
+        state.optRedBlock = false;
         state.membersDisc = false;
       }
       renderAll();
@@ -2213,13 +2418,14 @@
       const basePrice = course.prices[state.timeBandIdx];
       const nomPrice = state.nomCount * course.nomUnit;
       const specialPrice = state.specialCount * 1000;
-      const vipPrice = state.optVip ? getVipFee(course.mins) : 0;
-      const extPrice = state.optExt ? st.extPrice : 0;
-      const redPrice = state.optRedBlock ? 1000 : 0;
+      const isCash = state.payMethod === 'cash';
+      const vipPrice = (isCash && state.optVip) ? getVipFee(course.mins) : 0;
+      const extPrice = (isCash && state.optExt) ? st.extPrice : 0;
+      const redPrice = (isCash && state.optRedBlock) ? 1000 : 0;
 
       let discountName = '';
       let discountAmount = 0;
-      if (state.payMethod === 'cash') {
+      if (isCash) {
         if (state.membersDisc) {
           discountName = 'メンバーズ割（名刺持参）';
           discountAmount = 1000;
@@ -2239,7 +2445,7 @@
         items.push({ name: 'フリー入場（ご指名なし）', val: 0, isDiscount: false });
       } else {
         const unitNote = course.maxGirls > 1 ? ' × ' + state.nomCount + '名' : '';
-        items.push({ name: '本指名料' + unitNote, val: nomPrice, isDiscount: false });
+        items.push({ name: 'ご指名料（本指名・パネル指名）' + unitNote, val: nomPrice, isDiscount: false });
       }
       if (specialPrice > 0) {
         const spNote = course.maxGirls > 1 ? ' × ' + state.specialCount + '名' : '';
@@ -2275,10 +2481,22 @@
       document.getElementById('hdr-tel').textContent = st.tel;
       document.getElementById('hdr-tel').href = 'tel:' + st.tel;
 
-      document.getElementById('hdr-home-link').href = st.baseUrl + '/top.php';
-      document.getElementById('nav-top').href = st.baseUrl + '/top.php';
-      document.getElementById('nav-system').href = st.baseUrl + '/system.php';
-      document.getElementById('nav-schedule').href = st.baseUrl + '/schedule.php';
+      const setHref = (id, url) => { const el = document.getElementById(id); if (el) el.href = url; };
+      setHref('hdr-home-link', st.baseUrl + '/top.php');
+      setHref('nav-top', st.baseUrl + '/top.php');
+      setHref('nav-cast-top', st.baseUrl + '/cast.php');
+      setHref('nav-schedule', st.baseUrl + '/schedule.php');
+
+      setHref('gnav-top', st.baseUrl + '/top.php');
+      setHref('gnav-system', st.baseUrl + '/system.php');
+      setHref('gnav-cast', st.baseUrl + '/cast.php');
+      setHref('gnav-newface', st.baseUrl + '/new_face.php');
+      setHref('gnav-schedule', st.baseUrl + '/schedule.php');
+      setHref('gnav-ranking', st.baseUrl + '/ranking.php');
+      setHref('gnav-access', st.baseUrl + '/access.php');
+      setHref('gnav-melmaga', st.baseUrl + '/melmaga.php');
+      setHref('gnav-recruit', st.recruitUrl);
+      setHref('gnav-link', st.baseUrl + '/link.php');
 
       document.getElementById('page-hero').style.backgroundImage = 'url("' + st.heroImg + '")';
       document.getElementById('hero-subtitle').textContent = st.name + ' 料金お見積り';
@@ -2296,13 +2514,53 @@
 
       document.getElementById('btn-schedule').href = st.baseUrl + '/schedule.php';
 
-      document.getElementById('ftr-top').href = st.baseUrl + '/top.php';
-      document.getElementById('ftr-system').href = st.baseUrl + '/system.php';
-      document.getElementById('ftr-schedule').href = st.baseUrl + '/schedule.php';
-      document.getElementById('ftr-cast').href = st.baseUrl + '/cast.php';
-      document.getElementById('ftr-access').href = st.baseUrl + '/access.php';
+      setHref('ftr-top', st.baseUrl + '/top.php');
+      setHref('ftr-system', st.baseUrl + '/system.php');
+      setHref('ftr-cast', st.baseUrl + '/cast.php');
+      setHref('ftr-newface', st.baseUrl + '/new_face.php');
+      setHref('ftr-schedule', st.baseUrl + '/schedule.php');
+      setHref('ftr-ranking', st.baseUrl + '/ranking.php');
+      setHref('ftr-access', st.baseUrl + '/access.php');
+      setHref('ftr-melmaga', st.baseUrl + '/melmaga.php');
+      setHref('ftr-recruit', st.recruitUrl);
+      setHref('ftr-link', st.baseUrl + '/link.php');
       document.getElementById('ftr-tel').href = 'tel:' + st.tel;
       document.getElementById('ftr-tel').textContent = 'TEL.' + st.tel;
+
+      const passportUrl = getWebContentUrl('passport', st);
+      const matcherUrl = getWebContentUrl('matcher', st);
+      const simulatorUrl = getWebContentUrl('simulator', st);
+      const databookUrl = getWebContentUrl('databook', st);
+
+      const ftrSpecialEl = document.getElementById('ftr-special-nav');
+      if (ftrSpecialEl) {
+        ftrSpecialEl.innerHTML =
+          '<a href="' + matcherUrl + '">キャスト相性診断</a>' +
+          '<a href="' + simulatorUrl + '">来店体験シミュレーター</a>' +
+          '<a href="' + passportUrl + '">デジタル名刺ホルダー</a>' +
+          '<a href="' + databookUrl + '">店舗データ図鑑</a>';
+      }
+
+      const scGridEl = document.getElementById('special-contents-grid');
+      if (scGridEl) {
+        scGridEl.innerHTML =
+          '<a class="special-content-card" href="' + matcherUrl + '">' +
+            '<div><span class="sc-en">COMPATIBILITY</span><div class="sc-title">キャスト相性診断コンシェルジュ</div><p class="sc-desc">7つの質問にお答えいただくと、MBTI・スタイルから好相性のキャストをご案内します。</p></div>' +
+            '<span class="sc-more">相性診断を試す →</span>' +
+          '</a>' +
+          '<a class="special-content-card" href="' + simulatorUrl + '">' +
+            '<div><span class="sc-en">FIRST VISIT GUIDE</span><div class="sc-title">はじめての来店体験シミュレーター</div><p class="sc-desc">入店から受付パネル指名・完全前払い会計・お席のご案内までを30秒で疑似体験できます。</p></div>' +
+            '<span class="sc-more">来店体験を始める →</span>' +
+          '</a>' +
+          '<a class="special-content-card" href="' + passportUrl + '">' +
+            '<div><span class="sc-en">CARD HOLDER</span><div class="sc-title">デジタル名刺ホルダー</div><p class="sc-desc">お帰りの際にお渡しする名刺をカメラで撮影し、合言葉とPINで大切に保管いただけます。</p></div>' +
+            '<span class="sc-more">名刺ホルダーを開く →</span>' +
+          '</a>' +
+          '<a class="special-content-card" href="' + databookUrl + '">' +
+            '<div><span class="sc-en">SALON DATA BOOK</span><div class="sc-title">数字で見る店舗データ図鑑</div><p class="sc-desc">待ち時間少なくご案内しやすい狙い目時間帯・曜日や、在籍キャスト傾向を公開しています。</p></div>' +
+            '<span class="sc-more">データ図鑑を見る →</span>' +
+          '</a>';
+      }
 
       /* 2. Time Zone Buttons */
       document.getElementById('tz-auto-badge').textContent = state.timeManual
@@ -2369,8 +2627,8 @@
           '<div class="choice-left">' +
             '<span class="salon-radio"></span>' +
             '<div class="choice-text">' +
-              '<div class="choice-title">本指名（お気に入りのキャストをご指名）</div>' +
-              '<div class="choice-desc">' + course.mins + '分コース ご指名料</div>' +
+              '<div class="choice-title">ご指名あり（本指名・受付パネル写真指名）</div>' +
+              '<div class="choice-desc">' + course.mins + '分コース ご指名料（初来店で受付パネルから選ばれる場合も同額）</div>' +
             '</div>' +
           '</div>' +
           '<span class="choice-price">+' + yen(course.nomUnit) + '</span>' +
@@ -2380,7 +2638,7 @@
           const isSel = state.nomCount === n ? 'selected' : '';
           const title = n === 0
             ? 'すべてフリー入場（ご指名なし）'
-            : (n === course.maxGirls ? '全員ご指名（' + n + '名すべて本指名）' : n + '名のみ本指名（残り' + (course.maxGirls - n) + '名はフリー）');
+            : (n === course.maxGirls ? '全員ご指名（' + n + '名すべて本指名・パネル指名）' : n + '名ご指名（本指名・パネル指名 ／ 残り' + (course.maxGirls - n) + '名はフリー）');
           const desc = n === 0
             ? 'ご指名料なしでお楽しみいただけます'
             : '1名につき +' + yen(course.nomUnit) + ' × ' + n + '名分';
@@ -2405,7 +2663,7 @@
         const disabled = state.nomCount === 0 ? 'disabled' : '';
         const selected = state.specialCount === 1 ? 'selected' : '';
         const subNote = state.nomCount === 0
-          ? '※「本指名」を選択すると追加できます（特別指名マークのあるキャスト対象）'
+          ? '※「ご指名あり」を選択すると追加できます（特別指名マークのあるキャスト対象）'
           : '在籍一覧に「特別指名」マークがある人気キャストをご指名の場合に選択してください';
         spWrap.innerHTML = '<button type="button" class="salon-choice-row ' + selected + ' ' + disabled + '" onclick="toggleSpecialNom(1)">' +
           '<div class="choice-left">' +
@@ -2450,18 +2708,27 @@
         }
       }
 
-      /* 5. Options & Members Discount */
+      /* 5. Options & Members Discount (Cash-Only Rule) */
+      const cardOnlyDisabled = state.payMethod === 'card';
       const vipFee = getVipFee(course.mins);
-      const extDisabled = st.extM2mOnly && !course.isM2m;
-      const redDisabled = state.nomCount > 0;
+      const vipDisabled = cardOnlyDisabled;
+      const extDisabled = cardOnlyDisabled || (st.extM2mOnly && !course.isM2m);
+      const redDisabled = cardOnlyDisabled || (state.nomCount > 0);
+
+      const cardOptNoticeEl = document.getElementById('card-opt-notice');
+      if (cardOptNoticeEl) {
+        cardOptNoticeEl.innerHTML = cardOnlyDisabled
+          ? '<div class="card-cash-only-note">※各種オプションおよび割引特典は<strong>現金精算のみ</strong>ご利用いただけます（クレジットカード精算時はコース基本料金・ご指名料のみ対応）。</div>'
+          : '';
+      }
 
       let optHtml = '';
-      optHtml += '<button type="button" class="salon-choice-row ' + (state.optVip ? 'selected' : '') + '" onclick="toggleOption(\'vip\')">' +
+      optHtml += '<button type="button" class="salon-choice-row ' + (state.optVip ? 'selected' : '') + ' ' + (vipDisabled ? 'disabled' : '') + '" onclick="toggleOption(\'vip\')">' +
         '<div class="choice-left">' +
           '<span class="salon-check">' + (state.optVip ? '✓' : '') + '</span>' +
           '<div class="choice-text">' +
             '<div class="choice-title">V.I.P シート（特別席ご利用）</div>' +
-            '<div class="choice-desc">ゆったり寛げる特別ブースへのご案内（30分 ¥1,000 ／ 45分 ¥1,500 ／ 60分 ¥2,000）</div>' +
+            '<div class="choice-desc">' + (cardOnlyDisabled ? '※現金精算時のみご利用いただけるオプションです' : 'ゆったり寛げる特別シートへのご案内（30分 ¥1,000 ／ 45分 ¥1,500 ／ 60分 ¥2,000）') + '</div>' +
           '</div>' +
         '</div>' +
         '<span class="choice-price">+' + yen(vipFee) + '</span>' +
@@ -2470,11 +2737,13 @@
       const extTag = st.extM2mOnly
         ? '<span class="inline-tag">マンツーマン限定</span>'
         : '<span class="inline-tag">VIP同時利用で500円OFF</span>';
-      const extDesc = extDisabled
-        ? '※' + st.name + 'の5分延長特別価格（+¥500）はマンツーマンコース限定です'
-        : (st.hasVipExtSetDiscount
-            ? 'お時間を5分プラス（立川店特典：V.I.Pシートと同時選択でセット割 -¥500）'
-            : 'マンツーマンコース限定のワンコイン5分延長オプション');
+      const extDesc = cardOnlyDisabled
+        ? '※現金精算時のみご利用いただけるオプションです'
+        : ((st.extM2mOnly && !course.isM2m)
+            ? '※' + st.name + 'の5分延長特別価格（+¥500）はマンツーマンコース限定です'
+            : (st.hasVipExtSetDiscount
+                ? 'お時間を5分プラス（立川店特典：V.I.Pシートと同時選択でセット割 -¥500）'
+                : 'マンツーマンコース限定のワンコイン5分延長オプション'));
 
       optHtml += '<button type="button" class="salon-choice-row ' + (state.optExt ? 'selected' : '') + ' ' + (extDisabled ? 'disabled' : '') + '" onclick="toggleOption(\'ext\')">' +
         '<div class="choice-left">' +
@@ -2487,12 +2756,16 @@
         '<span class="choice-price">+' + yen(st.extPrice) + '</span>' +
       '</button>';
 
+      const redDesc = cardOnlyDisabled
+        ? '※現金精算時のみご利用いただけるオプションです'
+        : (state.nomCount > 0 ? '※フリー入場時のみご利用いただけるオプションです' : 'フリーご案内時に生理中のキャストを確実に回避いたします');
+
       optHtml += '<button type="button" class="salon-choice-row ' + (state.optRedBlock ? 'selected' : '') + ' ' + (redDisabled ? 'disabled' : '') + '" onclick="toggleOption(\'red\')">' +
         '<div class="choice-left">' +
           '<span class="salon-check">' + (state.optRedBlock ? '✓' : '') + '</span>' +
           '<div class="choice-text">' +
             '<div class="choice-title">Red Block（生理キャスト回避） <span class="inline-tag">フリー限定</span></div>' +
-            '<div class="choice-desc">' + (redDisabled ? '※フリー入場時のみご利用いただけるオプションです' : 'フリーご案内時に生理中のキャストを確実に回避いたします') + '</div>' +
+            '<div class="choice-desc">' + redDesc + '</div>' +
           '</div>' +
         '</div>' +
         '<span class="choice-price">+¥1,000</span>' +
@@ -2501,7 +2774,7 @@
       document.getElementById('opt-list').innerHTML = optHtml;
 
       const setBanner = document.getElementById('tachikawa-set-banner');
-      if (st.hasVipExtSetDiscount && state.optVip && state.optExt) {
+      if (!cardOnlyDisabled && st.hasVipExtSetDiscount && state.optVip && state.optExt) {
         setBanner.innerHTML = state.membersDisc
           ? '<div class="set-discount-note">✦ 割引併用不可のため、割引額の大きい「メンバーズ割（-¥1,000）」を優先適用しています。</div>'
           : '<div class="set-discount-note">✦ 立川ビッグラブ特典「VIPシート＋5分延長セット割（-¥500）」が自動適用されています。</div>';
@@ -2510,7 +2783,7 @@
       }
 
       /* Members Discount (ONLY discount on calculator) */
-      const memDisabled = state.payMethod === 'card';
+      const memDisabled = cardOnlyDisabled;
       document.getElementById('members-wrap').innerHTML = '<button type="button" class="salon-choice-row ' + (state.membersDisc ? 'selected' : '') + ' ' + (memDisabled ? 'disabled' : '') + '" onclick="toggleOption(\'members\')">' +
         '<div class="choice-left">' +
           '<span class="salon-check">' + (state.membersDisc ? '✓' : '') + '</span>' +
@@ -2522,6 +2795,15 @@
         '<span class="choice-price discount-val">-¥1,000</span>' +
       '</button>';
 
+      const passPromoEl = document.getElementById('passport-promo-wrap');
+      if (passPromoEl) {
+        passPromoEl.innerHTML =
+          '<div class="passport-inline-banner">' +
+            '<p>お受け取りになった名刺は<strong>公式デジタル名刺ホルダー</strong>でスマホに写真保管いただけます。</p>' +
+            '<a class="passport-inline-link" href="' + passportUrl + '">デジタル名刺ホルダーを開く →</a>' +
+          '</div>';
+      }
+
       /* 6. Payment Method */
       document.getElementById('pay-list').innerHTML =
         '<button type="button" class="salon-choice-row ' + (state.payMethod === 'cash' ? 'selected' : '') + '" onclick="selectPayMethod(\'cash\')">' +
@@ -2529,20 +2811,20 @@
             '<span class="salon-radio"></span>' +
             '<div class="choice-text">' +
               '<div class="choice-title">現金（キャッシュ精算）</div>' +
-              '<div class="choice-desc">メンバーズ割・公式HPイベント割引をご利用いただけます</div>' +
+              '<div class="choice-desc">各種オプション・メンバーズ割・公式HPイベント割引をすべてご利用いただけます</div>' +
             '</div>' +
           '</div>' +
-          '<span class="choice-price" style="font-size:16px;">割引対象</span>' +
+          '<span class="choice-price" style="font-size:15px;">OP・割引対応</span>' +
         '</button>' +
         '<button type="button" class="salon-choice-row ' + (state.payMethod === 'card' ? 'selected' : '') + '" onclick="selectPayMethod(\'card\')">' +
           '<div class="choice-left">' +
             '<span class="salon-radio"></span>' +
             '<div class="choice-text">' +
               '<div class="choice-title">クレジットカード精算 <span class="inline-tag">決済手数料 無料</span></div>' +
-              '<div class="choice-desc">対応ブランド：' + st.cards + '（※各種割引は現金のみ対象）</div>' +
+              '<div class="choice-desc">対応ブランド：' + st.cards + '（※コース基本料金・ご指名料のみ／オプション・割引は現金限定）</div>' +
             '</div>' +
           '</div>' +
-          '<span class="choice-price" style="font-size:16px;">手数料 ¥0</span>' +
+          '<span class="choice-price" style="font-size:15px;">手数料 ¥0</span>' +
         '</button>';
 
       /* 7. Render Estimate Bill & Mobile Sticky Bar */
@@ -2550,7 +2832,7 @@
       document.getElementById('est-total-val').textContent = yen(est.total);
       document.getElementById('sp-total-amount').textContent = yen(est.total);
 
-      const nomSummary = state.nomCount === 0 ? 'フリー' : '本指名' + (course.maxGirls > 1 ? state.nomCount + '名' : '');
+      const nomSummary = state.nomCount === 0 ? 'フリー' : 'ご指名' + (course.maxGirls > 1 ? state.nomCount + '名' : '');
       document.getElementById('est-summary-tags').textContent =
         est.course.name + ' ／ ' + nomSummary + ' ／ ' + (state.payMethod === 'cash' ? '現金精算' : 'カード精算');
       document.getElementById('sp-total-meta').textContent =

@@ -302,6 +302,44 @@
       .page-hero-lead { font-size: 11.5px; letter-spacing: 0.04em; line-height: 1.65; }
       .page-hero-line { width: 120px; margin-top: 15px; }
     }
+    .official-gnav-strip {
+      border-top: 1px solid rgba(199, 168, 107, 0.22);
+      background: rgba(255, 255, 255, 0.94);
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .official-gnav-strip::-webkit-scrollbar { display: none; }
+    .official-gnav-list {
+      max-width: 1120px; margin: 0 auto; padding: 6px 16px; list-style: none;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    }
+    .official-gnav-list a {
+      display: block; text-decoration: none; text-align: center;
+      color: var(--theme-header-text); white-space: nowrap; padding: 3px 4px;
+    }
+    .official-gnav-list .en {
+      display: block; font-family: var(--font-en); font-size: 11.5px;
+      font-weight: 600; letter-spacing: 0.12em; line-height: 1.1;
+    }
+    .official-gnav-list .ja {
+      display: block; font-family: var(--font-mincho); font-size: 9.5px;
+      color: #7d7288; margin-top: 2px; letter-spacing: 0.06em;
+    }
+    .special-contents-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 18px;
+    }
+    .special-content-card {
+      display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+      padding: 15px 16px; border-radius: 16px; background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(199, 168, 107, 0.48); text-decoration: none; color: inherit;
+      box-shadow: 0 6px 18px rgba(45, 24, 72, 0.06);
+    }
+    .sc-en { font-family: var(--font-en); font-size: 10.5px; letter-spacing: 0.2em; color: var(--gold-deep); font-weight: 600; }
+    .sc-title { font-family: var(--font-mincho); font-size: 14px; font-weight: 700; color: var(--theme-header-text); }
+    .sc-desc { font-size: 11.5px; color: #695e75; line-height: 1.6; margin: 0; }
+    .sc-more { font-family: var(--font-mincho); font-size: 11.5px; font-weight: 600; color: var(--theme-main); text-align: right; }
+    @media (max-width: 600px) { .special-contents-grid { grid-template-columns: 1fr; } }
 
     /* =========================================================
        Main Content Wallpaper & Layout
@@ -1116,6 +1154,20 @@
         </a>
       </nav>
     </div>
+    <nav class="official-gnav-strip" aria-label="公式グローバルメニュー">
+      <ul class="official-gnav-list">
+        <li><a id="gnav-top" href="https://gotanda-cinderella.com/top.php" target="_blank" rel="noopener"><span class="en">HOME</span><span class="ja">ホーム</span></a></li>
+        <li><a id="gnav-system" href="https://gotanda-cinderella.com/system.php" target="_blank" rel="noopener"><span class="en">SYSTEM</span><span class="ja">料金システム</span></a></li>
+        <li><a id="gnav-cast" href="https://gotanda-cinderella.com/cast.php" target="_blank" rel="noopener"><span class="en">GIRLS LIST</span><span class="ja">在籍一覧</span></a></li>
+        <li><a id="gnav-newface" href="https://gotanda-cinderella.com/new_face.php" target="_blank" rel="noopener"><span class="en">NEW FACE</span><span class="ja">新人紹介</span></a></li>
+        <li><a id="gnav-schedule" href="https://gotanda-cinderella.com/schedule.php" target="_blank" rel="noopener"><span class="en">SCHEDULE</span><span class="ja">スケジュール</span></a></li>
+        <li><a id="gnav-ranking" href="https://gotanda-cinderella.com/ranking.php" target="_blank" rel="noopener"><span class="en">RANKING</span><span class="ja">ランキング</span></a></li>
+        <li><a id="gnav-access" href="https://gotanda-cinderella.com/access.php" target="_blank" rel="noopener"><span class="en">ACCESS</span><span class="ja">アクセスマップ</span></a></li>
+        <li><a id="gnav-melmaga" href="https://gotanda-cinderella.com/melmaga.php" target="_blank" rel="noopener"><span class="en">MELMAGA</span><span class="ja">メルマガ</span></a></li>
+        <li><a id="gnav-recruit" rel="nofollow" href="https://kanto.qzin.jp/gcinderella/?v=official" target="_blank" rel="noopener"><span class="en">RECRUIT</span><span class="ja">求人情報</span></a></li>
+        <li><a id="gnav-link" href="https://gotanda-cinderella.com/link.php" target="_blank" rel="noopener"><span class="en">LINK</span><span class="ja">リンク</span></a></li>
+      </ul>
+    </nav>
   </header>
 
   <!-- Official .page-hero Banner -->
@@ -1306,7 +1358,7 @@
               <div class="course-head">
                 <span class="course-en">NOMINATION &amp; TIME TIER</span>
                 <h3>ご指名スタイル＆時間帯別の実測シェア</h3>
-                <p class="course-head-sub">フリー・店頭パネル指名・本指名と朝夕夜の構成比</p>
+                <p class="course-head-sub">フリー・店頭パネル指名・本指名と昼夕夜の構成比</p>
               </div>
               <div class="course-body">
                 <div>
@@ -1314,7 +1366,7 @@
                   <div id="nom-ribbon" class="stacked-ribbon"></div>
                   <div id="nom-legend" class="tier-legend-3"></div>
 
-                  <div class="sub-kicker">朝の部 ／ 夕方の部 ／ 夜の部の実測ご来店シェア</div>
+                  <div class="sub-kicker">早割・昼の部 ／ 夕方の部 ／ 夜の部の実測ご来店シェア</div>
                   <div id="tier-ribbon" class="stacked-ribbon"></div>
                   <div id="tier-legend" class="tier-legend-3" style="margin-bottom:0;"></div>
                 </div>
@@ -1355,11 +1407,12 @@
               <img id="ico-line-main" alt="" />
               <span>公式LINE</span>
             </a>
-            <a id="btn-tel" href="tel:03-5791-5400" target="_blank" rel="noopener" class="salon-btn salon-btn-tel">
+            <a id="btn-tel" href="tel:03-5791-5400" class="salon-btn salon-btn-tel">
               <img id="ico-tel-main" alt="" />
               <span id="btn-tel-label">Tel: 03-5791-5400</span>
             </a>
           </div>
+          <div id="special-contents-grid" class="special-contents-grid"></div>
         </section>
 
       </div>
@@ -1388,12 +1441,18 @@
         <img id="ftr-logo" alt="店舗ロゴ" />
       </div>
       <nav class="footer-nav" aria-label="フッターナビゲーション">
-        <a id="ftr-top" href="https://gotanda-cinderella.com/top.php" target="_blank" rel="noopener">公式ホーム</a>
+        <a id="ftr-top" href="https://gotanda-cinderella.com/top.php" target="_blank" rel="noopener">ホーム</a>
         <a id="ftr-system" href="https://gotanda-cinderella.com/system.php" target="_blank" rel="noopener">料金システム</a>
-        <a id="ftr-schedule" href="https://gotanda-cinderella.com/schedule.php" target="_blank" rel="noopener">本日の出勤</a>
         <a id="ftr-cast" href="https://gotanda-cinderella.com/cast.php" target="_blank" rel="noopener">在籍一覧</a>
+        <a id="ftr-newface" href="https://gotanda-cinderella.com/new_face.php" target="_blank" rel="noopener">新人紹介</a>
+        <a id="ftr-schedule" href="https://gotanda-cinderella.com/schedule.php" target="_blank" rel="noopener">スケジュール</a>
+        <a id="ftr-ranking" href="https://gotanda-cinderella.com/ranking.php" target="_blank" rel="noopener">ランキング</a>
         <a id="ftr-access" href="https://gotanda-cinderella.com/access.php" target="_blank" rel="noopener">アクセスマップ</a>
+        <a id="ftr-melmaga" href="https://gotanda-cinderella.com/melmaga.php" target="_blank" rel="noopener">メルマガ</a>
+        <a id="ftr-recruit" rel="nofollow" href="https://kanto.qzin.jp/gcinderella/?v=official" target="_blank" rel="noopener">求人情報</a>
+        <a id="ftr-link" href="https://gotanda-cinderella.com/link.php" target="_blank" rel="noopener">リンク</a>
       </nav>
+      <nav id="ftr-special-nav" class="footer-nav" aria-label="スペシャルコンテンツ" style="margin-top:-6px;"></nav>
       <a id="ftr-tel" href="tel:03-5791-5400" class="footer-tel">TEL.03-5791-5400</a>
       <p class="footer-age-note">※18歳未満（高校生を含む）の方のご利用・閲覧は固くお断りいたします。</p>
     </div>
@@ -1522,20 +1581,20 @@
           { name: '本指名', sub: 'お目当てご指名', pct: 12.7 }
         ],
         tiers: [
-          { name: '朝の部', time: 'OPEN〜14:59', pct: 29.1 },
+          { name: '早割・昼の部', time: 'OPEN〜14:59', pct: 29.1 },
           { name: '夕方の部', time: '15:00〜17:59', pct: 25.1 },
           { name: '夜の部', time: '18:00〜LAST', pct: 45.8 }
         ],
         nomNote: '全体の<strong>87.3%が「フリー入場」または受付で写真を見て選ぶ「パネル指名」</strong>をご利用。初めての方でも予約なしで気軽にお立ち寄りいただけます。',
         optionBars: [
-          { label: 'リピーター様のご来店比率（実測）', pct: 61.9 },
-          { label: '公式HPイベント・各種割引の実測利用率', pct: 53.1 },
-          { label: 'オプション売上内の「V.I.P席」構成比', pct: 82.9 },
-          { label: 'オプション内の「キャスト乾杯ドリンク」構成比', pct: 14.3 },
-          { label: 'クレジットカード精算の実測比率（手数料¥0）', pct: 5.7 }
+          { label: 'リピーター様のご来店比率', pct: 61.9 },
+          { label: '公式HPイベント・各種割引のご利用率', pct: 53.1 },
+          { label: '有料オプション利用者中の「V.I.P特別席」選択率', pct: 82.9 },
+          { label: '有料オプション利用者中の「乾杯ドリンク」選択率', pct: 14.3 },
+          { label: 'クレジットカード精算のご利用比率（手数料¥0）', pct: 5.7 }
         ],
-        optionNote: '半数以上（53.1%）のお客様が公式HPイベントやLINE・名刺特典を活用されています。V.I.P席で乾杯ドリンクを添えてゆったり楽しまれる方も多いのが特徴です。',
-        reassurance: 'コース料金・ご指名料以外の入会金や不透明な追加費用は一切ございません。時間帯（朝の部・夕方の部・夜の部）ごとの明朗な基本料金に加え、現金精算およびクレジットカード（VISA / MASTER / JCB / AMEX / Diners Club・決済手数料無料）に対応しております。'
+        optionNote: '半数以上（53.1%）のお客様が公式HPイベントやLINE・名刺特典を活用されています。V.I.Pシートでゆったり楽しまれる方も多いのが特徴です。',
+        reassurance: 'コース料金・ご指名料以外の入会金や不透明な追加費用は一切ございません。時間帯（早割・昼の部／夕方の部／夜の部）ごとの明朗な完全前払い制に加え、現金精算およびクレジットカード（VISA / MASTER / JCB / AMEX / Diners Club・決済手数料無料 ※オプション・各種割引は現金精算限定）に対応しております。'
       },
 
       tachikawa: {
@@ -1550,14 +1609,14 @@
         donutColors: ['#D90716', '#F65351', '#c7a86b', '#ffd6d6'],
         tierColors: ['#F65351', '#D90716', '#7A040E'],
         catchCopy: '「リピーター率80.1%の厚い支持」×「平均ウエスト55.6cmの華奢美スタイル」サロン',
-        subCopy: '立川ビッグラブはご来店全体の8割超（80.1%）をリピーター様が占める高定着サロン。夕方前（15〜16時台）や土曜日に人気が集まる一方、午前10〜12時台・21時以降の夜枠・水曜日は待ち時間少なくゆったり遊べる狙い目です。',
+        subCopy: '立川ビッグラブはご来店全体の8割超（80.1%）をリピーター様が占める高定着サロン。夕方前（15〜16時台）や土曜日に人気が集まる一方、朝10時台・19時以降の夜枠（特に21時以降）・水曜日は待ち時間少なくゆったり遊べる狙い目です。',
         sweetSpotHero: [
           {
             badge: '◎ 狙い目のお時間帯',
             en: 'SMOOTH ENTRY HOURS',
-            main: '10:00〜12:59 ／ 21:00〜LAST',
-            chips: ['朝 10時台（ゆとり指数113）', '夜 21〜22時台（ゆとり指数128）', '深夜前 23時台（ゆとり指数150）'],
-            merit: '混雑しやすい15〜17時台を避け、午前中または21時以降の夜枠をお選びいただくと、お目当てのキャストもスムーズにご案内しやすくなります。'
+            main: '19:00〜LAST ／ 朝 10:00〜10:59',
+            chips: ['朝 10時台（ゆとり指数113）', '夜 19〜20時台（ゆとり112〜115）', '夜 21時〜LAST（ゆとり128〜150）'],
+            merit: '混雑しやすい15〜17時台を避け、朝10時台または19時以降の夜枠（特に21時以降）をお選びいただくと、お目当てのキャストもスムーズにご案内しやすくなります。'
           },
           {
             badge: '◎ 狙い目の曜日',
@@ -1650,20 +1709,20 @@
           { name: '本指名', sub: 'お目当てご指名', pct: 22.8 }
         ],
         tiers: [
-          { name: '朝の部', time: 'OPEN〜16:59', pct: 48.7 },
+          { name: '早割・昼の部', time: 'OPEN〜16:59', pct: 48.7 },
           { name: '夕方の部', time: '17:00〜18:59', pct: 17.6 },
           { name: '夜の部', time: '19:00〜LAST', pct: 33.7 }
         ],
         nomNote: '初来店時はフリーや受付パネルから気軽に試し、2回目以降はお気に入りのキャストを<strong>本指名（22.8%）</strong>でじっくり楽しまれるお客様が多い店舗です。',
         optionBars: [
-          { label: '公式HPイベント・各種割引の実測利用率', pct: 55.6 },
-          { label: 'オプション売上内の「V.I.P席単体」構成比', pct: 60.9 },
-          { label: 'オプション内の「VIP＋延長セット・5分延長」構成比', pct: 30.6 },
-          { label: 'V.I.P特別席（セット含む）実測装着率', pct: 23.1 },
-          { label: 'クレジットカード精算の実測比率（手数料¥0）', pct: 6.0 }
+          { label: 'リピーター様のご来店比率', pct: 80.1 },
+          { label: '公式HPイベント・各種割引のご利用率', pct: 55.6 },
+          { label: 'V.I.P特別席（セット含む）のご利用率', pct: 23.1 },
+          { label: '有料オプション利用者中の「5分延長・VIPセット」選択率', pct: 30.6 },
+          { label: 'クレジットカード精算のご利用比率（手数料¥0）', pct: 6.0 }
         ],
-        optionNote: '当店独自の<strong>「V.I.Pシート＋5分延長セット割（500円OFF）」が好評で、オプション全体の30.6%を延長・セット系が占めています</strong>。',
-        reassurance: 'コース料金・ご指名料以外の入会金や不透明な追加費用は一切ございません。時間帯（朝の部・夕方の部・夜の部）ごとの明朗な基本料金に加え、現金精算およびクレジットカード（VISA / MASTER・決済手数料無料）に対応しております。'
+        optionNote: '当店独自の<strong>「V.I.Pシート＋5分延長セット割（現金精算時 500円OFF）」が好評で、オプション利用者の30.6%が延長・セット系を選ばれています</strong>。',
+        reassurance: 'コース料金・ご指名料以外の入会金や不透明な追加費用は一切ございません。時間帯（早割・昼の部／夕方の部／夜の部）ごとの明朗な完全前払い制に加え、現金精算およびクレジットカード（VISA / MASTER・決済手数料無料 ※オプション・各種割引は現金精算限定）に対応しております。'
       },
 
       hachioji: {
@@ -1678,14 +1737,14 @@
         donutColors: ['#FF5190', '#FE90CA', '#c7a86b', '#ffe3f1'],
         tierColors: ['#FF5190', '#FE90CA', '#9E2B59'],
         catchCopy: '「夜は驚くほどゆったり遊べる隠れ穴場」×「素直で甘え上手な癒やし系」サロン',
-        subCopy: '八王子アリスは日中（12〜16時台）にご来店が集中する昼型サロンのため、実は19時以降の夜の部と午前10〜11時台が待ち時間少なくご案内できる最大の狙い目タイム。アンケートでもお兄さんに寄り添う柔軟派・甘えM気質タイプが9割を占めます。',
+        subCopy: '八王子アリスは日中（12〜16時台）にご来店が集中する昼型サロンのため、実は18時以降の夕方〜夜の部と午前10〜11時台が待ち時間少なくご案内できる最大の狙い目タイム。アンケートでもお兄さんに寄り添う柔軟派・甘えM気質タイプが9割を占めます。',
         sweetSpotHero: [
           {
             badge: '◎ 最大の狙い目タイム',
             en: 'SMOOTH ENTRY HOURS',
-            main: '19:00〜LAST ／ 朝 10:00〜11:59',
-            chips: ['19〜21時台（ゆとり指数 137〜146！）', '22〜23時台（ゆとり 132〜150）', '朝 10時台（ゆとり 117）'],
-            merit: '昼ピーク（14〜16時台）に比べ、19時以降の夜は混雑が半分以下まで落ち着きます。お仕事帰りに待たずに人気キャストを指名したい方に最高の穴場です。'
+            main: '18:00〜LAST ／ 朝 10:00〜11:59',
+            chips: ['夕方 18時台（ゆとり 119）', '19〜23時台（ゆとり 132〜150！）', '朝 10〜11時台（ゆとり 104〜117）'],
+            merit: '昼ピーク（14〜16時台）に比べ、18時以降は混雑が大きく落ち着きます。お仕事帰りに待たずに人気キャストを指名したい方に最高の穴場です。'
           },
           {
             badge: '◎ 狙い目の曜日',
@@ -1778,20 +1837,20 @@
           { name: '本指名', sub: 'お目当てご指名', pct: 19.5 }
         ],
         tiers: [
-          { name: '朝の部', time: 'OPEN〜16:59', pct: 56.3 },
+          { name: '早割・昼の部', time: 'OPEN〜16:59', pct: 56.3 },
           { name: '夕方の部', time: '17:00〜18:59', pct: 14.7 },
           { name: '夜の部', time: '19:00〜LAST', pct: 29.0 }
         ],
         nomNote: '<strong>受付パネル指名（35.2%）＋本指名（19.5%）が計54.7%と過半数</strong>を占めており、受付で写真を見ながらお好みのタイプを選んで入る楽しみ方が人気です。',
         optionBars: [
-          { label: '公式HPイベント・各種割引の実測利用率', pct: 56.5 },
-          { label: 'オプション売上内の「V.I.P特別席」構成比', pct: 87.0 },
-          { label: 'V.I.P特別席の実測利用率', pct: 29.2 },
-          { label: 'オプション内の「ワンコイン5分延長」構成比', pct: 4.9 },
-          { label: 'クレジットカード精算の実測比率（手数料¥0）', pct: 5.8 }
+          { label: 'リピーター様のご来店比率', pct: 78.3 },
+          { label: '公式HPイベント・各種割引のご利用率', pct: 56.5 },
+          { label: 'V.I.P特別席のご利用率', pct: 29.2 },
+          { label: '有料オプション利用者中の「V.I.P特別席」選択率', pct: 87.0 },
+          { label: 'クレジットカード精算のご利用比率（手数料¥0）', pct: 5.8 }
         ],
-        optionNote: '半数以上（56.5%）のお客様が公式イベント・割引特典を活用されています。マンツーマン限定のワンコイン5分延長（+¥500）もあと少し一緒にいたい時の定番オプションです。',
-        reassurance: 'コース料金・ご指名料以外の入会金や不透明な追加費用は一切ございません。時間帯（朝の部・夕方の部・夜の部）ごとの明朗な基本料金に加え、現金精算およびクレジットカード（VISA / MASTER / JCB / AMEX / Diners Club・決済手数料無料）に対応しております。'
+        optionNote: '半数以上（56.5%）のお客様が公式イベント・割引特典を活用されています。マンツーマン限定のワンコイン5分延長（現金精算時 +¥500）もあと少し一緒にいたい時の定番オプションです。',
+        reassurance: 'コース料金・ご指名料以外の入会金や不透明な追加費用は一切ございません。時間帯（早割・昼の部／夕方の部／夜の部）ごとの明朗な完全前払い制に加え、現金精算およびクレジットカード（VISA / MASTER / JCB / AMEX / Diners Club・決済手数料無料 ※オプション・各種割引は現金精算限定）に対応しております。'
       }
     };
 
@@ -1869,10 +1928,32 @@
       document.getElementById('hdr-tel').textContent = st.tel;
       document.getElementById('hdr-tel').href = 'tel:' + st.tel;
 
-      document.getElementById('hdr-home-link').href = st.baseUrl + '/top.php';
-      document.getElementById('nav-top').href = st.baseUrl + '/top.php';
-      document.getElementById('nav-system').href = st.baseUrl + '/system.php';
-      document.getElementById('nav-schedule').href = st.baseUrl + '/schedule.php';
+      const RECRUIT_URLS = {
+        gotanda: 'https://kanto.qzin.jp/gcinderella/?v=official',
+        tachikawa: 'https://kanto.qzin.jp/tbiglove/?v=official',
+        hachioji: 'https://kanto.qzin.jp/alicehoj/?v=official'
+      };
+      const isProdHost = /(?:gotanda-cinderella|tachikawa-biglove|alice-hachiouji)\.com$/i.test(window.location.hostname || '');
+      const getWebUrl = (slug) => isProdHost
+        ? (slug === 'calculator' ? (st.baseUrl + '/system.php') : (st.baseUrl + '/' + slug + '/'))
+        : ('../' + slug + '/index.html?store=' + encodeURIComponent(st.id));
+      const setHref = (id, url) => { const el = document.getElementById(id); if (el) el.href = url; };
+
+      setHref('hdr-home-link', st.baseUrl + '/top.php');
+      setHref('nav-top', st.baseUrl + '/top.php');
+      setHref('nav-system', st.baseUrl + '/system.php');
+      setHref('nav-schedule', st.baseUrl + '/schedule.php');
+
+      setHref('gnav-top', st.baseUrl + '/top.php');
+      setHref('gnav-system', st.baseUrl + '/system.php');
+      setHref('gnav-cast', st.baseUrl + '/cast.php');
+      setHref('gnav-newface', st.baseUrl + '/new_face.php');
+      setHref('gnav-schedule', st.baseUrl + '/schedule.php');
+      setHref('gnav-ranking', st.baseUrl + '/ranking.php');
+      setHref('gnav-access', st.baseUrl + '/access.php');
+      setHref('gnav-melmaga', st.baseUrl + '/melmaga.php');
+      setHref('gnav-recruit', RECRUIT_URLS[st.id] || RECRUIT_URLS.gotanda);
+      setHref('gnav-link', st.baseUrl + '/link.php');
 
       document.getElementById('page-hero').style.backgroundImage = 'url("' + st.heroImg + '")';
       document.getElementById('hero-subtitle').textContent = st.name + ' 実測統計図鑑';
@@ -2021,13 +2102,53 @@
       document.getElementById('sp-btn-tel').href = 'tel:' + st.tel;
       document.getElementById('sp-btn-tel-label').textContent = 'Tel: ' + st.tel;
 
-      document.getElementById('ftr-top').href = st.baseUrl + '/top.php';
-      document.getElementById('ftr-system').href = st.baseUrl + '/system.php';
-      document.getElementById('ftr-schedule').href = st.baseUrl + '/schedule.php';
-      document.getElementById('ftr-cast').href = st.baseUrl + '/cast.php';
-      document.getElementById('ftr-access').href = st.baseUrl + '/access.php';
+      setHref('ftr-top', st.baseUrl + '/top.php');
+      setHref('ftr-system', st.baseUrl + '/system.php');
+      setHref('ftr-cast', st.baseUrl + '/cast.php');
+      setHref('ftr-newface', st.baseUrl + '/new_face.php');
+      setHref('ftr-schedule', st.baseUrl + '/schedule.php');
+      setHref('ftr-ranking', st.baseUrl + '/ranking.php');
+      setHref('ftr-access', st.baseUrl + '/access.php');
+      setHref('ftr-melmaga', st.baseUrl + '/melmaga.php');
+      setHref('ftr-recruit', RECRUIT_URLS[st.id] || RECRUIT_URLS.gotanda);
+      setHref('ftr-link', st.baseUrl + '/link.php');
       document.getElementById('ftr-tel').href = 'tel:' + st.tel;
       document.getElementById('ftr-tel').textContent = 'TEL.' + st.tel;
+
+      const calcUrl = getWebUrl('calculator');
+      const matcherUrl = getWebUrl('matcher');
+      const simUrl = getWebUrl('simulator');
+      const passUrl = getWebUrl('passport');
+
+      const ftrSpec = document.getElementById('ftr-special-nav');
+      if (ftrSpec) {
+        ftrSpec.innerHTML =
+          '<a href="' + calcUrl + '">料金シミュレーター</a>' +
+          '<a href="' + matcherUrl + '">キャスト相性診断</a>' +
+          '<a href="' + simUrl + '">来店体験シミュレーター</a>' +
+          '<a href="' + passUrl + '">デジタル名刺ホルダー</a>';
+      }
+
+      const scGrid = document.getElementById('special-contents-grid');
+      if (scGrid) {
+        scGrid.innerHTML =
+          '<a class="special-content-card" href="' + matcherUrl + '">' +
+            '<div><span class="sc-en">COMPATIBILITY</span><div class="sc-title">キャスト相性診断コンシェルジュ</div><p class="sc-desc">7つの質問にお答えいただくと、MBTI・スタイルから好相性のキャストをご案内します。</p></div>' +
+            '<span class="sc-more">相性診断を試す →</span>' +
+          '</a>' +
+          '<a class="special-content-card" href="' + calcUrl + '">' +
+            '<div><span class="sc-en">PRICE SIMULATOR</span><div class="sc-title">料金お見積りシミュレーター</div><p class="sc-desc">ご来店時間帯・コース・ご指名を選ぶだけで、明朗なお支払い総額をご確認いただけます。</p></div>' +
+            '<span class="sc-more">料金を試算する →</span>' +
+          '</a>' +
+          '<a class="special-content-card" href="' + simUrl + '">' +
+            '<div><span class="sc-en">FIRST VISIT GUIDE</span><div class="sc-title">はじめての来店体験シミュレーター</div><p class="sc-desc">入店から受付パネル指名・完全前払い会計・退店までを30秒で疑似体験できます。</p></div>' +
+            '<span class="sc-more">来店体験を始める →</span>' +
+          '</a>' +
+          '<a class="special-content-card" href="' + passUrl + '">' +
+            '<div><span class="sc-en">CARD HOLDER</span><div class="sc-title">デジタル名刺ホルダー</div><p class="sc-desc">お受け取りになった名刺をスマホで撮影し、合言葉とPINで大切に保管いただけます。</p></div>' +
+            '<span class="sc-more">名刺ホルダーを開く →</span>' +
+          '</a>';
+      }
 
       applyCardSurfaces();
     }
