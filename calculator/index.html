@@ -2064,9 +2064,9 @@
         extM2mOnly: true,
         hasVipExtSetDiscount: false,
         timeBands: [
-          { idx: 0, range: 'OPEN〜14:59', caption: '早割・昼の部', startH: 10, endH: 15 },
-          { idx: 1, range: '15:00〜17:59', caption: '夕方の部', startH: 15, endH: 18 },
-          { idx: 2, range: '18:00〜LAST', caption: '夜の部', startH: 18, endH: 24 }
+          { idx: 0, range: 'OPEN〜14:59', startH: 10, endH: 15 },
+          { idx: 1, range: '15:00〜17:59', startH: 15, endH: 18 },
+          { idx: 2, range: '18:00〜LAST', startH: 18, endH: 24 }
         ],
         categories: [
           {
@@ -2123,9 +2123,9 @@
         extM2mOnly: false,
         hasVipExtSetDiscount: true,
         timeBands: [
-          { idx: 0, range: 'OPEN〜16:59', caption: '早割・昼の部', startH: 10, endH: 17 },
-          { idx: 1, range: '17:00〜18:59', caption: '夕方の部', startH: 17, endH: 19 },
-          { idx: 2, range: '19:00〜LAST', caption: '夜の部', startH: 19, endH: 24 }
+          { idx: 0, range: 'OPEN〜16:59', startH: 10, endH: 17 },
+          { idx: 1, range: '17:00〜18:59', startH: 17, endH: 19 },
+          { idx: 2, range: '19:00〜LAST', startH: 19, endH: 24 }
         ],
         categories: [
           {
@@ -2174,9 +2174,9 @@
         extM2mOnly: true,
         hasVipExtSetDiscount: false,
         timeBands: [
-          { idx: 0, range: 'OPEN〜16:59', caption: '早割・昼の部', startH: 10, endH: 17 },
-          { idx: 1, range: '17:00〜18:59', caption: '夕方の部', startH: 17, endH: 19 },
-          { idx: 2, range: '19:00〜LAST', caption: '夜の部', startH: 19, endH: 24 }
+          { idx: 0, range: 'OPEN〜16:59', startH: 10, endH: 17 },
+          { idx: 1, range: '17:00〜18:59', startH: 17, endH: 19 },
+          { idx: 2, range: '19:00〜LAST', startH: 19, endH: 24 }
         ],
         categories: [
           {
@@ -2571,7 +2571,6 @@
         const active = tb.idx === state.timeBandIdx ? 'active' : '';
         return '<button type="button" class="tz-btn ' + active + '" onclick="selectTimeBand(' + tb.idx + ')">' +
           '<span class="tz-range">' + tb.range + '</span>' +
-          '<span class="tz-caption">' + tb.caption + '</span>' +
         '</button>';
       }).join('');
 

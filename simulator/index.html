@@ -1104,8 +1104,10 @@
       gap: 4px !important;
     }
     #timeTabs .time-pill {
-      padding: 3.5px 2px !important;
-      font-size: 11px !important;
+      padding: 4px 2px !important;
+      font-size: 9.8px !important;
+      letter-spacing: -0.02em !important;
+      white-space: nowrap !important;
       text-align: center !important;
     }
 
@@ -1772,9 +1774,9 @@
       <div class="prod-row prod-row-div">
         <span style="font-size:11px;font-weight:800;color:#94a3b8;">💴 来店時間帯（30分基本料金）切替：</span>
         <div class="prod-grp" id="timeTabs">
-          <button data-band="day" class="time-pill">☀️ 早割・昼 ¥7,000</button>
-          <button data-band="eve" class="time-pill">🌆 夕 ¥8,000</button>
-          <button data-band="night" class="time-pill active">🌙 夜 ¥9,000</button>
+          <button data-band="day" class="time-pill">OPEN〜14:59 ¥7,000</button>
+          <button data-band="eve" class="time-pill">15:00〜17:59 ¥8,000</button>
+          <button data-band="night" class="time-pill active">18:00〜LAST ¥9,000</button>
         </div>
       </div>
     </div>
@@ -2028,7 +2030,7 @@
         neon: "#e879f9",
         btnGrad: "linear-gradient(135deg, #7e22ce, #db2777)",
         prices: { day: 7000, eve: 8000, night: 9000 },
-        timeNotes: { day: "早割・昼 OPEN〜14:59", eve: "夕 15:00〜17:59", night: "夜 18:00〜LAST" },
+        timeNotes: { day: "OPEN〜14:59", eve: "15:00〜17:59", night: "18:00〜LAST" },
         nominationFee: 2000,
         vipFee: 1000,
         simDiscount: 2000,
@@ -2048,7 +2050,7 @@
         neon: "#f87171",
         btnGrad: "linear-gradient(135deg, #dc2626, #991b1b)",
         prices: { day: 7000, eve: 8000, night: 9000 },
-        timeNotes: { day: "早割・昼 OPEN〜16:59", eve: "夕 17:00〜18:59", night: "夜 19:00〜LAST" },
+        timeNotes: { day: "OPEN〜16:59", eve: "17:00〜18:59", night: "19:00〜LAST" },
         nominationFee: 2000,
         vipFee: 1000,
         simDiscount: 2000,
@@ -2068,7 +2070,7 @@
         neon: "#f472b6",
         btnGrad: "linear-gradient(135deg, #be185d, #ec4899)",
         prices: { day: 7000, eve: 8000, night: 9000 },
-        timeNotes: { day: "早割・昼 OPEN〜16:59", eve: "夕 17:00〜18:59", night: "夜 19:00〜LAST" },
+        timeNotes: { day: "OPEN〜16:59", eve: "17:00〜18:59", night: "19:00〜LAST" },
         nominationFee: 2000,
         vipFee: 1000,
         simDiscount: 2000,
@@ -2531,9 +2533,15 @@
       targetPrice = p.total;
 
       document.body.dataset.band = timeBand;
-      const bandTag = timeBand === "day" ? "☀️昼割" : (timeBand === "eve" ? "🌆夕" : "🌙夜");
+      document.querySelectorAll("#timeTabs .time-pill").forEach(btn => {
+        const b = btn.dataset.band;
+        if (b && st.timeNotes[b]) {
+          btn.textContent = `${st.timeNotes[b]} ${fmtYen(st.prices[b])}`;
+        }
+      });
+      const bandTag = st.timeNotes[timeBand];
       document.getElementById("vpPriceTag").textContent =
-        `${bandTag}${fmtYen(p.base)}/指名+${fmtYen(st.nominationFee)}`;
+        `${bandTag} ${fmtYen(p.base)}/指名+${fmtYen(st.nominationFee)}`;
 
       const discBadge = document.getElementById("hudDiscountBadge");
       discBadge.classList.toggle("hidden", !couponApplied);
@@ -3558,7 +3566,7 @@
 
       const st = STORES[currentStoreKey];
       const p = calcPriceBreakdown();
-      const bandShort = timeBand === "day" ? "☀️早割・昼" : (timeBand === "eve" ? "🌆夕" : "🌙夜");
+      const bandShort = st.timeNotes[timeBand];
       const bandNote = userPickedTimeBand
         ? `現在選択中【${bandShort}：${fmtYen(p.base)}】`
         : `🕒 現在時刻で【${bandShort}：${fmtYen(p.base)}】を自動選択中！`;
@@ -3653,9 +3661,10 @@
                 spawnBurst(250, 120, "#fde047", 12);
                 updateHUD();
                 setupStage1Hotspots();
+                const st1 = STORES[currentStoreKey];
                 typeWrite(
                   "💴 不安解消②：外の看板と1円も違わない『完全前払い制』！",
-                  "30分基本料金は【早割・昼¥7,000 / 夕¥8,000 / 夜¥9,000】（フリーなら指名料0円）！受付で決めた前払い料金から、勝手な自動延長や退店時の不明瞭な後出し請求が発生することは一切ありません。",
+                  `30分基本料金は【${st1.timeNotes.day} ¥7,000 / ${st1.timeNotes.eve} ¥8,000 / ${st1.timeNotes.night} ¥9,000】（フリーなら指名料0円）！受付で決めた前払い料金から、勝手な自動延長や退店時の不明瞭な後出し請求が発生することは一切ありません。`,
                   false, null, "💴<br>SAFE"
                 );
               }
