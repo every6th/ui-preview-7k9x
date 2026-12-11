@@ -1023,11 +1023,12 @@
       }
     }
 
-    /* === 100dvh ZERO-SCROLL SINGLE-PAGE GAME APP LAYOUT === */
+    /* === ADAPTIVE VIEWPORT & AUTO-FIT SINGLE-PAGE GAME APP LAYOUT === */
     html, body {
       height: 100vh !important;
-      height: 100dvh !important;
-      max-height: 100dvh !important;
+      height: 100svh !important;
+      height: var(--app-vh, 100svh) !important;
+      max-height: var(--app-vh, 100svh) !important;
       overflow: hidden !important;
       margin: 0 !important;
       padding: 0 !important;
@@ -1319,10 +1320,10 @@
       margin-top: 2px !important;
     }
 
-    /* Command Buttons: smart 2-col grid so 3~4 buttons take only 2 rows! */
+    /* Command Buttons: smart 2-col grid packed right below dialogue (never pinned behind bottom browser bars!) */
     .cmd-grid {
       flex: 0 0 auto !important;
-      margin-top: auto !important;
+      margin-top: 0 !important;
       display: grid !important;
       grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
       gap: 5px !important;
@@ -1577,10 +1578,14 @@
       white-space: nowrap !important;
     }
 
-    /* === FLEX-AUTO-FIT CANVAS & SHORT-VIEWPORT SCROLL SAFETY PATCH === */
+    /* === ADAPTIVE AUTO-FIT CANVAS & BROWSER-BAR SAFE FLOW === */
     .rpg-console {
       overflow-x: hidden !important;
       overflow-y: auto !important;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      justify-content: flex-start !important;
+      padding: 6px 7px calc(10px + var(--console-safe-btm, 0px)) !important;
     }
     .hud-grid {
       display: flex !important;
@@ -1602,29 +1607,34 @@
       min-width: 0 !important;
     }
     .viewport {
-      flex: 1 1 0% !important;
-      min-height: 90px !important;
+      flex: 0 0 auto !important;
+      min-height: 0 !important;
       display: flex !important;
       flex-direction: column !important;
     }
     .vp-canvas-stage {
-      flex: 1 1 0% !important;
+      flex: 0 0 auto !important;
+      width: 100% !important;
       min-height: 0 !important;
       display: flex !important;
       flex-direction: column !important;
       justify-content: center !important;
       align-items: center !important;
       overflow: hidden !important;
+      background: #05070f;
     }
     canvas#gameCanvas {
-      flex: 1 1 0% !important;
-      min-height: 0 !important;
-      height: 100% !important;
-      max-height: 100% !important;
-      width: auto !important;
-      max-width: 100% !important;
+      flex: 0 0 auto !important;
+      display: block !important;
+      width: 100% !important;
+      max-width: var(--sim-canvas-max-w, 100%) !important;
+      height: auto !important;
+      max-height: none !important;
       aspect-ratio: 16 / 9 !important;
-      object-fit: contain !important;
+      margin: 0 auto !important;
+    }
+    body[data-stage-view="card"] canvas#gameCanvas {
+      max-height: none !important;
     }
     .vp-hotspots {
       flex: 0 0 auto !important;
@@ -1648,36 +1658,36 @@
       display: flex !important;
     }
     #receiptBox {
-      flex: 1 1 0% !important;
+      flex: 0 0 auto !important;
       min-height: 0 !important;
-      justify-content: space-between !important;
+      justify-content: flex-start !important;
     }
 
-    /* === FINAL HIDDEN PRIORITY & ZERO-SCROLL TIGHT FIT === */
+    /* === FINAL HIDDEN PRIORITY & TOP-PACKED FIT === */
     .clear-console:not(.hidden) {
       display: flex !important;
-      flex: 1 1 0% !important;
+      flex: 0 0 auto !important;
       min-height: 0 !important;
       flex-direction: column !important;
-      justify-content: space-between !important;
-      gap: 4px !important;
+      justify-content: flex-start !important;
+      gap: 5px !important;
     }
     .clear-tab-pane:not(.hidden) {
       display: flex !important;
-      flex: 1 1 0% !important;
+      flex: 0 0 auto !important;
       min-height: 0 !important;
       flex-direction: column !important;
-      justify-content: space-between !important;
-      gap: 4px !important;
+      justify-content: flex-start !important;
+      gap: 5px !important;
     }
     #panelBoard:not(.hidden) {
       display: flex !important;
-      flex: 1 1 0% !important;
+      flex: 0 0 auto !important;
       min-height: 0 !important;
       flex-direction: column !important;
-      justify-content: space-between !important;
+      justify-content: flex-start !important;
       padding: 6px 7px !important;
-      gap: 4px !important;
+      gap: 5px !important;
     }
     #receiptBox:not(.hidden) {
       display: flex !important;
@@ -1691,7 +1701,7 @@
     #groomBar:not(.hidden) {
       display: flex !important;
     }
-    /* Tighten Clear Screen HP cards & headers so even 640px height has 0px overflow */
+    /* Tighten Clear Screen HP cards & headers so even short viewports fit cleanly */
     .clear-hdr-card {
       padding: 5px 7px !important;
     }
@@ -1713,25 +1723,60 @@
       font-size: 10.5px !important;
     }
     .hp-explorer {
-      flex: 1 1 0% !important;
+      flex: 0 0 auto !important;
       min-height: 0 !important;
       padding: 5px 7px !important;
       gap: 4px !important;
-      justify-content: space-between !important;
+      justify-content: flex-start !important;
     }
     .hp-grid {
-      flex: 1 1 0% !important;
+      flex: 0 0 auto !important;
       min-height: 0 !important;
-      gap: 3.5px !important;
+      gap: 4px !important;
     }
     .hp-card {
-      padding: 4px 5px !important;
-      gap: 1px !important;
+      padding: 5px 6px !important;
+      gap: 1.5px !important;
       justify-content: center !important;
     }
     .cta-btn {
-      padding: 7px 6px !important;
+      padding: 7.5px 6px !important;
       font-size: 11px !important;
+    }
+    /* Auto-Compact Density Tier (activated automatically on short screens / tall multi-panel stages) */
+    body[data-fit-compact="1"] .rpg-console {
+      padding-top: 4px !important;
+      gap: 3.5px !important;
+    }
+    body[data-fit-compact="1"] .msg-window {
+      min-height: 48px !important;
+      padding: 4.5px 7px !important;
+    }
+    body[data-fit-compact="1"] .speaker-face-box {
+      width: 34px !important;
+      height: 34px !important;
+    }
+    body[data-fit-compact="1"] .msg-text {
+      font-size: 10.6px !important;
+      line-height: 1.32 !important;
+    }
+    body[data-fit-compact="1"] .rpg-cmd {
+      padding: 5.5px 7px !important;
+      font-size: 10.5px !important;
+    }
+    body[data-fit-compact="1"] .cast-mini-row .cast-portrait-wrap {
+      width: 38px !important;
+      height: 58px !important;
+    }
+    body[data-fit-compact="1"] .hp-card {
+      padding: 3.5px 5px !important;
+    }
+    body[data-fit-compact="1"] .bizcard-paper {
+      padding: 5px 7px !important;
+    }
+    body[data-fit-compact="1"] .bizcard-photo {
+      width: 40px !important;
+      height: 52px !important;
     }
     /* Tighten Stage 2 Panel slightly so msgBox + panelBoard fit <= 640px with 0px overflow */
     body[data-stage-view="panel"] #msgBox,
@@ -4481,6 +4526,140 @@
       sfx.select();
       startTitle();
     });
+
+    /* === AUTOMATIC ENVIRONMENT VIEWPORT & PIXEL-BUDGET FITTER === */
+    (function initSimAdaptiveEnvironment() {
+      const rootEl = document.documentElement;
+      const svhProbe = document.createElement("div");
+      svhProbe.style.cssText = "position:fixed;top:0;left:0;width:0;height:100svh;visibility:hidden;pointer-events:none;z-index:-1;";
+      const lvhProbe = document.createElement("div");
+      lvhProbe.style.cssText = "position:fixed;top:0;left:0;width:0;height:100lvh;visibility:hidden;pointer-events:none;z-index:-1;";
+      document.body.appendChild(svhProbe);
+      document.body.appendChild(lvhProbe);
+
+      let fitRaf = 0;
+
+      function measureAndFit() {
+        fitRaf = 0;
+        const vv = window.visualViewport;
+        const cands = [
+          vv && vv.height > 200 ? vv.height : Infinity,
+          window.innerHeight > 200 ? window.innerHeight : Infinity,
+          rootEl.clientHeight > 200 ? rootEl.clientHeight : Infinity,
+          svhProbe.offsetHeight > 200 ? svhProbe.offsetHeight : Infinity
+        ];
+        const minMeasured = Math.min(...cands);
+        const realH = Number.isFinite(minMeasured) ? Math.round(minMeasured) : 680;
+        rootEl.style.setProperty("--app-vh", realH + "px");
+
+        const lvhH = lvhProbe.offsetHeight || realH;
+        const ua = navigator.userAgent || "";
+        const isTouchMobile =
+          (window.matchMedia && window.matchMedia("(pointer: coarse)").matches) ||
+          /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
+        const isVivaldi = /Vivaldi/i.test(ua);
+
+        // If a mobile browser overlays a bottom address/tab bar without shrinking 100svh/visualViewport (e.g. Vivaldi dual bottom bar)
+        let overlayReserve = 0;
+        if (isTouchMobile) {
+          const subtractedByBrowser = Math.max(0, lvhH - realH);
+          if (isVivaldi && subtractedByBrowser < 60) {
+            overlayReserve = 140;
+          } else if (subtractedByBrowser < 18 && realH > 650) {
+            overlayReserve = 76;
+          }
+        }
+        rootEl.style.setProperty("--console-safe-btm", (isTouchMobile ? Math.max(20, overlayReserve) : 6) + "px");
+
+        const consoleEl = document.querySelector(".rpg-console");
+        const topbarEl = document.querySelector(".prod-topbar");
+        const vpEl = document.querySelector(".viewport");
+        const stageEl = document.querySelector(".vp-canvas-stage");
+        if (!consoleEl) return;
+
+        document.body.removeAttribute("data-fit-compact");
+
+        const effectiveScreenH = Math.max(400, realH - overlayReserve);
+        const topbarH = topbarEl ? topbarEl.offsetHeight : 56;
+        const availConsoleH = effectiveScreenH - topbarH - 16;
+
+        const vpVisible = vpEl && getComputedStyle(vpEl).display !== "none";
+        const visibleChildren = Array.from(consoleEl.children).filter(
+          el => !el.classList.contains("hidden") && getComputedStyle(el).display !== "none"
+        );
+
+        if (vpVisible && stageEl) {
+          const stageW = stageEl.clientWidth || (consoleEl.clientWidth - 16) || 340;
+          const naturalCanvasH = Math.floor((stageW * 9) / 16);
+
+          let nonCanvasH = 18; // console top+bottom base padding
+          visibleChildren.forEach((ch, idx) => {
+            if (idx > 0) nonCanvasH += 5;
+            if (ch === vpEl) {
+              const strip = vpEl.querySelector(".vp-top-strip");
+              const spots = document.getElementById("vpHotspots");
+              nonCanvasH += 4;
+              if (strip) nonCanvasH += strip.offsetHeight;
+              if (spots && spots.children.length > 0 && getComputedStyle(spots).display !== "none") {
+                nonCanvasH += spots.offsetHeight;
+              }
+            } else {
+              nonCanvasH += ch.offsetHeight;
+            }
+          });
+
+          let budgetCanvasH = availConsoleH - nonCanvasH;
+          if (budgetCanvasH < 120) {
+            document.body.setAttribute("data-fit-compact", "1");
+            budgetCanvasH += 22;
+          }
+
+          const targetCanvasH = Math.max(88, Math.min(naturalCanvasH, budgetCanvasH));
+          if (targetCanvasH < naturalCanvasH - 2) {
+            const targetW = Math.floor((targetCanvasH * 16) / 9);
+            rootEl.style.setProperty("--sim-canvas-max-w", targetW + "px");
+          } else {
+            rootEl.style.setProperty("--sim-canvas-max-w", "100%");
+          }
+        } else {
+          rootEl.style.setProperty("--sim-canvas-max-w", "100%");
+          let contentH = 18;
+          visibleChildren.forEach((ch, idx) => {
+            if (idx > 0) contentH += 5;
+            contentH += ch.offsetHeight;
+          });
+          if (contentH > availConsoleH) {
+            document.body.setAttribute("data-fit-compact", "1");
+          }
+        }
+      }
+
+      function scheduleFit() {
+        if (!fitRaf) fitRaf = requestAnimationFrame(measureAndFit);
+      }
+
+      window.addEventListener("resize", scheduleFit, { passive: true });
+      window.addEventListener("orientationchange", () => setTimeout(measureAndFit, 80), { passive: true });
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener("resize", scheduleFit, { passive: true });
+        window.visualViewport.addEventListener("scroll", scheduleFit, { passive: true });
+      }
+      if (typeof ResizeObserver !== "undefined") {
+        const ro = new ResizeObserver(scheduleFit);
+        [rootEl, document.getElementById("msgBox"), document.getElementById("cmdGrid"), document.getElementById("vpHotspots")].forEach(el => {
+          if (el) ro.observe(el);
+        });
+      }
+      const mutTargets = ["cmdGrid", "msgText", "vpHotspots", "panelBoard", "receiptBox", "groomBar", "stageBizCardBox", "clearPanel"];
+      const mo = new MutationObserver(scheduleFit);
+      mutTargets.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) mo.observe(el, { childList: true, attributes: true, subtree: id === "clearPanel" });
+      });
+
+      measureAndFit();
+      window.addEventListener("load", measureAndFit, { once: true });
+    })();
 
     (function initSimBoot() {
       const SESSION_TTL_MS = 30 * 60 * 1000;
