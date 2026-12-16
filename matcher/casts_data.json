@@ -1,5 +1,5 @@
 {
-  "synced_at": "2026-12-16 00:21",
+  "synced_at": "2026-12-16 17:27",
   "stores": {
     "gotanda": {
       "meta": {
@@ -298,7 +298,7 @@
           "waist": 54,
           "hip": 80,
           "tagline": "ブレイク確実艶やかの到達点",
-          "today_shift": "",
+          "today_shift": "11:00～20:00",
           "tomorrow_shift": "出勤予定",
           "rank": 2,
           "badges": [
@@ -773,7 +773,7 @@
           "waist": 56,
           "hip": 83,
           "tagline": "お目目パチッとギャル系美女",
-          "today_shift": "15:00～24:00",
+          "today_shift": "",
           "tomorrow_shift": "",
           "rank": null,
           "badges": [],
@@ -1064,7 +1064,7 @@
           "waist": 56,
           "hip": 83,
           "tagline": "スレンダー清楚系少女",
-          "today_shift": "10:00～13:00",
+          "today_shift": "",
           "tomorrow_shift": "10:00-24:00",
           "rank": null,
           "badges": [],
@@ -1101,7 +1101,7 @@
           "waist": 56,
           "hip": 86,
           "tagline": "沼レベルのドハマりにご注意",
-          "today_shift": "14:00～18:00",
+          "today_shift": "",
           "tomorrow_shift": "14:00-22:00",
           "rank": null,
           "badges": [
@@ -1214,7 +1214,7 @@
           "waist": 58,
           "hip": 83,
           "tagline": "愛嬌抜群清楚系少女",
-          "today_shift": "10:00～18:00",
+          "today_shift": "10:00～20:00",
           "tomorrow_shift": "10:00-24:00",
           "rank": null,
           "badges": [],
@@ -2178,7 +2178,7 @@
           "hip": 75,
           "tagline": "頑張っていやします！是非来てください！",
           "today_shift": "",
-          "tomorrow_shift": "",
+          "tomorrow_shift": "19:00-24:00",
           "rank": null,
           "badges": [
             "NEW"
@@ -2378,7 +2378,7 @@
           "waist": 60,
           "hip": 89,
           "tagline": "初めてのお仕事だけど一生懸命頑張ります！",
-          "today_shift": "",
+          "today_shift": "10:00～18:00",
           "tomorrow_shift": "",
           "rank": null,
           "badges": [
@@ -2486,7 +2486,7 @@
           "hip": 82,
           "tagline": "たくさんイチャイチャしたいです！",
           "today_shift": "20:00～23:00",
-          "tomorrow_shift": "",
+          "tomorrow_shift": "10:00-19:00",
           "rank": null,
           "badges": [],
           "photo_url": "https://tachikawa-biglove.com/img/c/8_2.jpg?v=1795074778",
@@ -2787,7 +2787,7 @@
           "hip": 88,
           "tagline": "私に任せてください！会いに来てね❤",
           "today_shift": "",
-          "tomorrow_shift": "",
+          "tomorrow_shift": "10:00-20:00",
           "rank": null,
           "badges": [
             "NEW"
@@ -2986,7 +2986,7 @@
           "hip": 82,
           "tagline": "楽しい時間になるように頑張ります♪",
           "today_shift": "18:00～22:00",
-          "tomorrow_shift": "10:00-13:00",
+          "tomorrow_shift": "",
           "rank": null,
           "badges": [],
           "photo_url": "https://tachikawa-biglove.com/img/c/27_2.jpg?v=1796999848",
@@ -3387,7 +3387,7 @@
           "hip": 79,
           "tagline": "一緒に楽しい時間を過ごしましょう！",
           "today_shift": "",
-          "tomorrow_shift": "10:00-17:00",
+          "tomorrow_shift": "",
           "rank": null,
           "badges": [],
           "photo_url": "https://tachikawa-biglove.com/img/c/12_2.jpg?v=1796999984",
@@ -3452,7 +3452,7 @@
           "waist": 52,
           "hip": 81,
           "tagline": "指名待ってます！",
-          "today_shift": "",
+          "today_shift": "10:00～16:00",
           "tomorrow_shift": "11:00-18:00",
           "rank": null,
           "badges": [
@@ -3779,10 +3779,6 @@
             [
               "嫌いな食べ物は、飲み物は?",
               "納豆"
-            ],
-            [
-              "自分の性格は?",
-              "目とホクロ"
             ],
             [
               "チャームポイントは?(自慢のパーツは?)",
@@ -4227,11 +4223,11 @@
             ],
             [
               "趣味や特技を教えて下さい！",
-              "優しくて包容力のある人♡ ちょっぴり意地悪なおにいさんにも弱いですっ"
+              "映画鑑賞、旅行、サウナ、読書"
             ],
             [
               "好きな男性(理想のタイプ⁉)",
-              "映画鑑賞、旅行、サウナ、読書"
+              "優しくて包容力のある人♡ ちょっぴり意地悪なおにいさんにも弱いですっ"
             ],
             [
               "何フェチですか？",
@@ -4545,11 +4541,11 @@
             ],
             [
               "趣味や特技を教えて下さい！",
-              "眼鏡が似合う静かで真面目な人"
+              "寝ること！カフェ巡り！最近はちいかわにハマってますっ"
             ],
             [
               "好きな男性(理想のタイプ⁉)",
-              "寝ること！カフェ巡り！最近はちいかわにハマってますっ"
+              "眼鏡が似合う静かで真面目な人"
             ],
             [
               "何フェチですか？",
@@ -4604,20 +4600,62 @@
           "photo_url": "https://alice-hachiouji.com/img/c/1_2.jpg?v=1791097125",
           "profile_url": "https://alice-hachiouji.com/profile.php?cno=1",
           "detail_url": "https://ranking-deli.jp/tokyo/area220/style4/41760/5811768/",
-          "qa": [],
+          "qa": [
+            [
+              "好きな食べ物、飲み物は?",
+              "お菓子、紅茶"
+            ],
+            [
+              "嫌いな食べ物は、飲み物は?",
+              "特にない、コーラ"
+            ],
+            [
+              "自分の性格は?",
+              "マイペース"
+            ],
+            [
+              "チャームポイントは?(自慢のパーツは?)",
+              "笑った時にできるえくぼ"
+            ],
+            [
+              "趣味や特技を教えて下さい！",
+              "趣味はアニメやゲーム 特技はないです"
+            ],
+            [
+              "好きな男性(理想のタイプ⁉)",
+              "優しい人"
+            ],
+            [
+              "何フェチですか？",
+              "匂い"
+            ],
+            [
+              "貴方はどんな時にエッチになりますか？",
+              "キスしたら"
+            ],
+            [
+              "SかMどちらですか？",
+              "M寄りだけど、たまにSにも！"
+            ],
+            [
+              "初体験の年齢は？",
+              "16"
+            ]
+          ],
           "highlight": "思わず目を奪われてしまうほどの抜群のスタイルを誇る、モデル級の美人さんが登場です！！",
-          "mbti": "ESTJ",
-          "mbti_label": "スマートに導く綺麗系タイプ",
+          "mbti": "ISTJ",
+          "mbti_label": "凛とした清楚な大和撫子タイプ",
           "mbti_source": "inferred",
           "axes": {
-            "e": 52,
-            "n": 35,
-            "f": 18,
-            "j": 88
+            "e": 18,
+            "n": 30,
+            "f": 26,
+            "j": 53
           },
           "feature_tags": [
             "高身長165cm",
             "美乳Cカップ",
+            "癒やし包み込み",
             "お姉さんリード"
           ]
         },
