@@ -1,5 +1,5 @@
 {
-  "synced_at": "2026-12-17 10:44",
+  "synced_at": "2026-12-17 18:32",
   "stores": {
     "gotanda": {
       "meta": {
@@ -130,7 +130,7 @@
           "hip": 83,
           "tagline": "宝石のように美しく輝く",
           "today_shift": "12:00～20:00",
-          "tomorrow_shift": "",
+          "tomorrow_shift": "12:00-20:00",
           "rank": null,
           "badges": [
             "おすすめ"
@@ -298,8 +298,8 @@
           "waist": 54,
           "hip": 80,
           "tagline": "ブレイク確実艶やかの到達点",
-          "today_shift": "11:00～20:00",
-          "tomorrow_shift": "",
+          "today_shift": "12:00～21:00",
+          "tomorrow_shift": "12:00-21:00",
           "rank": 2,
           "badges": [
             "おすすめ"
@@ -1102,7 +1102,7 @@
           "hip": 86,
           "tagline": "沼レベルのドハマりにご注意",
           "today_shift": "14:00～22:00",
-          "tomorrow_shift": "",
+          "tomorrow_shift": "14:00-20:00",
           "rank": null,
           "badges": [
             "おすすめ"
@@ -2617,7 +2617,7 @@
           "hip": 85,
           "tagline": "分からないことたくさんあるけど頑張ります！",
           "today_shift": "17:00～24:00",
-          "tomorrow_shift": "",
+          "tomorrow_shift": "19:00-24:00",
           "rank": null,
           "badges": [
             "NEW"
@@ -2786,7 +2786,7 @@
           "waist": 63,
           "hip": 88,
           "tagline": "私に任せてください！会いに来てね❤",
-          "today_shift": "10:00～20:00",
+          "today_shift": "",
           "tomorrow_shift": "",
           "rank": null,
           "badges": [
@@ -4115,7 +4115,7 @@
           "waist": 53,
           "hip": 65,
           "tagline": "正統派癒し系お姉さん",
-          "today_shift": "10:00～24:00",
+          "today_shift": "10:00～17:00",
           "tomorrow_shift": "18:00-24:00",
           "rank": null,
           "badges": [
