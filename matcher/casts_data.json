@@ -1,5 +1,5 @@
 {
-  "synced_at": "2026-12-20 08:48",
+  "synced_at": "2026-12-20 13:36",
   "stores": {
     "gotanda": {
       "meta": {
@@ -3261,7 +3261,7 @@
           "hip": 84,
           "tagline": "楽しい時間と癒しをお届けします",
           "today_shift": "",
-          "tomorrow_shift": "14:00-20:00",
+          "tomorrow_shift": "",
           "rank": null,
           "badges": [],
           "photo_url": "https://tachikawa-biglove.com/img/c/10_2.jpg?v=1791180683",
@@ -3642,7 +3642,7 @@
           "waist": 55,
           "hip": 65,
           "tagline": "小さな天使可愛すぎ注意",
-          "today_shift": "11:00～16:00",
+          "today_shift": "11:00～18:00",
           "tomorrow_shift": "",
           "rank": null,
           "badges": [],
@@ -4155,7 +4155,7 @@
           "waist": 53,
           "hip": 65,
           "tagline": "正統派癒し系お姉さん",
-          "today_shift": "10:00～20:00",
+          "today_shift": "",
           "tomorrow_shift": "",
           "rank": null,
           "badges": [
@@ -5493,7 +5493,7 @@
           "waist": 68,
           "hip": 91,
           "tagline": "♡誰もが振り返る魅惑の美脚♡",
-          "today_shift": "10:00～18:00",
+          "today_shift": "",
           "tomorrow_shift": "",
           "rank": 3,
           "badges": [
@@ -5721,86 +5721,6 @@
         },
         {
           "store_key": "hachioji",
-          "cno": "26",
-          "disp_no": "No.37",
-          "name": "井上",
-          "size_text": "T165 84(B) W58 H87",
-          "height": 165,
-          "bust": 84,
-          "cup": "B",
-          "waist": 58,
-          "hip": 87,
-          "tagline": "緊張まで可愛い一生懸命な姿にキュン♡",
-          "today_shift": "",
-          "tomorrow_shift": "",
-          "rank": null,
-          "badges": [
-            "おすすめ"
-          ],
-          "photo_url": "https://alice-hachiouji.com/img/c/26_1.jpg?v=1790575032",
-          "profile_url": "https://alice-hachiouji.com/profile.php?cno=26",
-          "detail_url": "https://ranking-deli.jp/tokyo/area220/style4/41760/5777405/",
-          "qa": [
-            [
-              "好きな食べ物、飲み物は?",
-              "麻辣湯、炭酸ジュース♡"
-            ],
-            [
-              "嫌いな食べ物は、飲み物は?",
-              "きのこ、コーヒーが嫌いです…"
-            ],
-            [
-              "自分の性格は?",
-              "きまぐれねこ(=^・^=)"
-            ],
-            [
-              "チャームポイントは?(自慢のパーツは?)",
-              "目です♡"
-            ],
-            [
-              "趣味や特技を教えて下さい！",
-              "香水あつめ！！"
-            ],
-            [
-              "好きな男性(理想のタイプ⁉)",
-              "甘やかしてくれる人♡"
-            ],
-            [
-              "何フェチですか？",
-              "におい！"
-            ],
-            [
-              "貴方はどんな時にエッチになりますか？",
-              "甘やかされた時♡"
-            ],
-            [
-              "SかMどちらですか？",
-              "どっちにでもなれちゃうます( ･´ｰ･｀)"
-            ],
-            [
-              "初体験の年齢は？",
-              "19さい…///"
-            ]
-          ],
-          "highlight": "完全未経験の新人さんが入店しました♪",
-          "mbti": "ISFP",
-          "mbti_label": "自然体で寄り添う癒やし系",
-          "mbti_source": "inferred",
-          "axes": {
-            "e": 21,
-            "n": 18,
-            "f": 88,
-            "j": 18
-          },
-          "feature_tags": [
-            "高身長165cm",
-            "華奢スレンダー",
-            "愛嬌・笑顔◎",
-            "癒やし包み込み"
-          ]
-        },
-        {
-          "store_key": "hachioji",
           "cno": "37",
           "disp_no": "No.28",
           "name": "佐々木",
@@ -5811,7 +5731,7 @@
           "waist": 58,
           "hip": 84,
           "tagline": "ひんやり素肌と優しいおもてなし♡",
-          "today_shift": "10:00～17:00",
+          "today_shift": "",
           "tomorrow_shift": "",
           "rank": null,
           "badges": [
