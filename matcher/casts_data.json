@@ -1,5 +1,5 @@
 {
-  "synced_at": "2026-12-21 06:23",
+  "synced_at": "2026-12-21 14:02",
   "stores": {
     "gotanda": {
       "meta": {
@@ -27,8 +27,8 @@
           "waist": 59,
           "hip": 80,
           "tagline": "会えば会うほど彼女にしたい♡",
-          "today_shift": "12:00～20:00",
-          "tomorrow_shift": "12:00-20:00",
+          "today_shift": "",
+          "tomorrow_shift": "14:00-20:00",
           "rank": null,
           "badges": [],
           "photo_url": "https://gotanda-cinderella.com/img/c/32_1.jpg?v=1794057655",
@@ -64,7 +64,7 @@
           "waist": 56,
           "hip": 89,
           "tagline": "圧倒的！五反田の看板エース！",
-          "today_shift": "10:30～20:00",
+          "today_shift": "",
           "tomorrow_shift": "10:30-20:00",
           "rank": null,
           "badges": [
@@ -337,7 +337,7 @@
           "waist": 57,
           "hip": 67,
           "tagline": "一度では足りない癒しを貴方に",
-          "today_shift": "13:00～20:00",
+          "today_shift": "17:00～20:00",
           "tomorrow_shift": "",
           "rank": null,
           "badges": [
@@ -473,7 +473,7 @@
           "waist": 56,
           "hip": 82,
           "tagline": "未経験なのでお兄さんたちをいっぱい癒せるよう頑張ります♪",
-          "today_shift": "18:00～24:00",
+          "today_shift": "",
           "tomorrow_shift": "18:00-24:00",
           "rank": null,
           "badges": [
@@ -667,7 +667,7 @@
           "waist": 54,
           "hip": 87,
           "tagline": "大和撫子清楚美女！",
-          "today_shift": "",
+          "today_shift": "12:00～15:00",
           "tomorrow_shift": "",
           "rank": null,
           "badges": [
@@ -1074,7 +1074,7 @@
           "waist": 59,
           "hip": 81,
           "tagline": "スラっとした清楚系美少女",
-          "today_shift": "10:00～24:00",
+          "today_shift": "10:00～18:00",
           "tomorrow_shift": "",
           "rank": null,
           "badges": [],
@@ -1188,7 +1188,7 @@
           "hip": 89,
           "tagline": "愛嬌抜群！笑顔が可愛いパワフルガール",
           "today_shift": "",
-          "tomorrow_shift": "10:00-21:00",
+          "tomorrow_shift": "10:00-23:00",
           "rank": null,
           "badges": [
             "NEW"
@@ -2114,7 +2114,7 @@
           "hip": 75,
           "tagline": "頑張っていやします！是非来てください！",
           "today_shift": "",
-          "tomorrow_shift": "",
+          "tomorrow_shift": "19:00-24:00",
           "rank": null,
           "badges": [
             "NEW"
@@ -2787,7 +2787,7 @@
           "waist": 63,
           "hip": 88,
           "tagline": "私に任せてください！会いに来てね❤",
-          "today_shift": "10:00～24:00",
+          "today_shift": "16:00～24:00",
           "tomorrow_shift": "10:00-16:30",
           "rank": null,
           "badges": [
@@ -3839,7 +3839,7 @@
           "waist": 69,
           "hip": 93,
           "tagline": "えがおでたのしくさせます！たくさん会いに来てください♡",
-          "today_shift": "15:00～22:00",
+          "today_shift": "",
           "tomorrow_shift": "10:00-20:00",
           "rank": 2,
           "badges": [
@@ -4434,8 +4434,8 @@
           "waist": 70,
           "hip": 86,
           "tagline": "見た目はクール中身はふんわり",
-          "today_shift": "10:00～17:00",
-          "tomorrow_shift": "12:00-17:00",
+          "today_shift": "20:00～24:00",
+          "tomorrow_shift": "20:00-24:00",
           "rank": null,
           "badges": [
             "おすすめ"
@@ -5736,7 +5736,7 @@
             ],
             [
               "SかMどちらですか？",
-              "M"
+              "Mです♡"
             ],
             [
               "初体験の年齢は？",
