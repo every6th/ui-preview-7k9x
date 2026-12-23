@@ -1,5 +1,5 @@
 {
-  "synced_at": "2026-12-23 07:54",
+  "synced_at": "2026-12-23 14:41",
   "stores": {
     "gotanda": {
       "meta": {
@@ -27,8 +27,8 @@
           "waist": 59,
           "hip": 80,
           "tagline": "会えば会うほど彼女にしたい♡",
-          "today_shift": "12:00～20:00",
-          "tomorrow_shift": "",
+          "today_shift": "",
+          "tomorrow_shift": "12:00-20:00",
           "rank": null,
           "badges": [],
           "photo_url": "https://gotanda-cinderella.com/img/c/32_1.jpg?v=1794057655",
@@ -3892,7 +3892,7 @@
           "waist": 67,
           "hip": 90,
           "tagline": "笑顔がかわいい癒しの天使",
-          "today_shift": "10:00～20:00",
+          "today_shift": "",
           "tomorrow_shift": "10:00-20:00",
           "rank": null,
           "badges": [
@@ -4050,7 +4050,7 @@
           "waist": 58,
           "hip": 87,
           "tagline": "可愛いの到達地点愛嬌マシマシ",
-          "today_shift": "14:00～20:00",
+          "today_shift": "",
           "tomorrow_shift": "",
           "rank": 3,
           "badges": [
@@ -4130,7 +4130,7 @@
           "waist": 70,
           "hip": 86,
           "tagline": "見た目はクール中身はふんわり",
-          "today_shift": "10:00～24:00",
+          "today_shift": "10:00～18:00",
           "tomorrow_shift": "10:00-24:00",
           "rank": null,
           "badges": [
@@ -4684,7 +4684,7 @@
           "waist": 59,
           "hip": 85,
           "tagline": "この世界が愛で満ちたらいいのに",
-          "today_shift": "17:00～24:00",
+          "today_shift": "14:00～24:00",
           "tomorrow_shift": "",
           "rank": null,
           "badges": [],
@@ -4762,7 +4762,7 @@
           "waist": 75,
           "hip": 90,
           "tagline": "お姉さんと濃密な時間を",
-          "today_shift": "",
+          "today_shift": "20:00～24:00",
           "tomorrow_shift": "",
           "rank": null,
           "badges": [],
