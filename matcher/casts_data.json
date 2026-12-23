@@ -1,5 +1,5 @@
 {
-  "synced_at": "2026-12-23 14:41",
+  "synced_at": "2026-12-23 22:29",
   "stores": {
     "gotanda": {
       "meta": {
@@ -65,7 +65,7 @@
           "hip": 89,
           "tagline": "圧倒的！五反田の看板エース！",
           "today_shift": "",
-          "tomorrow_shift": "10:30-20:00",
+          "tomorrow_shift": "10:30-19:30",
           "rank": null,
           "badges": [
             "おすすめ",
@@ -256,7 +256,7 @@
             "おすすめ",
             "特別指名"
           ],
-          "photo_url": "https://gotanda-cinderella.com/img/c/21_1.jpg?v=1794060106",
+          "photo_url": "https://gotanda-cinderella.com/img/c/21_1.jpg?v=1798025066",
           "profile_url": "https://gotanda-cinderella.com/profile.php?cno=21",
           "detail_url": "https://ranking-deli.jp/tokyo/area26/style4/45947/5568693/",
           "qa": [
@@ -302,9 +302,10 @@
           "tomorrow_shift": "12:00-20:00",
           "rank": 2,
           "badges": [
-            "おすすめ"
+            "おすすめ",
+            "NEW"
           ],
-          "photo_url": "https://gotanda-cinderella.com/img/c/80_1.jpg?v=1795673923",
+          "photo_url": "https://gotanda-cinderella.com/img/c/80_1.jpg?v=1798022066",
           "profile_url": "https://gotanda-cinderella.com/profile.php?cno=80",
           "detail_url": "https://ranking-deli.jp/tokyo/area26/style4/45947/5968609/",
           "qa": [],
@@ -341,8 +342,7 @@
           "tomorrow_shift": "",
           "rank": null,
           "badges": [
-            "おすすめ",
-            "NEW"
+            "おすすめ"
           ],
           "photo_url": "https://gotanda-cinderella.com/img/c/64_1.jpg?v=1794057807",
           "profile_url": "https://gotanda-cinderella.com/profile.php?cno=64",
@@ -437,8 +437,7 @@
           "tomorrow_shift": "",
           "rank": 3,
           "badges": [
-            "おすすめ",
-            "NEW"
+            "おすすめ"
           ],
           "photo_url": "https://gotanda-cinderella.com/img/c/75_1.jpg?v=1795071172",
           "profile_url": "https://gotanda-cinderella.com/profile.php?cno=75",
@@ -477,8 +476,7 @@
           "tomorrow_shift": "18:00-24:00",
           "rank": null,
           "badges": [
-            "おすすめ",
-            "NEW"
+            "おすすめ"
           ],
           "photo_url": "https://gotanda-cinderella.com/img/c/73_1.jpg?v=1791531576",
           "profile_url": "https://gotanda-cinderella.com/profile.php?cno=73",
@@ -538,57 +536,6 @@
             "愛嬌・笑顔◎",
             "癒やし包み込み",
             "会話盛り上げ上手"
-          ]
-        },
-        {
-          "store_key": "gotanda",
-          "cno": "77",
-          "disp_no": "No.19",
-          "name": "天使",
-          "size_text": "T150 90(G) W59 H82",
-          "height": 150,
-          "bust": 90,
-          "cup": "G",
-          "waist": 59,
-          "hip": 82,
-          "tagline": "♡可愛さがエンジェル級♡",
-          "today_shift": "",
-          "tomorrow_shift": "",
-          "rank": null,
-          "badges": [
-            "NEW"
-          ],
-          "photo_url": "https://gotanda-cinderella.com/img/c/77_1.jpg?v=1794632365",
-          "profile_url": "https://gotanda-cinderella.com/profile.php?cno=77",
-          "detail_url": "https://ranking-deli.jp/tokyo/area26/style4/45947/5929624/",
-          "qa": [
-            [
-              "チャームポイントは？",
-              "笑顔"
-            ],
-            [
-              "何フェチ？",
-              "匂い"
-            ],
-            [
-              "趣味は？",
-              "カフェ巡り"
-            ]
-          ],
-          "highlight": "まさに…天使！！可愛い笑顔が印象的な美少女♪♪",
-          "mbti": "ENFP",
-          "mbti_label": "笑顔で和ませるムードメーカー",
-          "mbti_source": "inferred",
-          "axes": {
-            "e": 62,
-            "n": 88,
-            "f": 88,
-            "j": 45
-          },
-          "feature_tags": [
-            "小柄150cm",
-            "迫力Gカップ",
-            "愛嬌・笑顔◎"
           ]
         },
         {
@@ -671,8 +618,7 @@
           "tomorrow_shift": "12:00-20:00",
           "rank": null,
           "badges": [
-            "おすすめ",
-            "NEW"
+            "おすすめ"
           ],
           "photo_url": "https://gotanda-cinderella.com/img/c/74_1.jpg?v=1795501363",
           "profile_url": "https://gotanda-cinderella.com/profile.php?cno=74",
@@ -842,9 +788,7 @@
           "today_shift": "",
           "tomorrow_shift": "",
           "rank": null,
-          "badges": [
-            "NEW"
-          ],
+          "badges": [],
           "photo_url": "https://gotanda-cinderella.com/img/c/69_1.jpg?v=1791872927",
           "profile_url": "https://gotanda-cinderella.com/profile.php?cno=69",
           "detail_url": "https://ranking-deli.jp/tokyo/area26/style4/45947/5795845/",
@@ -878,7 +822,7 @@
           "hip": 98,
           "tagline": "愛嬌抜群のハーフ美少女降臨",
           "today_shift": "",
-          "tomorrow_shift": "",
+          "tomorrow_shift": "12:00-24:00",
           "rank": null,
           "badges": [
             "おすすめ"
@@ -1193,7 +1137,7 @@
           "badges": [
             "NEW"
           ],
-          "photo_url": "https://gotanda-cinderella.com/img/c/82_1.jpg?v=1796438422",
+          "photo_url": "https://gotanda-cinderella.com/img/c/82_1.jpg?v=1798021134",
           "profile_url": "https://gotanda-cinderella.com/profile.php?cno=82",
           "detail_url": "https://ranking-deli.jp/tokyo/area26/style4/45947/5986798/",
           "qa": [],
@@ -1226,7 +1170,7 @@
           "hip": 86,
           "tagline": "クール系巨乳ロリッ娘ちゃん",
           "today_shift": "14:00～24:00",
-          "tomorrow_shift": "10:00-21:00",
+          "tomorrow_shift": "10:00-17:00",
           "rank": null,
           "badges": [],
           "photo_url": "https://gotanda-cinderella.com/img/c/71_1.jpg?v=1791128436",
@@ -2551,7 +2495,7 @@
           "hip": 90,
           "tagline": "初めてだけど頑張ります！",
           "today_shift": "14:00～19:00",
-          "tomorrow_shift": "12:00-17:00",
+          "tomorrow_shift": "14:00-17:00",
           "rank": null,
           "badges": [
             "NEW"
@@ -5297,6 +5241,86 @@
         },
         {
           "store_key": "hachioji",
+          "cno": "37",
+          "disp_no": "No.28",
+          "name": "佐々木",
+          "size_text": "T153 79(B) W58 H84",
+          "height": 153,
+          "bust": 79,
+          "cup": "B",
+          "waist": 58,
+          "hip": 84,
+          "tagline": "ひんやり素肌と優しいおもてなし♡",
+          "today_shift": "",
+          "tomorrow_shift": "",
+          "rank": null,
+          "badges": [
+            "NEW"
+          ],
+          "photo_url": "https://alice-hachiouji.com/img/c/37_1.jpg?v=1796979946",
+          "profile_url": "https://alice-hachiouji.com/profile.php?cno=37",
+          "detail_url": "https://ranking-deli.jp/tokyo/area220/style4/41760/5999235/",
+          "qa": [
+            [
+              "好きな食べ物、飲み物は?",
+              "お水！！"
+            ],
+            [
+              "嫌いな食べ物は、飲み物は?",
+              "苦いもの…"
+            ],
+            [
+              "自分の性格は?",
+              "おだやか♡"
+            ],
+            [
+              "チャームポイントは?(自慢のパーツは?)",
+              "目かな♡"
+            ],
+            [
+              "趣味や特技を教えて下さい！",
+              "おいしいものを食べること"
+            ],
+            [
+              "好きな男性(理想のタイプ⁉)",
+              "年上でやさしい人です♡"
+            ],
+            [
+              "何フェチですか？",
+              "強いて言えば手です♡"
+            ],
+            [
+              "貴方はどんな時にエッチになりますか？",
+              "ねむいとき…///"
+            ],
+            [
+              "SかMどちらですか？",
+              "Mです♡"
+            ],
+            [
+              "初体験の年齢は？",
+              "１９"
+            ]
+          ],
+          "highlight": "小柄で透明感のある雰囲気がとっても魅力的な女の子♡",
+          "mbti": "INFJ",
+          "mbti_label": "透明感と落ち着きのある上品系",
+          "mbti_source": "explicit",
+          "axes": {
+            "e": 20,
+            "n": 62,
+            "f": 82,
+            "j": 62
+          },
+          "feature_tags": [
+            "小柄153cm",
+            "華奢スレンダー",
+            "清楚・透明感",
+            "癒やし包み込み"
+          ]
+        },
+        {
+          "store_key": "hachioji",
           "cno": "33",
           "disp_no": "No.31",
           "name": "久下",
@@ -5378,57 +5402,57 @@
         },
         {
           "store_key": "hachioji",
-          "cno": "37",
-          "disp_no": "No.28",
-          "name": "佐々木",
-          "size_text": "T153 79(B) W58 H84",
-          "height": 153,
-          "bust": 79,
-          "cup": "B",
-          "waist": 58,
-          "hip": 84,
-          "tagline": "ひんやり素肌と優しいおもてなし♡",
+          "cno": "38",
+          "disp_no": "No.48",
+          "name": "池田",
+          "size_text": "T159 ?(?) W? H?",
+          "height": 159,
+          "bust": null,
+          "cup": "",
+          "waist": null,
+          "hip": null,
+          "tagline": "愛嬌たっぷり、Mっ気たっぷり♡",
           "today_shift": "",
           "tomorrow_shift": "",
           "rank": null,
           "badges": [
             "NEW"
           ],
-          "photo_url": "https://alice-hachiouji.com/img/c/37_1.jpg?v=1796979946",
-          "profile_url": "https://alice-hachiouji.com/profile.php?cno=37",
-          "detail_url": "https://ranking-deli.jp/tokyo/area220/style4/41760/5999235/",
+          "photo_url": "https://alice-hachiouji.com/img/c/38_1.jpg?v=1798017664",
+          "profile_url": "https://alice-hachiouji.com/profile.php?cno=38",
+          "detail_url": "https://ranking-deli.jp/tokyo/area220/style4/41760/6020556/",
           "qa": [
             [
               "好きな食べ物、飲み物は?",
-              "お水！！"
+              "餃子・カヌレ・コーヒー♡"
             ],
             [
               "嫌いな食べ物は、飲み物は?",
-              "苦いもの…"
+              "抹茶系"
             ],
             [
               "自分の性格は?",
-              "おだやか♡"
+              "明るく能天気！！！！！"
             ],
             [
               "チャームポイントは?(自慢のパーツは?)",
-              "目かな♡"
+              "胸のほくろ♡"
             ],
             [
               "趣味や特技を教えて下さい！",
-              "おいしいものを食べること"
+              "麻雀かな！！"
             ],
             [
               "好きな男性(理想のタイプ⁉)",
-              "年上でやさしい人です♡"
+              "面白い人・架空の話できる人！"
             ],
             [
               "何フェチですか？",
-              "強いて言えば手です♡"
+              "筋肉！"
             ],
             [
               "貴方はどんな時にエッチになりますか？",
-              "ねむいとき…///"
+              "くっついたり・キスをしてる時"
             ],
             [
               "SかMどちらですか？",
@@ -5436,24 +5460,22 @@
             ],
             [
               "初体験の年齢は？",
-              "１９"
+              "２０歳！！♡"
             ]
           ],
-          "highlight": "小柄で透明感のある雰囲気がとっても魅力的な女の子♡",
-          "mbti": "INFJ",
-          "mbti_label": "透明感と落ち着きのある上品系",
+          "highlight": "明るく元気いっぱいで愛嬌たっぷりの女の子です！",
+          "mbti": "ISFP",
+          "mbti_label": "自然体で寄り添う癒やし系",
           "mbti_source": "explicit",
           "axes": {
-            "e": 20,
-            "n": 62,
+            "e": 38,
+            "n": 31,
             "f": 82,
-            "j": 62
+            "j": 20
           },
           "feature_tags": [
-            "小柄153cm",
-            "華奢スレンダー",
-            "清楚・透明感",
-            "癒やし包み込み"
+            "愛嬌・笑顔◎",
+            "恋人イチャ感"
           ]
         }
       ]
