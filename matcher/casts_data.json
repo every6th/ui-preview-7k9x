@@ -1,5 +1,5 @@
 {
-  "synced_at": "2026-12-24 05:31",
+  "synced_at": "2026-12-24 10:17",
   "stores": {
     "gotanda": {
       "meta": {
@@ -614,7 +614,7 @@
           "waist": 54,
           "hip": 87,
           "tagline": "大和撫子清楚美女！",
-          "today_shift": "12:00～20:00",
+          "today_shift": "",
           "tomorrow_shift": "12:00-20:00",
           "rank": null,
           "badges": [
@@ -1725,7 +1725,7 @@
           "waist": 58,
           "hip": 89,
           "tagline": "東日本No.1！私か、私以外か。",
-          "today_shift": "10:00～21:30",
+          "today_shift": "10:30～21:30",
           "tomorrow_shift": "11:00-21:00",
           "rank": 1,
           "badges": [
@@ -5450,8 +5450,8 @@
           "waist": null,
           "hip": null,
           "tagline": "愛嬌たっぷり、Mっ気たっぷり♡",
-          "today_shift": "",
-          "tomorrow_shift": "",
+          "today_shift": "13:00～18:00",
+          "tomorrow_shift": "12:00-19:00",
           "rank": null,
           "badges": [
             "NEW"
