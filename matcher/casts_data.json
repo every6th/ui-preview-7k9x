@@ -1,5 +1,5 @@
 {
-  "synced_at": "2026-12-26 10:00",
+  "synced_at": "2026-12-26 18:39",
   "stores": {
     "gotanda": {
       "meta": {
@@ -1115,6 +1115,45 @@
           "feature_tags": [
             "美乳Cカップ",
             "愛嬌・笑顔◎",
+            "清楚・透明感",
+            "癒やし包み込み"
+          ]
+        },
+        {
+          "store_key": "gotanda",
+          "cno": "84",
+          "disp_no": "No.55",
+          "name": "南",
+          "size_text": "T164 86(C) W58 H89",
+          "height": 164,
+          "bust": 86,
+          "cup": "C",
+          "waist": 58,
+          "hip": 89,
+          "tagline": "癒しのおっとりお姉さん",
+          "today_shift": "10:00～19:00",
+          "tomorrow_shift": "",
+          "rank": null,
+          "badges": [
+            "NEW"
+          ],
+          "photo_url": "https://gotanda-cinderella.com/img/c/84_1.jpg?v=1798246740",
+          "profile_url": "https://gotanda-cinderella.com/profile.php?cno=84",
+          "detail_url": "https://ranking-deli.jp/tokyo/area26/style4/45947/6025473/",
+          "qa": [],
+          "highlight": "癒しの微笑みと、溢れ出す大人の色気…。",
+          "mbti": "ISFP",
+          "mbti_label": "自然体で寄り添う癒やし系",
+          "mbti_source": "explicit",
+          "axes": {
+            "e": 20,
+            "n": 31,
+            "f": 82,
+            "j": 38
+          },
+          "feature_tags": [
+            "高身長164cm",
+            "美乳Cカップ",
             "清楚・透明感",
             "癒やし包み込み"
           ]
@@ -3002,7 +3041,7 @@
           "hip": 84,
           "tagline": "楽しい時間と癒しをお届けします",
           "today_shift": "11:00～20:00",
-          "tomorrow_shift": "",
+          "tomorrow_shift": "11:00-20:00",
           "rank": null,
           "badges": [],
           "photo_url": "https://tachikawa-biglove.com/img/c/10_1.jpg?v=1791180592",
@@ -4032,7 +4071,7 @@
           "waist": 58,
           "hip": 87,
           "tagline": "可愛いの到達地点愛嬌マシマシ",
-          "today_shift": "12:00～17:00",
+          "today_shift": "",
           "tomorrow_shift": "",
           "rank": 3,
           "badges": [
