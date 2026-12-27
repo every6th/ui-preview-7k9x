@@ -1,5 +1,5 @@
 {
-  "synced_at": "2026-12-27 14:18",
+  "synced_at": "2026-12-27 21:57",
   "stores": {
     "gotanda": {
       "meta": {
@@ -3480,7 +3480,7 @@
           "hip": 65,
           "tagline": "楽しい時間を過ごしてもらえるように頑張るので会いに来てくださ",
           "today_shift": "",
-          "tomorrow_shift": "",
+          "tomorrow_shift": "11:00-21:00",
           "rank": 1,
           "badges": [
             "おすすめ",
@@ -4072,7 +4072,7 @@
           "hip": 87,
           "tagline": "可愛いの到達地点愛嬌マシマシ",
           "today_shift": "",
-          "tomorrow_shift": "",
+          "tomorrow_shift": "12:00-19:00",
           "rank": 3,
           "badges": [
             "おすすめ"
@@ -4152,7 +4152,7 @@
           "hip": 86,
           "tagline": "見た目はクール中身はふんわり",
           "today_shift": "",
-          "tomorrow_shift": "10:00-24:00",
+          "tomorrow_shift": "12:00-24:00",
           "rank": null,
           "badges": [
             "おすすめ"
@@ -4232,7 +4232,7 @@
           "hip": 80,
           "tagline": "ふわ萌え注意！！",
           "today_shift": "14:00～24:00",
-          "tomorrow_shift": "",
+          "tomorrow_shift": "10:00-17:00",
           "rank": 1,
           "badges": [
             "おすすめ"
@@ -4470,7 +4470,7 @@
           "hip": 95,
           "tagline": "気づいたらハマってるタイプ！！",
           "today_shift": "10:00～17:00",
-          "tomorrow_shift": "",
+          "tomorrow_shift": "10:00-19:00",
           "rank": null,
           "badges": [],
           "photo_url": "https://alice-hachiouji.com/img/c/19_1.jpg?v=1793591581",
@@ -4547,7 +4547,7 @@
           "waist": 59,
           "hip": 80,
           "tagline": "癒し系あらあらお姉さん",
-          "today_shift": "10:00～18:00",
+          "today_shift": "10:00～17:00",
           "tomorrow_shift": "10:00-18:00",
           "rank": null,
           "badges": [],
@@ -5482,12 +5482,12 @@
           "cno": "38",
           "disp_no": "No.48",
           "name": "池田",
-          "size_text": "T159 ?(?) W? H?",
+          "size_text": "T159 92(G) W60 H88",
           "height": 159,
-          "bust": null,
-          "cup": "",
-          "waist": null,
-          "hip": null,
+          "bust": 92,
+          "cup": "G",
+          "waist": 60,
+          "hip": 88,
           "tagline": "愛嬌たっぷり、Mっ気たっぷり♡",
           "today_shift": "",
           "tomorrow_shift": "",
@@ -5551,6 +5551,45 @@
             "j": 20
           },
           "feature_tags": [
+            "迫力Gカップ",
+            "愛嬌・笑顔◎",
+            "恋人イチャ感"
+          ]
+        },
+        {
+          "store_key": "hachioji",
+          "cno": "39",
+          "disp_no": "No.42",
+          "name": "斎藤",
+          "size_text": "T162 ?(?) W? H?",
+          "height": 162,
+          "bust": null,
+          "cup": "",
+          "waist": null,
+          "hip": null,
+          "tagline": "笑顔満点！愛嬌満点！元気いっぱいのハッピーガール♡",
+          "today_shift": "",
+          "tomorrow_shift": "",
+          "rank": null,
+          "badges": [
+            "NEW"
+          ],
+          "photo_url": "https://alice-hachiouji.com/img/c/39_1.jpg?v=1798364284",
+          "profile_url": "https://alice-hachiouji.com/profile.php?cno=39",
+          "detail_url": "https://ranking-deli.jp/tokyo/area220/style4/41760/6027366/",
+          "qa": [],
+          "highlight": "第一印象から明るく元気いっぱいで、周りの雰囲気までパッと明るくしてくれる魅力的な女の子です！！",
+          "mbti": "ESFJ",
+          "mbti_label": "気配り上手な王道彼女タイプ",
+          "mbti_source": "inferred",
+          "axes": {
+            "e": 88,
+            "n": 18,
+            "f": 88,
+            "j": 51
+          },
+          "feature_tags": [
+            "高身長162cm",
             "愛嬌・笑顔◎",
             "恋人イチャ感"
           ]
