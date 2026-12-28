@@ -1,5 +1,5 @@
 {
-  "synced_at": "2026-12-28 09:51",
+  "synced_at": "2026-12-28 20:06",
   "stores": {
     "gotanda": {
       "meta": {
@@ -614,7 +614,7 @@
           "waist": 54,
           "hip": 87,
           "tagline": "大和撫子清楚美女！",
-          "today_shift": "12:00～20:00",
+          "today_shift": "12:00～17:30",
           "tomorrow_shift": "",
           "rank": null,
           "badges": [
@@ -1494,7 +1494,7 @@
           "waist": 56,
           "hip": 85,
           "tagline": "初心者だけど頑張るよ！あんまり経験ないけど",
-          "today_shift": "13:00～19:00",
+          "today_shift": "14:00～19:00",
           "tomorrow_shift": "",
           "rank": null,
           "badges": [
@@ -2301,7 +2301,7 @@
           "badges": [
             "NEW"
           ],
-          "photo_url": "https://tachikawa-biglove.com/img/c/35_1.jpg?v=1793098478",
+          "photo_url": "https://tachikawa-biglove.com/img/c/35_1.jpg?v=1798438341",
           "profile_url": "https://tachikawa-biglove.com/profile.php?cno=35",
           "detail_url": "https://ranking-deli.jp/tokyo/area39/style4/47020/5842044/",
           "qa": [
@@ -2730,7 +2730,7 @@
           "hip": null,
           "tagline": "",
           "today_shift": "",
-          "tomorrow_shift": "",
+          "tomorrow_shift": "19:00-24:00",
           "rank": null,
           "badges": [
             "NEW"
@@ -3183,7 +3183,7 @@
           "waist": 55,
           "hip": 65,
           "tagline": "小さな天使可愛すぎ注意",
-          "today_shift": "13:00～20:00",
+          "today_shift": "13:00～19:00",
           "tomorrow_shift": "",
           "rank": null,
           "badges": [],
@@ -3419,7 +3419,7 @@
           "waist": 69,
           "hip": 93,
           "tagline": "えがおでたのしくさせます！たくさん会いに来てください♡",
-          "today_shift": "10:00～22:00",
+          "today_shift": "",
           "tomorrow_shift": "10:00-22:00",
           "rank": 2,
           "badges": [
@@ -3579,7 +3579,7 @@
           "waist": 71,
           "hip": 98,
           "tagline": "高身長！！アニメボディ！！",
-          "today_shift": "19:00～24:00",
+          "today_shift": "",
           "tomorrow_shift": "10:00-24:00",
           "rank": null,
           "badges": [
@@ -3776,8 +3776,8 @@
           "waist": 67,
           "hip": 90,
           "tagline": "笑顔がかわいい癒しの天使",
-          "today_shift": "10:00～20:00",
-          "tomorrow_shift": "10:00-20:00",
+          "today_shift": "10:00～17:00",
+          "tomorrow_shift": "10:00-17:00",
           "rank": null,
           "badges": [
             "おすすめ"
@@ -3934,8 +3934,8 @@
           "waist": 58,
           "hip": 87,
           "tagline": "可愛いの到達地点愛嬌マシマシ",
-          "today_shift": "12:00～19:00",
-          "tomorrow_shift": "12:00-17:00",
+          "today_shift": "12:00～18:00",
+          "tomorrow_shift": "12:00-18:00",
           "rank": 3,
           "badges": [
             "おすすめ"
@@ -5278,7 +5278,7 @@
             "おすすめ",
             "NEW"
           ],
-          "photo_url": "https://alice-hachiouji.com/img/c/33_1.jpg?v=1792388748",
+          "photo_url": "https://alice-hachiouji.com/img/c/33_1.jpg?v=1798447422",
           "profile_url": "https://alice-hachiouji.com/profile.php?cno=33",
           "detail_url": "https://ranking-deli.jp/tokyo/area220/style4/41760/5880606/",
           "qa": [
