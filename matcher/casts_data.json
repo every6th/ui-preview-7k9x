@@ -1,5 +1,5 @@
 {
-  "synced_at": "2026-12-30 14:52",
+  "synced_at": "2026-12-30 22:58",
   "stores": {
     "gotanda": {
       "meta": {
@@ -305,7 +305,7 @@
             "おすすめ",
             "NEW"
           ],
-          "photo_url": "https://gotanda-cinderella.com/img/c/80_1.jpg?v=1798522809",
+          "photo_url": "https://gotanda-cinderella.com/img/c/80_1.jpg?v=1798630646",
           "profile_url": "https://gotanda-cinderella.com/profile.php?cno=80",
           "detail_url": "https://ranking-deli.jp/tokyo/area26/style4/45947/5968609/",
           "qa": [],
@@ -614,7 +614,7 @@
           "waist": 54,
           "hip": 87,
           "tagline": "大和撫子清楚美女！",
-          "today_shift": "10:00～20:00",
+          "today_shift": "10:00～24:00",
           "tomorrow_shift": "12:00-19:00",
           "rank": null,
           "badges": [
@@ -1566,6 +1566,7 @@
           "tomorrow_shift": "",
           "rank": null,
           "badges": [
+            "おすすめ",
             "NEW"
           ],
           "photo_url": "https://tachikawa-biglove.com/img/c/44_1.jpg?v=1798467998",
@@ -1769,6 +1770,7 @@
           "tomorrow_shift": "10:00-17:00",
           "rank": null,
           "badges": [
+            "おすすめ",
             "NEW"
           ],
           "photo_url": "https://tachikawa-biglove.com/img/c/43_1.jpg?v=1795047641",
@@ -2299,6 +2301,7 @@
           "tomorrow_shift": "",
           "rank": null,
           "badges": [
+            "おすすめ",
             "NEW"
           ],
           "photo_url": "https://tachikawa-biglove.com/img/c/35_1.jpg?v=1798467918",
@@ -2738,13 +2741,42 @@
           "photo_url": "https://tachikawa-biglove.com/img/c/50_1.jpg?v=1798033267",
           "profile_url": "https://tachikawa-biglove.com/profile.php?cno=50",
           "detail_url": "https://ranking-deli.jp/tokyo/area39/style4/47020/6021099/",
-          "qa": [],
+          "qa": [
+            [
+              "趣味は？",
+              "食べること、バレーボール観戦!!"
+            ],
+            [
+              "好きな食べ物は？",
+              "プリン・卵料理(オムライス)"
+            ],
+            [
+              "チャームポイントは？",
+              "笑顔と愛嬌"
+            ],
+            [
+              "男性のここがフェチ！",
+              "声と横顔"
+            ],
+            [
+              "デートしたい場所は？",
+              "遊園地"
+            ],
+            [
+              "休日はなにしてる？",
+              "友だちとおでかけ"
+            ],
+            [
+              "旅行に行ってみたい場所は？",
+              "フロリダ、カルフォルニア"
+            ]
+          ],
           "highlight": "小柄な身体に大人の女性ならではの魅力がたっぷり♡",
           "mbti": "ENFP",
           "mbti_label": "笑顔で和ませるムードメーカー",
           "mbti_source": "explicit",
           "axes": {
-            "e": 74,
+            "e": 78,
             "n": 62,
             "f": 62,
             "j": 38
