@@ -1,5 +1,5 @@
 {
-  "synced_at": "2026-12-31 14:54",
+  "synced_at": "2026-12-31 23:14",
   "stores": {
     "gotanda": {
       "meta": {
@@ -3454,7 +3454,7 @@
           "tagline": "えがおでたのしくさせます！たくさん会いに来てください♡",
           "today_shift": "10:00～19:00",
           "tomorrow_shift": "",
-          "rank": 2,
+          "rank": null,
           "badges": [
             "おすすめ"
           ],
@@ -3534,7 +3534,7 @@
           "tagline": "♡誰もが振り返る魅惑の美脚♡",
           "today_shift": "10:00～19:00",
           "tomorrow_shift": "",
-          "rank": 3,
+          "rank": 2,
           "badges": [
             "NEW"
           ],
@@ -3732,7 +3732,7 @@
           "hip": 67,
           "tagline": "ロリかわホスピタリティ",
           "today_shift": "12:00～19:00",
-          "tomorrow_shift": "12:00-19:00",
+          "tomorrow_shift": "10:00-19:00",
           "rank": null,
           "badges": [],
           "photo_url": "https://alice-hachiouji.com/img/c/13_1.jpg?v=1785904483",
@@ -3969,7 +3969,7 @@
           "tagline": "可愛いの到達地点愛嬌マシマシ",
           "today_shift": "",
           "tomorrow_shift": "",
-          "rank": 3,
+          "rank": 2,
           "badges": [
             "おすすめ"
           ],
@@ -4128,7 +4128,7 @@
           "hip": 80,
           "tagline": "ふわ萌え注意！！",
           "today_shift": "12:00～19:00",
-          "tomorrow_shift": "",
+          "tomorrow_shift": "10:00-15:00",
           "rank": 1,
           "badges": [
             "おすすめ"
@@ -4287,7 +4287,7 @@
           "tagline": "会わない理由が見つからない。",
           "today_shift": "10:00～19:00",
           "tomorrow_shift": "10:00-19:00",
-          "rank": 2,
+          "rank": 3,
           "badges": [
             "おすすめ"
           ],
@@ -4522,7 +4522,7 @@
           "hip": 80,
           "tagline": "可愛さ全振り愛嬌満点の妹系",
           "today_shift": "14:00～19:00",
-          "tomorrow_shift": "12:00-19:00",
+          "tomorrow_shift": "14:00-19:00",
           "rank": null,
           "badges": [
             "おすすめ"
@@ -5226,7 +5226,7 @@
           "tagline": "ひんやり素肌と優しいおもてなし♡",
           "today_shift": "",
           "tomorrow_shift": "",
-          "rank": null,
+          "rank": 3,
           "badges": [
             "NEW"
           ],
