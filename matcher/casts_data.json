@@ -1,5 +1,5 @@
 {
-  "synced_at": "2027-01-02 08:27",
+  "synced_at": "2027-01-02 14:44",
   "stores": {
     "gotanda": {
       "meta": {
@@ -197,7 +197,7 @@
           "waist": 58,
           "hip": 87,
           "tagline": "やはり、頂点は彼女のもの。",
-          "today_shift": "10:00～21:00",
+          "today_shift": "10:30～21:00",
           "tomorrow_shift": "",
           "rank": 1,
           "badges": [
@@ -1018,7 +1018,7 @@
           "waist": 59,
           "hip": 81,
           "tagline": "スラっとした清楚系美少女",
-          "today_shift": "12:00～21:00",
+          "today_shift": "13:00～21:00",
           "tomorrow_shift": "",
           "rank": null,
           "badges": [],
@@ -3453,7 +3453,7 @@
           "hip": 93,
           "tagline": "えがおでたのしくさせます！たくさん会いに来てください♡",
           "today_shift": "",
-          "tomorrow_shift": "12:00-19:00",
+          "tomorrow_shift": "",
           "rank": null,
           "badges": [
             "おすすめ"
@@ -5148,7 +5148,7 @@
           "waist": 53,
           "hip": 65,
           "tagline": "正統派癒し系お姉さん",
-          "today_shift": "10:00～17:00",
+          "today_shift": "",
           "tomorrow_shift": "10:00-18:00",
           "rank": null,
           "badges": [
